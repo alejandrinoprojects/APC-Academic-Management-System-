@@ -696,6 +696,9 @@
       try {
         localStorage.setItem('apc_custom_pillars', JSON.stringify(updated));
       } catch (e) {}
+      if (window.__APC_DB__) {
+        window.__APC_DB__.pillars = updated;
+      }
 
       // Update registry in-memory representation
       if (window.MVV_VERSION_REGISTRY) {
@@ -786,8 +789,20 @@
       try {
         localStorage.setItem('apc_custom_pillars', JSON.stringify(updated));
       } catch (e) {}
+      if (window.__APC_DB__) {
+        window.__APC_DB__.pillars = updated;
+        window.__APC_DB__.flowGas = parsedGas.map((g, idx) => ({
+          id: idx + 1,
+          code: g.code,
+          domain: g.category || 'Institutional',
+          title: g.title,
+          desc: g.desc,
+          governingLevel: g.governingLevel || 'Institutional',
+          coreValueFocus: g.coreValueFocus || '',
+          status: g.status || 'Active',
+        }));
+      }
 
-      // Update registry in-memory representation
       if (window.GA_VERSION_REGISTRY) {
         const activeGa = window.GA_VERSION_REGISTRY.find(g => g.id === 'GA-2024');
         if (activeGa) {

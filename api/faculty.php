@@ -7,25 +7,7 @@ $pdo = get_db();
 
 try {
     if ($method === 'GET') {
-        $facCourses = [];
-        foreach ($pdo->query('SELECT faculty_id, course_code FROM faculty_course_assignments ORDER BY sort_order ASC, id ASC')->fetchAll() as $fc) {
-            $facCourses[$fc['faculty_id']][] = $fc['course_code'];
-        }
-        $rows = array_map(function ($r) use ($facCourses) {
-            $assigned = $facCourses[$r['id']] ?? [];
-            return [
-                'id' => $r['id'],
-                'name' => $r['name'],
-                'email' => $r['email'] ?? '',
-                'school' => $r['school_id'] ?? '',
-                'rank' => $r['rank_title'] ?? '',
-                'cluster' => $r['cluster'] ?? '',
-                'status' => $r['status'] ?? 'Active',
-                'courses' => $assigned,
-                'assignedCourses' => $assigned,
-            ];
-        }, $pdo->query('SELECT * FROM faculty_members ORDER BY id ASC')->fetchAll());
-        json_ok(['faculty' => $rows]);
+        json_ok(['faculty' => fetch_faculty_full($pdo)]);
     }
 
     if ($method === 'POST' || $method === 'PUT') {
@@ -41,50 +23,174 @@ try {
         foreach ($pdo->query('SELECT id FROM schools')->fetchAll(PDO::FETCH_COLUMN) as $sid) {
             $schoolIds[$sid] = true;
         }
+        $progCodes = [];
+        foreach ($pdo->query('SELECT code FROM programs')->fetchAll(PDO::FETCH_COLUMN) as $pc) {
+            $progCodes[$pc] = true;
+        }
+        $userIds = [];
+        $userByEmail = [];
+        foreach ($pdo->query('SELECT id, email FROM users')->fetchAll() as $ur) {
+            $userIds[$ur['id']] = true;
+            if (!empty($ur['email'])) $userByEmail[strtolower((string)$ur['email'])] = $ur['id'];
+        }
+        $existingFacUser = [];
+        foreach ($pdo->query('SELECT id, user_id FROM faculty_members')->fetchAll() as $fr) {
+            $existingFacUser[$fr['id']] = $fr['user_id'];
+        }
+
+        // Preserve existing course_id mapping (preferring CPE2026, fallback to any edition)
         $courseIdMap = [];
-        foreach ($pdo->query("SELECT id, code FROM courses ORDER BY CASE WHEN edition_code = 'CPE2026' THEN 0 ELSE 1 END, id ASC")->fetchAll() as $cr) {
+        $validCourseIds = [];
+        $cRows = $pdo->query("SELECT id, code FROM courses ORDER BY CASE WHEN edition_code = 'CPE2026' THEN 0 ELSE 1 END, id ASC")->fetchAll();
+        foreach ($cRows as $cr) {
+            $cid = (int)$cr['id'];
+            $validCourseIds[$cid] = true;
             if (!isset($courseIdMap[$cr['code']])) {
-                $courseIdMap[$cr['code']] = (int)$cr['id'];
+                $courseIdMap[$cr['code']] = $cid;
             }
         }
 
-        $pdo->prepare('DELETE FROM faculty_members')->execute();
-        $ins = $pdo->prepare(
-            'INSERT INTO faculty_members (id, name, email, school_id, rank_title, cluster, status)
-             VALUES (?, ?, ?, ?, ?, ?, ?)'
-        );
+        // Snapshot prior assignment metadata so toggling/re-saving preserves status/scope/assignedBy
+        $priorAssignMeta = [];
+        foreach ($pdo->query('SELECT faculty_id, course_id, assigned_by_user_id, delegation_status, access_scope FROM faculty_course_assignments')->fetchAll() as $pa) {
+            $priorAssignMeta[$pa['faculty_id'] . ':' . (int)$pa['course_id']] = $pa;
+        }
+
+        $nowExpr = is_mysql() ? 'NOW()' : "datetime('now')";
+        $userUpsertSql = is_mysql()
+            ? "INSERT INTO users (id, email, password_hash, first_name, last_name, avatar_initials, role_id, school_id, program_code, is_active, created_at, updated_at)
+               VALUES (?, ?, ?, ?, ?, ?, 'faculty', ?, ?, 1, NOW(), NOW())
+               ON DUPLICATE KEY UPDATE
+                 email = VALUES(email),
+                 first_name = VALUES(first_name),
+                 last_name = VALUES(last_name),
+                 school_id = VALUES(school_id),
+                 program_code = VALUES(program_code),
+                 updated_at = NOW()"
+            : "INSERT INTO users (id, email, password_hash, first_name, last_name, avatar_initials, role_id, school_id, program_code, is_active, created_at, updated_at)
+               VALUES (?, ?, ?, ?, ?, ?, 'faculty', ?, ?, 1, datetime('now'), datetime('now'))
+               ON CONFLICT(id) DO UPDATE SET
+                 email = excluded.email,
+                 first_name = excluded.first_name,
+                 last_name = excluded.last_name,
+                 school_id = excluded.school_id,
+                 program_code = excluded.program_code,
+                 updated_at = datetime('now')";
+        $insUser = $pdo->prepare($userUpsertSql);
+
+        $facUpsertSql = is_mysql()
+            ? 'INSERT INTO faculty_members (id, user_id, rank_title, cluster, status)
+               VALUES (?, ?, ?, ?, ?)
+               ON DUPLICATE KEY UPDATE
+                 user_id = VALUES(user_id),
+                 rank_title = VALUES(rank_title),
+                 cluster = VALUES(cluster),
+                 status = VALUES(status)'
+            : 'INSERT INTO faculty_members (id, user_id, rank_title, cluster, status)
+               VALUES (?, ?, ?, ?, ?)
+               ON CONFLICT(id) DO UPDATE SET
+                 user_id = excluded.user_id,
+                 rank_title = excluded.rank_title,
+                 cluster = excluded.cluster,
+                 status = excluded.status';
+        $insFac = $pdo->prepare($facUpsertSql);
+
+        $delAssign = $pdo->prepare('DELETE FROM faculty_course_assignments WHERE faculty_id = ?');
         $insAssign = $pdo->prepare(
-            'INSERT INTO faculty_course_assignments (faculty_id, course_id, course_code, sort_order)
-             VALUES (?, ?, ?, ?)'
+            "INSERT INTO faculty_course_assignments (faculty_id, course_id, assigned_by_user_id, delegation_status, access_scope, sort_order, updated_at)
+             VALUES (?, ?, ?, ?, ?, ?, {$nowExpr})"
         );
+
+        $incomingFacIds = [];
         foreach ($faculty as $idx => $fm) {
             $id = (string)($fm['id'] ?? "fac_{$idx}");
-            $sid = !empty($fm['school']) && isset($schoolIds[(string)$fm['school']]) ? (string)$fm['school'] : null;
-            $ins->execute([
-                $id,
-                (string)($fm['name'] ?? ''),
-                (string)($fm['email'] ?? ''),
+            $incomingFacIds[] = $id;
+            $email = trim((string)($fm['email'] ?? "{$id}@apc.edu.ph"));
+            $userId = (string)($fm['userId'] ?? $existingFacUser[$id] ?? $userByEmail[strtolower($email)] ?? ("usr-" . preg_replace('/[^a-z0-9_-]+/i', '-', $id)));
+
+            $fullName = trim((string)($fm['name'] ?? 'Faculty Member'));
+            $nameParts = preg_split('/\s+/', $fullName, 2) ?: ['Faculty', 'Member'];
+            $firstName = (string)($fm['firstName'] ?? $nameParts[0]);
+            $lastName = (string)($fm['lastName'] ?? ($nameParts[1] ?? ''));
+            $initials = strtoupper(substr($firstName, 0, 1) . substr($lastName !== '' ? $lastName : $firstName, 0, 1));
+            $sid = !empty($fm['school']) && isset($schoolIds[(string)$fm['school']]) ? (string)$fm['school'] : 'soe';
+            $prog = !empty($fm['programCode']) && isset($progCodes[(string)$fm['programCode']]) ? (string)$fm['programCode'] : 'BSCpE';
+
+            $insUser->execute([
+                $userId,
+                $email,
+                make_password_hash_php($userId, 'apc2026'),
+                $firstName,
+                $lastName,
+                $initials,
                 $sid,
+                $prog,
+            ]);
+            $userIds[$userId] = true;
+
+            $insFac->execute([
+                $id,
+                $userId,
                 (string)($fm['rank'] ?? ''),
                 (string)($fm['cluster'] ?? ''),
                 (string)($fm['status'] ?? 'Active'),
             ]);
-            $coursesList = $fm['assignedCourses'] ?? $fm['courses'] ?? [];
-            $seen = [];
-            foreach ($coursesList as $cIdx => $cc) {
-                $cc = trim((string)$cc);
-                if ($cc === '' || isset($seen[$cc])) continue;
-                $seen[$cc] = true;
-                $insAssign->execute([
-                    $id,
-                    $courseIdMap[$cc] ?? null,
-                    $cc,
-                    $cIdx,
-                ]);
+
+            $delAssign->execute([$id]);
+
+            $seenCourseIds = [];
+            if (!empty($fm['assignments']) && is_array($fm['assignments'])) {
+                foreach ($fm['assignments'] as $cIdx => $as) {
+                    $cc = trim((string)($as['courseCode'] ?? ''));
+                    $cid = isset($as['courseId']) && isset($validCourseIds[(int)$as['courseId']])
+                        ? (int)$as['courseId']
+                        : ($courseIdMap[$cc] ?? null);
+                    if (!$cid || isset($seenCourseIds[$cid])) continue;
+                    $seenCourseIds[$cid] = true;
+                    $prev = $priorAssignMeta["{$id}:{$cid}"] ?? [];
+                    $ab = (string)($as['assignedByUserId'] ?? $prev['assigned_by_user_id'] ?? 'usr-pd-bscpe');
+                    if (!isset($userIds[$ab])) $ab = 'usr-pd-bscpe';
+                    $insAssign->execute([
+                        $id,
+                        $cid,
+                        $ab,
+                        (string)($as['delegationStatus'] ?? $prev['delegation_status'] ?? 'Assigned'),
+                        (string)($as['accessScope'] ?? $prev['access_scope'] ?? 'SO_Mapping'),
+                        $cIdx,
+                    ]);
+                }
+            } else {
+                $coursesList = $fm['assignedCourses'] ?? $fm['courses'] ?? [];
+                foreach ($coursesList as $cIdx => $cc) {
+                    $cc = trim((string)$cc);
+                    $cid = $courseIdMap[$cc] ?? null;
+                    if (!$cid || isset($seenCourseIds[$cid])) continue;
+                    $seenCourseIds[$cid] = true;
+                    $prev = $priorAssignMeta["{$id}:{$cid}"] ?? [];
+                    $ab = (string)($prev['assigned_by_user_id'] ?? 'usr-pd-bscpe');
+                    if (!isset($userIds[$ab])) $ab = 'usr-pd-bscpe';
+                    $insAssign->execute([
+                        $id,
+                        $cid,
+                        $ab,
+                        (string)($prev['delegation_status'] ?? 'Assigned'),
+                        (string)($prev['access_scope'] ?? 'SO_Mapping'),
+                        $cIdx,
+                    ]);
+                }
             }
         }
+
+        // Prune removed faculty members cleanly
+        if (!empty($incomingFacIds)) {
+            $ph = implode(',', array_fill(0, count($incomingFacIds), '?'));
+            $pdo->prepare("DELETE FROM faculty_members WHERE id NOT IN ({$ph})")->execute($incomingFacIds);
+        } else {
+            $pdo->prepare('DELETE FROM faculty_members')->execute();
+        }
+
         $pdo->commit();
-        json_ok(['count' => count($faculty)]);
+        json_ok(['count' => count($faculty), 'faculty' => fetch_faculty_full($pdo)]);
     }
 
     json_error('Method not allowed', 405);

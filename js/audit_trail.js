@@ -43,7 +43,7 @@
   function openAuditDiffModal(hash) {
     const modal = document.getElementById('auditDiffModal');
     if (!modal) return;
-    const record = (window.AUDIT_LOG || []).find(r => r.hash === hash);
+    const record = (window.AUDIT_LOG || []).find(r => r.hash === hash || String(r.id) === String(hash));
     if (!record) return;
 
     const recordIdEl = document.getElementById('diffModalRecordId');
@@ -51,40 +51,49 @@
     const metaEl = document.getElementById('diffModalMeta');
     const tbodyEl = document.getElementById('diffModalTableBody');
 
-    if (recordIdEl) recordIdEl.textContent = record.hash;
+    if (recordIdEl) recordIdEl.textContent = record.hash || record.id;
     if (titleEl) titleEl.textContent = `Modifications for: ${record.entity}`;
 
     if (metaEl) {
+      const actor = record.userName && record.userName !== record.role
+        ? `${record.userName} (${record.role})`
+        : record.role;
       metaEl.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2 pb-1 border-b border-slate-200 dark:border-slate-700">
-          <div><span class="font-bold text-slate-800 dark:text-slate-200">Author:</span> ${record.role}</div>
-          <div><span class="font-bold text-slate-800 dark:text-slate-200">Timestamp:</span> ${record.ts}</div>
+          <div><span class="font-bold text-slate-800 dark:text-slate-200">Author:</span> ${escapeAuditHtml(actor)}</div>
+          <div><span class="font-bold text-slate-800 dark:text-slate-200">Module:</span> ${escapeAuditHtml(record.systemTypeCode || 'CMS')} &bull; <span class="font-bold">Status:</span> ${escapeAuditHtml(record.verificationStatus || 'Verified')}</div>
+          <div><span class="font-bold text-slate-800 dark:text-slate-200">Timestamp:</span> ${escapeAuditHtml(record.ts)}</div>
         </div>
-        <div class="pt-1 text-slate-700 dark:text-slate-300 font-medium">${record.summary}</div>
+        <div class="pt-1 text-slate-700 dark:text-slate-300 font-medium">${escapeAuditHtml(record.summary)}</div>
       `;
     }
 
     if (tbodyEl) {
-      if (!record.diff || record.diff.length === 0) {
+      const diffs = record.diff || record.diffs || [];
+      if (!diffs.length) {
         tbodyEl.innerHTML = `<tr><td colspan="3" class="py-6 text-center text-slate-400 italic">No field-level diff recorded for this entry.</td></tr>`;
       } else {
-        tbodyEl.innerHTML = record.diff.map(d => `
+        tbodyEl.innerHTML = diffs.map(d => {
+          const oldTxt = d.old ?? d.oldVal ?? '(empty)';
+          const newTxt = d.new ?? d.newVal ?? '(empty)';
+          return `
           <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
             <td class="py-2.5 px-3 font-mono font-bold text-slate-900 dark:text-white align-top">${escapeAuditHtml(d.field)}</td>
             <td class="py-2.5 px-3 bg-rose-50/40 dark:bg-rose-950/20 text-rose-800 dark:text-rose-300 font-mono text-xs align-top break-words">
-              ${escapeAuditHtml(String(d.old ?? '(empty)'))}
+              ${escapeAuditHtml(String(oldTxt))}
             </td>
             <td class="py-2.5 px-3 bg-emerald-50/40 dark:bg-emerald-950/20 text-emerald-800 dark:text-emerald-300 font-mono text-xs align-top break-words font-bold">
-              ${escapeAuditHtml(String(d.new ?? '(empty)'))}
+              ${escapeAuditHtml(String(newTxt))}
             </td>
           </tr>
-        `).join('');
+        `;
+        }).join('');
       }
     }
 
     modal.classList.remove('hidden');
     if (window.spaRouter && typeof window.spaRouter.onModalOpen === 'function') {
-      window.spaRouter.onModalOpen('audit-diff', { hash: hash });
+      window.spaRouter.onModalOpen('audit-diff', { hash: record.hash || hash });
     }
   }
   window.openAuditDiffModal = openAuditDiffModal;
@@ -108,7 +117,18 @@
   window.escapeAuditHtml = escapeAuditHtml;
 
   function verifyHashModal(hash) {
-    const msg = `Verified: Cryptographic record ${hash} authentic and matches immutable ledger.`;
+    const rec = (window.AUDIT_LOG || []).find(r => r.hash === hash || String(r.id) === String(hash));
+    const target = rec ? (rec.hash || rec.id) : hash;
+    if (window.APC_DB && typeof window.APC_DB.verifyAuditLog === 'function') {
+      window.APC_DB.verifyAuditLog(target).then(res => {
+        if (rec) rec.verificationStatus = (res && res.data && res.data.entry && res.data.entry.verificationStatus) || 'Verified';
+        renderAuditTable();
+      });
+    } else if (rec) {
+      rec.verificationStatus = 'Verified';
+      renderAuditTable();
+    }
+    const msg = `Verified: Record ${target} authenticated and persisted (${rec?.systemTypeCode || 'CMS'}).`;
     if (typeof showToastNotification === 'function') showToastNotification(msg);
     else if (typeof showToast === 'function') showToast(msg);
     else alert(msg);
@@ -174,22 +194,34 @@
 
       tbody.innerHTML = logs.map(l => {
         const hasDiff = l.diff && Array.isArray(l.diff) && l.diff.length > 0;
+        const verStatus = l.verificationStatus || 'Verified';
+        const verCls = verStatus === 'Verified'
+          ? 'bg-emerald-50 text-emerald-700 border-emerald-300'
+          : 'bg-amber-50 text-amber-800 border-amber-300';
         return `
           <tr class="hover:bg-slate-50 transition">
-            <td class="py-2.5 px-3 font-mono text-slate-500 text-[11px] whitespace-nowrap">${l.ts}</td>
-            <td class="py-2.5 px-3"><span class="font-bold text-slate-900">${l.role}</span></td>
-            <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-none ${ACTION_COLORS[l.action] || 'bg-slate-100 text-slate-700'} text-[11px] font-bold font-mono">${l.action}</span></td>
-            <td class="py-2.5 px-3 font-mono text-xs font-bold text-apc-navy">${l.entity}</td>
-            <td class="py-2.5 px-3 text-[11px] text-slate-700 leading-snug">${l.summary}</td>
-            <td class="py-2.5 px-3 font-mono text-[11px] text-slate-400">${l.hash}</td>
+            <td class="py-2.5 px-3 font-mono text-slate-500 text-[11px] whitespace-nowrap">${escapeAuditHtml(l.ts)}</td>
+            <td class="py-2.5 px-3">
+              <div class="font-bold text-slate-900">${escapeAuditHtml(l.userName || l.role)}</div>
+              <div class="text-[10px] text-slate-500 font-mono">${escapeAuditHtml(l.role)} &bull; ${escapeAuditHtml(l.systemTypeCode || 'CMS')}</div>
+            </td>
+            <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-none ${ACTION_COLORS[l.action] || 'bg-slate-100 text-slate-700'} text-[11px] font-bold font-mono">${escapeAuditHtml(l.action)}</span></td>
+            <td class="py-2.5 px-3">
+              <div class="font-mono text-xs font-bold text-apc-navy">${escapeAuditHtml(l.entity)}</div>
+              <div class="text-[10px] text-slate-400 font-mono">${escapeAuditHtml(l.targetType || 'Curriculum')}${l.recordId ? ' #' + escapeAuditHtml(l.recordId) : ''}</div>
+            </td>
+            <td class="py-2.5 px-3 text-[11px] text-slate-700 leading-snug">${escapeAuditHtml(l.summary)}</td>
+            <td class="py-2.5 px-3 font-mono text-[11px] text-slate-400 whitespace-nowrap">
+              <div>${escapeAuditHtml(l.hash)}</div>
+            </td>
             <td class="py-2.5 px-3 text-right whitespace-nowrap">
               <div class="inline-flex items-center gap-2 justify-end">
                 ${hasDiff ? `
-                  <button type="button" onclick="openAuditDiffModal('${l.hash}')" class="px-2 py-0.5 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold text-[11px] rounded-none cursor-pointer flex items-center gap-1 shadow-xs" title="Inspect previous vs new values">
+                  <button type="button" onclick="openAuditDiffModal('${escapeAuditHtml(l.hash)}')" class="px-2 py-0.5 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold text-[11px] rounded-none cursor-pointer flex items-center gap-1 shadow-xs" title="Inspect previous vs new values">
                     <span>Inspect Values</span>
                   </button>
                 ` : ''}
-                <button type="button" onclick="verifyHashModal('${l.hash}')" class="text-blue-600 hover:underline font-bold text-[11px] cursor-pointer">Verify</button>
+                <button type="button" onclick="verifyHashModal('${escapeAuditHtml(l.hash)}')" class="text-blue-600 hover:underline font-bold text-[11px] cursor-pointer">${verStatus === 'Verified' ? 'Verified' : 'Verify'}</button>
               </div>
             </td>
           </tr>

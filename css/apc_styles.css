@@ -4,8 +4,8 @@
     *, *::before, *::after,
     html, body, button, input, select, textarea,
     p, span, div, a, h1, h2, h3, h4, h5, h6, label, table, th, td,
-    code, kbd, samp, pre, .font-sans, .font-mono {
-      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif !important;
+    code, kbd, samp, pre, svg, text, .font-sans, .font-mono {
+      font-family: "Segoe UI", sans-serif !important;
     }
 
 /* =========================================================================
@@ -469,7 +469,7 @@
         overflow: visible !important;
         background: white !important;
         color: black !important;
-        font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif !important;
+        font-family: "Segoe UI", sans-serif !important;
       }
       header, nav, #flowchartDetailDrawer, #cycleModal, #batchModal, #toastNotification, .no-print, aside, #sidebar, #ramsFooter, footer {
         display: none !important;
@@ -1903,6 +1903,41 @@
     #flowColSO > div[class*="ring-"] p {
       -webkit-line-clamp: unset;
       display: block;
+    }
+
+    /* ========================================================================= */
+    /* RESPONSIVE INTERACTIVE BUTTON HOVER & FOCUS POLISH                        */
+    /* ========================================================================= */
+    button,
+    [role="button"],
+    a.btn {
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+    }
+
+    main button:not(:disabled):not(.dash-tab-btn):not([id^="vh-"]):not([id^="obe-tab-"]):hover,
+    #loginLandingScreen button:not(:disabled):hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px -2px rgba(0, 40, 85, 0.16);
+    }
+
+    main button:not(:disabled):not(.dash-tab-btn):not([id^="vh-"]):not([id^="obe-tab-"]):active,
+    #loginLandingScreen button:not(:disabled):active {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      button,
+      [role="button"],
+      a.btn {
+        transition: none !important;
+      }
+      main button:hover,
+      main button:active,
+      #loginLandingScreen button:hover,
+      #loginLandingScreen button:active {
+        transform: none !important;
+      }
     }
 
 

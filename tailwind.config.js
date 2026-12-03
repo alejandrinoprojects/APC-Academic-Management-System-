@@ -13,8 +13,8 @@ module.exports = {
         '2xs': '0 1px 1px 0 rgba(0, 0, 0, 0.03)',
       },
       fontFamily: {
-        sans: ['"Segoe UI"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-        mono: ['"Segoe UI"', 'ui-sans-serif', 'sans-serif'],
+        sans: ['"Segoe UI"', 'sans-serif'],
+        mono: ['"Segoe UI"', 'sans-serif'],
       },
       colors: {
         apc: {

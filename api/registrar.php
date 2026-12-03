@@ -9,28 +9,57 @@ try {
     if ($method === 'GET') {
         $sheet = isset($_GET['sheet']) ? (int)$_GET['sheet'] : null;
         if ($sheet !== null && $sheet >= 1 && $sheet <= 7) {
-            $stmt = $pdo->prepare('SELECT * FROM registrar_documents WHERE sheet_index = ?');
+            $stmt = $pdo->prepare(
+                'SELECT rd.*, ce.title AS edition_title, ce.academic_years
+                 FROM registrar_documents rd
+                 JOIN curriculum_editions ce ON ce.code = rd.edition_code
+                 WHERE rd.sheet_index = ?'
+            );
             $stmt->execute([$sheet]);
             $row = $stmt->fetch();
             if (!$row) json_error('Sheet not found', 404);
             json_ok([
                 'sheet' => (int)$row['sheet_index'],
+                'editionCode' => $row['edition_code'],
+                'docType' => $row['doc_type'],
+                'editionTitle' => $row['edition_title'],
+                'academicYears' => $row['academic_years'],
                 'title' => $row['title'],
                 'docHtml' => $row['doc_html'],
                 'excelSheet' => json_decode($row['excel_sheet_json'], true),
+                'updatedAt' => $row['updated_at'],
             ]);
         }
 
-        $stmt = $pdo->prepare('SELECT * FROM registrar_documents ORDER BY sheet_index ASC');
+        $stmt = $pdo->prepare(
+            'SELECT rd.*, ce.title AS edition_title, ce.academic_years
+             FROM registrar_documents rd
+             JOIN curriculum_editions ce ON ce.code = rd.edition_code
+             ORDER BY rd.sheet_index ASC'
+        );
         $stmt->execute();
         $docs = [];
         $excelSheets = [];
+        $meta = [];
         foreach ($stmt->fetchAll() as $r) {
             $idx = (string)$r['sheet_index'];
             $docs[$idx] = $r['doc_html'];
             $excelSheets[$idx] = json_decode($r['excel_sheet_json'], true);
+            $meta[] = [
+                'sheetIndex' => (int)$r['sheet_index'],
+                'editionCode' => $r['edition_code'],
+                'docType' => $r['doc_type'],
+                'editionTitle' => $r['edition_title'],
+                'academicYears' => $r['academic_years'],
+                'title' => $r['title'],
+                'updatedAt' => $r['updated_at'],
+            ];
         }
-        json_ok(['registrarDocs' => $docs, 'officialExcelSheets' => $excelSheets]);
+        json_ok([
+            'registrarDocs' => $docs,
+            'officialExcelSheets' => $excelSheets,
+            'registrarDocsMeta' => $meta,
+        ]);
     }
 
     if ($method === 'PUT' || $method === 'POST') {
@@ -39,7 +68,7 @@ try {
         if ($sheet < 1 || $sheet > 7) {
             json_error('Valid sheet index (1..7) required', 400);
         }
-        $nowExpr = is_mysql() ? 'NOW()' : 'datetime(\'now\')';
+        $nowExpr = is_mysql() ? 'NOW()' : "datetime('now')";
         $stmt = $pdo->prepare(
             "UPDATE registrar_documents
              SET doc_html = COALESCE(?, doc_html),

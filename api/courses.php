@@ -15,14 +15,24 @@ function build_category_lookup(PDO $pdo): array {
     return $map;
 }
 
+function build_benchmark_set(PDO $pdo): array {
+    $set = [];
+    foreach ($pdo->query('SELECT id FROM ched_benchmarks')->fetchAll(PDO::FETCH_COLUMN) as $id) {
+        $set[$id] = true;
+    }
+    return $set;
+}
+
 function build_so_lookup_for_edition(PDO $pdo, string $edition): array {
     $prefVer = match (true) {
         $edition === 'CPE2027' => 'SO-2027',
+        $edition === 'CPE2025' => 'SO-2025',
         $edition === 'CPE2021' || str_starts_with($edition, 'BSCpE-') => 'SO-2021',
         default => 'SO-2026',
     };
     $lookup = [];
-    $stmt = $pdo->query("SELECT id, version_id, item_key FROM obe_student_outcomes WHERE version_id IN ('SO-2026', " . $pdo->quote($prefVer) . ")");
+    $stmt = $pdo->prepare("SELECT id, version_id, item_key FROM obe_student_outcomes WHERE version_id IN ('SO-2026', ?)");
+    $stmt->execute([$prefVer]);
     foreach ($stmt->fetchAll() as $r) {
         $k = strtolower((string)$r['item_key']);
         if ($r['version_id'] === $prefVer || !isset($lookup[$k])) {
@@ -46,25 +56,16 @@ function extract_course_so_map(array $c): array {
     return is_array($soMap) ? $soMap : [];
 }
 
-function refresh_edition_totals(PDO $pdo, string $edition): void {
-    $stmt = $pdo->prepare('SELECT COUNT(*) AS cnt, COALESCE(SUM(units), 0) AS total_units FROM courses WHERE edition_code = ?');
-    $stmt->execute([$edition]);
-    $row = $stmt->fetch();
-    $upd = $pdo->prepare('UPDATE curriculum_editions SET course_count = ?, total_units = ? WHERE code = ?');
-    $upd->execute([(int)($row['cnt'] ?? 0), (float)($row['total_units'] ?? 0), $edition]);
-}
-
-function relink_faculty_courses(PDO $pdo): void {
-    $codeMap = [];
-    foreach ($pdo->query("SELECT id, code, edition_code FROM courses ORDER BY CASE WHEN edition_code = 'CPE2026' THEN 0 ELSE 1 END, id ASC")->fetchAll() as $r) {
-        if (!isset($codeMap[$r['code']])) {
-            $codeMap[$r['code']] = (int)$r['id'];
-        }
+function resolve_course_benchmark_id(array $c, array $bmSet, ?string $existingBmId): ?string {
+    $hasKey = array_key_exists('chedBenchmarkId', $c) || array_key_exists('ched_benchmark_id', $c);
+    if (!$hasKey) {
+        return $existingBmId;
     }
-    $upd = $pdo->prepare('UPDATE faculty_course_assignments SET course_id = ? WHERE course_code = ?');
-    foreach ($pdo->query('SELECT DISTINCT course_code FROM faculty_course_assignments')->fetchAll(PDO::FETCH_COLUMN) as $cc) {
-        $upd->execute([$codeMap[$cc] ?? null, $cc]);
+    $cand = trim((string)($c['chedBenchmarkId'] ?? $c['ched_benchmark_id'] ?? ''));
+    if ($cand === '') {
+        return null;
     }
+    return isset($bmSet[$cand]) ? $cand : $existingBmId;
 }
 
 try {
@@ -80,13 +81,22 @@ try {
         $edition = (string)($body['edition'] ?? 'CPE2026');
 
         $catLookup = build_category_lookup($pdo);
+        $bmSet = build_benchmark_set($pdo);
         $soLookup = build_so_lookup_for_edition($pdo, $edition);
 
+        $existingBmStmt = $pdo->prepare('SELECT code, ched_benchmark_id FROM courses WHERE edition_code = ?');
+        $existingBmStmt->execute([$edition]);
+        $existingBmMap = [];
+        foreach ($existingBmStmt->fetchAll() as $er) {
+            $existingBmMap[$er['code']] = $er['ched_benchmark_id'] ?? null;
+        }
+
         $upsertSql = is_mysql()
-            ? 'INSERT INTO courses (edition_code, category_id, row_num, year, term, col_num, code, title, description, units, lec, lab)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ? 'INSERT INTO courses (edition_code, category_id, ched_benchmark_id, row_num, year, term, col_num, code, title, description, units, lec, lab)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                ON DUPLICATE KEY UPDATE
                  category_id = VALUES(category_id),
+                 ched_benchmark_id = VALUES(ched_benchmark_id),
                  row_num = VALUES(row_num),
                  year = VALUES(year),
                  term = VALUES(term),
@@ -96,10 +106,11 @@ try {
                  units = VALUES(units),
                  lec = VALUES(lec),
                  lab = VALUES(lab)'
-            : 'INSERT INTO courses (edition_code, category_id, row_num, year, term, col_num, code, title, description, units, lec, lab)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            : 'INSERT INTO courses (edition_code, category_id, ched_benchmark_id, row_num, year, term, col_num, code, title, description, units, lec, lab)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                ON CONFLICT(edition_code, code) DO UPDATE SET
                  category_id = excluded.category_id,
+                 ched_benchmark_id = excluded.ched_benchmark_id,
                  row_num = excluded.row_num,
                  year = excluded.year,
                  term = excluded.term,
@@ -133,16 +144,19 @@ try {
             $insStmt = $pdo->prepare($upsertSql);
             foreach ($courses as $idx => $c) {
                 if (empty($c['code'])) continue;
+                $code = (string)$c['code'];
                 $catRaw = trim((string)($c['category'] ?? $c['group'] ?? ''));
                 $catId = $catLookup[$catRaw] ?? $catLookup[strtolower($catRaw)] ?? 'cat-core';
+                $bmId = resolve_course_benchmark_id($c, $bmSet, $existingBmMap[$code] ?? null);
                 $insStmt->execute([
                     $edition,
                     $catId,
+                    $bmId,
                     $c['row'] ?? ($idx + 1),
                     (int)($c['year'] ?? 1),
                     (int)($c['term'] ?? 1),
                     $c['col'] ?? null,
-                    (string)$c['code'],
+                    $code,
                     (string)($c['title'] ?? ''),
                     (string)($c['description'] ?? $c['desc'] ?? ''),
                     (float)($c['units'] ?? 0),
@@ -151,7 +165,6 @@ try {
                 ]);
             }
 
-            // Build code -> id map for this edition
             $idStmt = $pdo->prepare('SELECT id, code FROM courses WHERE edition_code = ?');
             $idStmt->execute([$edition]);
             $codeToId = [];
@@ -191,8 +204,6 @@ try {
                 }
             }
 
-            refresh_edition_totals($pdo, $edition);
-            relink_faculty_courses($pdo);
             $pdo->commit();
             json_ok(['edition' => $edition, 'count' => count($courses)]);
         }
@@ -202,18 +213,22 @@ try {
         if (empty($c['code'])) {
             json_error('Course code is required', 400);
         }
+        $code = (string)$c['code'];
         $pdo->beginTransaction();
         $catRaw = trim((string)($c['category'] ?? $c['group'] ?? ''));
         $catId = $catLookup[$catRaw] ?? $catLookup[strtolower($catRaw)] ?? 'cat-core';
+        $bmId = resolve_course_benchmark_id($c, $bmSet, $existingBmMap[$code] ?? null);
+
         $stmt = $pdo->prepare($upsertSql);
         $stmt->execute([
             $edition,
             $catId,
+            $bmId,
             $c['row'] ?? null,
             (int)($c['year'] ?? 1),
             (int)($c['term'] ?? 1),
             $c['col'] ?? null,
-            (string)$c['code'],
+            $code,
             (string)($c['title'] ?? ''),
             (string)($c['description'] ?? $c['desc'] ?? ''),
             (float)($c['units'] ?? 0),
@@ -227,7 +242,7 @@ try {
         foreach ($idStmt->fetchAll() as $r) {
             $codeToId[$r['code']] = (int)$r['id'];
         }
-        $cid = $codeToId[(string)$c['code']] ?? null;
+        $cid = $codeToId[$code] ?? null;
         if ($cid) {
             $pdo->prepare('DELETE FROM course_requisites WHERE course_id = ?')->execute([$cid]);
             $insReq = $pdo->prepare('INSERT INTO course_requisites (course_id, target_course_id, kind, sort_order) VALUES (?, ?, ?, ?)');
@@ -253,10 +268,8 @@ try {
             }
         }
 
-        refresh_edition_totals($pdo, $edition);
-        relink_faculty_courses($pdo);
         $pdo->commit();
-        json_ok(['code' => $c['code'], 'edition' => $edition]);
+        json_ok(['code' => $code, 'edition' => $edition]);
     }
 
     if ($method === 'DELETE') {
@@ -268,7 +281,6 @@ try {
         $pdo->beginTransaction();
         $stmt = $pdo->prepare('DELETE FROM courses WHERE edition_code = ? AND code = ?');
         $stmt->execute([$edition, $code]);
-        refresh_edition_totals($pdo, $edition);
         $pdo->commit();
         json_ok(['deleted' => $stmt->rowCount()]);
     }

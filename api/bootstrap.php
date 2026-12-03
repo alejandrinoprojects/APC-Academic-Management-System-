@@ -5,52 +5,124 @@ require_once __DIR__ . '/db.php';
 try {
     $pdo = get_db();
 
-    // Schools & Programs (joined from normalized tables)
-    $progsStmt = $pdo->query('SELECT * FROM programs ORDER BY sort_order ASC, code ASC');
+    // Roles
+    $roles = array_map(function ($r) {
+        return [
+            'id' => $r['id'],
+            'name' => $r['name'],
+            'clearanceLevel' => (int)$r['clearance_level'],
+            'accessScope' => $r['access_scope'],
+            'defaultHome' => $r['default_home'],
+            'description' => $r['description'] ?? '',
+        ];
+    }, $pdo->query('SELECT * FROM roles ORDER BY sort_order ASC, clearance_level DESC')->fetchAll());
+
+    // Sanitized Users (never expose password_hash)
+    $users = fetch_sanitized_users($pdo);
+
+    // System Types
+    $systemTypes = array_map(function ($r) {
+        return [
+            'id' => $r['id'],
+            'code' => $r['code'],
+            'name' => $r['name'],
+            'description' => $r['description'] ?? '',
+            'routeView' => $r['route_view'],
+        ];
+    }, $pdo->query('SELECT * FROM system_types ORDER BY sort_order ASC')->fetchAll());
+
+    // Schools & Programs joined with director users
+    $progsStmt = $pdo->query(
+        'SELECT p.*, u.first_name AS pd_first, u.last_name AS pd_last
+         FROM programs p
+         LEFT JOIN users u ON u.id = p.program_director_user_id
+         ORDER BY p.sort_order ASC, p.code ASC'
+    );
     $activeProgsBySchool = [];
     $allProgsBySchool = [];
+    $programToSchoolMap = [];
+    $archivedSoePrograms = [];
     foreach ($progsStmt->fetchAll() as $p) {
+        $pdName = trim((string)($p['pd_first'] ?? '') . ' ' . (string)($p['pd_last'] ?? ''));
+        $isProgArch = (int)$p['is_archived'] === 1;
         $progItem = [
             'code' => $p['code'],
+            'slug' => $p['slug'],
             'name' => $p['name'],
-            'archived' => (int)$p['is_archived'] === 1,
+            'director' => $pdName,
+            'programDirectorUserId' => $p['program_director_user_id'],
+            'archived' => $isProgArch,
         ];
         $allProgsBySchool[$p['school_id']][] = $progItem;
-        if ((int)$p['is_archived'] === 0) {
+        if (!$isProgArch) {
             $activeProgsBySchool[$p['school_id']][] = $progItem;
+        } elseif ($p['school_id'] === 'soe') {
+            $archivedSoePrograms[] = $p['code'];
         }
     }
 
-    $schoolsStmt = $pdo->query('SELECT * FROM schools ORDER BY is_archived ASC, sort_order ASC, id ASC');
+    $schoolsStmt = $pdo->query(
+        'SELECT s.*, u.first_name AS exd_first, u.last_name AS exd_last
+         FROM schools s
+         LEFT JOIN users u ON u.id = s.executive_director_user_id
+         ORDER BY s.is_archived ASC, s.sort_order ASC, s.id ASC'
+    );
     $activeSchools = [];
     $archivedSchools = [];
+    $schoolMetadata = [];
     foreach ($schoolsStmt->fetchAll() as $row) {
         $isArch = (int)$row['is_archived'] === 1;
+        $exdName = trim((string)($row['exd_first'] ?? '') . ' ' . (string)($row['exd_last'] ?? ''));
+        $progsForSchool = $isArch ? ($allProgsBySchool[$row['id']] ?? []) : ($activeProgsBySchool[$row['id']] ?? []);
         $item = [
             'id' => $row['id'],
+            'shortCode' => $row['short_code'],
             'name' => $row['name'],
+            'fullName' => $row['full_name'],
             'bannerTitle' => $row['banner_title'] ?? 'SCHOOL OF',
             'color' => $row['color'] ?? '#002855',
             'badgeBorder' => $row['badge_border'] ?? '',
             'badgeBg' => $row['badge_bg'] ?? '',
             'bannerGrad' => $row['banner_grad'] ?? '',
-            'director' => $row['director'] ?? '',
-            'programs' => $isArch ? ($allProgsBySchool[$row['id']] ?? []) : ($activeProgsBySchool[$row['id']] ?? []),
+            'director' => $exdName,
+            'executiveDirectorUserId' => $row['executive_director_user_id'],
+            'programs' => $progsForSchool,
         ];
         if (!empty($row['banner_image'])) $item['bannerImage'] = $row['banner_image'];
         if (!empty($row['logo_image'])) $item['logoImage'] = $row['logo_image'];
-        if ((int)$row['is_archived'] === 1) {
+
+        $schoolFullName = trim((string)($row['banner_title'] ?? 'SCHOOL OF') . ' ' . (string)$row['name']);
+        $metaObj = [
+            'id' => $row['id'],
+            'shortCode' => $row['short_code'],
+            'name' => $schoolFullName,
+            'fullName' => $row['full_name'],
+            'director' => $exdName,
+            'color' => $row['color'] ?? '#002855',
+            'archived' => $isArch,
+        ];
+        $schoolMetadata[$row['id']] = $metaObj;
+        $schoolMetadata[$row['short_code']] = $metaObj;
+
+        foreach (($allProgsBySchool[$row['id']] ?? []) as $pr) {
+            $programToSchoolMap[$pr['code']] = [
+                'schoolId' => $row['id'],
+                'schoolName' => $schoolFullName,
+                'schoolShort' => $row['short_code'],
+                'name' => $pr['name'],
+                'director' => $pr['director'],
+                'archived' => $pr['archived'],
+            ];
+        }
+        if ($isArch) {
             $archivedSchools[] = $item;
         } else {
             $activeSchools[] = $item;
         }
     }
 
-    // Pillars
-    $pillars = [];
-    foreach ($pdo->query('SELECT pillar_key, content_json FROM institutional_pillars')->fetchAll() as $r) {
-        $pillars[$r['pillar_key']] = json_decode($r['content_json'], true);
-    }
+    // Pillars derived dynamically from active OBE MVV & GA statements
+    $pillars = build_pillars_from_mvv($pdo);
 
     // Categories
     $categories = array_map(function ($r) {
@@ -64,12 +136,14 @@ try {
             'badgeBg' => $r['badge_bg_class'] ?? '',
             'dot' => $r['dot_class'] ?? '',
             'hex' => $r['hex_color'] ?? '#64748b',
+            'minUnits' => (float)$r['min_units'],
         ];
     }, $pdo->query('SELECT * FROM curriculum_categories ORDER BY sort_order ASC')->fetchAll());
 
     // Cohorts
     $cohorts = array_map(function ($r) {
         return [
+            'id' => $r['id'],
             'cohort' => (int)$r['cohort_num'],
             'label' => $r['label'],
             'curriculum' => $r['edition_code'],
@@ -77,57 +151,129 @@ try {
         ];
     }, $pdo->query('SELECT * FROM cohorts ORDER BY sort_order ASC, cohort_num ASC')->fetchAll());
 
-    // Courses across all editions
-    $activeEdKeys = ['CPE2027', 'CPE2026', 'CPE2025', 'CPE2024', 'CPE2023'];
-    $pastEdKeys = ['BSCpE-2021', 'BSCpE-2018', 'BSCpE-2015', 'BSCpE-2010'];
-    $allCourses = fetch_courses_by_editions($pdo, array_merge($activeEdKeys, ['CPE2021'], $pastEdKeys));
+    // Curriculum Editions summary from view
+    $edSummaryRows = $pdo->query('SELECT * FROM v_curriculum_edition_summary ORDER BY code DESC')->fetchAll();
+    $edSummaryByCode = [];
+    $allEdCodes = [];
+    $pastEdCodes = [];
+    $pastCodeSet = [];
+    foreach ($pdo->query('SELECT edition_code FROM past_editions ORDER BY sort_order ASC')->fetchAll() as $peRow) {
+        $pastEdCodes[] = $peRow['edition_code'];
+        $pastCodeSet[$peRow['edition_code']] = true;
+    }
 
+    $curriculumEditions = array_map(function ($r) use (&$edSummaryByCode, &$allEdCodes) {
+        $code = $r['code'];
+        $allEdCodes[] = $code;
+        $edSummaryByCode[$code] = $r;
+        return [
+            'code' => $code,
+            'program_code' => $r['program_code'],
+            'programCode' => $r['program_code'],
+            'programName' => $r['program_name'],
+            'schoolId' => $r['school_id'],
+            'systemTypeId' => $r['system_type_id'],
+            'systemTypeCode' => $r['system_type_code'],
+            'title' => $r['title'],
+            'academic_years' => $r['academic_years'],
+            'academicYears' => $r['academic_years'],
+            'status' => $r['status'],
+            'is_locked' => (int)$r['is_locked'],
+            'isLocked' => (int)$r['is_locked'] === 1,
+            'clonedFromCode' => $r['cloned_from_code'],
+            'description' => $r['description'] ?? '',
+            'effectiveDate' => $r['effective_date'] ?? '',
+            'course_count' => (int)$r['course_count'],
+            'courseCount' => (int)$r['course_count'],
+            'total_units' => (float)$r['total_units'],
+            'totalUnits' => (float)$r['total_units'],
+            'totalLec' => (float)$r['total_lec'],
+            'totalLab' => (float)$r['total_lab'],
+            'yearCount' => (int)$r['year_count'],
+            'termCount' => (int)$r['term_count'],
+        ];
+    }, $edSummaryRows);
+
+    // Fetch courses dynamically across all DB editions
+    $allCourses = fetch_courses_by_editions($pdo, $allEdCodes);
     $coursesByEdition = [];
-    foreach ($activeEdKeys as $k) {
-        $coursesByEdition[$k] = $allCourses[$k] ?? [];
+    $pastEditionsData = [];
+    foreach ($allEdCodes as $code) {
+        if (isset($pastCodeSet[$code])) {
+            $pastEditionsData[$code] = $allCourses[$code] ?? [];
+        } else {
+            $coursesByEdition[$code] = $allCourses[$code] ?? [];
+        }
     }
     $courses2026 = $coursesByEdition['CPE2026'] ?? [];
-    $courses2021 = $allCourses['CPE2021'] ?? [];
-    $pastEditionsData = [];
-    foreach ($pastEdKeys as $k) {
-        $pastEditionsData[$k] = $allCourses[$k] ?? [];
+    $courses2021 = $pastEditionsData['BSCpE-2021'] ?? [];
+
+    // Term unit loads (used both dynamically and for past_edition_years.units)
+    $termUnitLoads = [];
+    $yearUnitsByEdition = [];
+    foreach ($pdo->query('SELECT * FROM v_term_unit_loads ORDER BY edition_code ASC, year ASC, term ASC')->fetchAll() as $tl) {
+        $ed = $tl['edition_code'];
+        $yr = (int)$tl['year'];
+        $termUnitLoads[] = [
+            'editionCode' => $ed,
+            'year' => $yr,
+            'term' => (int)$tl['term'],
+            'courseCount' => (int)$tl['course_count'],
+            'totalLec' => (float)$tl['total_lec'],
+            'totalLab' => (float)$tl['total_lab'],
+            'totalUnits' => (float)$tl['total_units'],
+        ];
+        $yearUnitsByEdition[$ed][$yr] = ($yearUnitsByEdition[$ed][$yr] ?? 0.0) + (float)$tl['total_units'];
     }
 
-    // Curriculum Editions
-    $curriculumEditions = $pdo->query('SELECT * FROM curriculum_editions ORDER BY code DESC')->fetchAll();
-
-    // Past Editions Meta + Year Headers
+    // Past Editions Meta + dynamically summed Year Headers
     $yearsByPast = [];
-    foreach ($pdo->query('SELECT * FROM past_edition_years ORDER BY edition_key ASC, year_num ASC')->fetchAll() as $yr) {
-        $yearsByPast[$yr['edition_key']][] = [
-            'year' => (int)$yr['year_num'],
+    foreach ($pdo->query('SELECT * FROM past_edition_years ORDER BY edition_code ASC, year_num ASC')->fetchAll() as $yr) {
+        $ed = $yr['edition_code'];
+        $yNum = (int)$yr['year_num'];
+        $yrSum = (float)($yearUnitsByEdition[$ed][$yNum] ?? 0);
+        $yearsByPast[$ed][] = [
+            'year' => $yNum,
             'ay' => $yr['ay'],
             'title' => $yr['title'],
-            'units' => $yr['units'] ?? '',
+            'units' => number_format($yrSum, 1, '.', '') . 'u',
+            'totalUnits' => $yrSum,
             'bg' => $yr['bg_class'] ?? '',
             'text' => $yr['text_class'] ?? '',
         ];
     }
     $pastEditionsMeta = [];
-    foreach ($pdo->query('SELECT * FROM past_editions')->fetchAll() as $pe) {
-        $pastEditionsMeta[$pe['edition_key']] = [
-            'id' => $pe['edition_key'],
+    $peSql = 'SELECT pe.*, ce.title AS edition_title, ce.academic_years
+              FROM past_editions pe
+              JOIN curriculum_editions ce ON ce.code = pe.edition_code
+              ORDER BY pe.sort_order ASC';
+    foreach ($pdo->query($peSql)->fetchAll() as $pe) {
+        $ed = $pe['edition_code'];
+        $sumRow = $edSummaryByCode[$ed] ?? null;
+        $totUnits = $sumRow ? (float)$sumRow['total_units'] : 0.0;
+        $totCourses = $sumRow ? (int)$sumRow['course_count'] : 0;
+        $totYears = $sumRow ? (int)$sumRow['year_count'] : 4;
+        $totTerms = $sumRow ? (int)$sumRow['term_count'] : 12;
+        $pastEditionsMeta[$ed] = [
+            'id' => $ed,
             'editionTitle' => $pe['edition_title'],
             'generation' => $pe['generation'] ?? '',
             'academicYears' => $pe['academic_years'] ?? '',
             'badge' => $pe['badge'] ?? '',
             'badgeColor' => $pe['badge_color'] ?? '',
             'bannerBorder' => $pe['banner_border'] ?? '',
-            'totalYears' => (int)$pe['total_years'],
-            'totalTerms' => (int)$pe['total_terms'],
-            'totalUnits' => $pe['total_units'] ?? '',
-            'totalCourses' => $pe['total_courses'] ?? '',
-            'yearHeaders' => $yearsByPast[$pe['edition_key']] ?? [],
+            'totalYears' => $totYears,
+            'totalTerms' => $totTerms,
+            'totalUnits' => number_format($totUnits, 1, '.', '') . ' u',
+            'totalUnitsNum' => $totUnits,
+            'totalCourses' => $totCourses . ' Subj',
+            'totalCoursesNum' => $totCourses,
+            'yearHeaders' => $yearsByPast[$ed] ?? [],
         ];
     }
 
-    // OBE Versions & Active Flow Lists
-    [$versions, $itemsByVer] = build_obe_versions_payload($pdo);
+    // OBE Versions, Active Flow Lists & Mappings
+    [$versions, $itemsByVer, $mvvStatements] = build_obe_versions_payload($pdo);
     $activeGaId = resolve_obe_active_version($pdo, 'ga', 'GA-2024');
     $activePeoId = resolve_obe_active_version($pdo, 'peo', 'PEO-2026');
     $activeSoId = resolve_obe_active_version($pdo, 'so', 'SO-2026');
@@ -136,52 +282,118 @@ try {
     $flowPeos = $itemsByVer['peo'][$activePeoId] ?? [];
     $flowSos = $itemsByVer['so'][$activeSoId] ?? [];
 
-    // Curriculum Maps
-    $curriculumMaps = fetch_curriculum_maps($pdo);
-
-    // Faculty + Assignments
-    $facCourses = [];
-    foreach ($pdo->query('SELECT faculty_id, course_code FROM faculty_course_assignments ORDER BY sort_order ASC, id ASC')->fetchAll() as $fc) {
-        $facCourses[$fc['faculty_id']][] = $fc['course_code'];
-    }
-    $faculty = [];
-    foreach ($pdo->query('SELECT * FROM faculty_members ORDER BY id ASC')->fetchAll() as $r) {
-        $assigned = $facCourses[$r['id']] ?? [];
-        $faculty[] = [
-            'id' => $r['id'],
-            'name' => $r['name'],
-            'email' => $r['email'] ?? '',
-            'school' => $r['school_id'] ?? '',
-            'rank' => $r['rank_title'] ?? '',
-            'cluster' => $r['cluster'] ?? '',
-            'status' => $r['status'] ?? 'Active',
-            'courses' => $assigned,
-            'assignedCourses' => $assigned,
-        ];
-    }
-
-    // Audit Logs
-    $auditLogs = array_map(function ($r) {
+    $soPeoMappings = array_map(function ($r) {
+        $pk = $r['peo_item_key'];
         return [
-            'id' => (int)$r['id'],
-            'ts' => $r['ts'],
-            'role' => $r['role'],
-            'action' => $r['action'],
-            'entity' => $r['entity'],
-            'summary' => $r['summary'] ?? '',
-            'diff' => $r['diff_json'] ? json_decode($r['diff_json'], true) : null,
-            'hash' => $r['record_hash'] ?? '',
+            'soId' => $r['so_id'],
+            'soVersionId' => $r['so_version_id'],
+            'soKey' => $r['so_item_key'],
+            'peoId' => $r['peo_id'],
+            'peoVersionId' => $r['peo_version_id'],
+            'peoKey' => ctype_digit((string)$pk) ? (int)$pk : $pk,
+            'alignmentNotes' => $r['alignment_notes'] ?? '',
         ];
-    }, $pdo->query('SELECT * FROM audit_logs ORDER BY id ASC')->fetchAll());
+    }, $pdo->query(
+        'SELECT m.*, so.version_id AS so_version_id, so.item_key AS so_item_key,
+                p.version_id AS peo_version_id, p.item_key AS peo_item_key
+         FROM so_peo_mappings m
+         JOIN obe_student_outcomes so ON so.id = m.so_id
+         JOIN obe_peos p ON p.id = m.peo_id
+         ORDER BY so.sort_order ASC, p.sort_order ASC'
+    )->fetchAll());
 
-    // App Settings
+    $peoGaMappings = array_map(function ($r) {
+        $pk = $r['peo_item_key'];
+        $gk = $r['ga_item_key'];
+        return [
+            'peoId' => $r['peo_id'],
+            'peoVersionId' => $r['peo_version_id'],
+            'peoKey' => ctype_digit((string)$pk) ? (int)$pk : $pk,
+            'gaId' => $r['ga_id'],
+            'gaVersionId' => $r['ga_version_id'],
+            'gaKey' => ctype_digit((string)$gk) ? (int)$gk : $gk,
+            'alignmentNotes' => $r['alignment_notes'] ?? '',
+        ];
+    }, $pdo->query(
+        'SELECT m.*, p.version_id AS peo_version_id, p.item_key AS peo_item_key,
+                ga.version_id AS ga_version_id, ga.item_key AS ga_item_key
+         FROM peo_ga_mappings m
+         JOIN obe_peos p ON p.id = m.peo_id
+         JOIN obe_graduate_attributes ga ON ga.id = m.ga_id
+         ORDER BY p.sort_order ASC, ga.sort_order ASC'
+    )->fetchAll());
+
+    $gaMvvMappings = array_map(function ($r) {
+        $gk = $r['ga_item_key'];
+        return [
+            'gaId' => $r['ga_id'],
+            'gaVersionId' => $r['ga_version_id'],
+            'gaKey' => ctype_digit((string)$gk) ? (int)$gk : $gk,
+            'statementId' => $r['statement_id'],
+            'mvvVersionId' => $r['mvv_version_id'],
+            'statementKey' => $r['mvv_item_key'],
+            'statementCode' => $r['mvv_code'],
+            'statementType' => $r['statement_type'],
+            'alignmentNotes' => $r['alignment_notes'] ?? '',
+        ];
+    }, $pdo->query(
+        'SELECT m.*, ga.version_id AS ga_version_id, ga.item_key AS ga_item_key,
+                ms.version_id AS mvv_version_id, ms.item_key AS mvv_item_key,
+                ms.code AS mvv_code, ms.statement_type
+         FROM ga_mvv_mappings m
+         JOIN obe_graduate_attributes ga ON ga.id = m.ga_id
+         JOIN obe_mvv_statements ms ON ms.id = m.statement_id
+         ORDER BY ga.sort_order ASC, ms.sort_order ASC'
+    )->fetchAll());
+
+    // CHED Benchmarks
+    $chedBenchmarks = array_map(function ($r) {
+        return [
+            'id' => $r['id'],
+            'cmoReference' => $r['cmo_reference'],
+            'programCode' => $r['program_code'],
+            'categoryId' => $r['category_id'],
+            'sectionGroup' => $r['section_group'],
+            'courseClassification' => $r['course_classification'],
+            'courseTitle' => $r['course_title'],
+            'minLecHours' => (float)$r['min_lec_hours'],
+            'minLabHours' => (float)$r['min_lab_hours'],
+            'minCreditUnits' => (float)$r['min_credit_units'],
+            'notes' => $r['notes'] ?? '',
+            'sortOrder' => (int)$r['sort_order'],
+        ];
+    }, $pdo->query('SELECT * FROM ched_benchmarks ORDER BY sort_order ASC, id ASC')->fetchAll());
+
+    // Registrar Document metadata (without bulky HTML/JSON payloads)
+    $registrarDocsMeta = array_map(function ($r) {
+        return [
+            'sheetIndex' => (int)$r['sheet_index'],
+            'editionCode' => $r['edition_code'],
+            'docType' => $r['doc_type'],
+            'title' => $r['title'],
+            'updatedAt' => $r['updated_at'],
+        ];
+    }, $pdo->query('SELECT sheet_index, edition_code, doc_type, title, updated_at FROM registrar_documents ORDER BY sheet_index ASC')->fetchAll());
+
+    // Curriculum Maps, Faculty, Audit Logs
+    $curriculumMaps = fetch_curriculum_maps($pdo);
+    $faculty = fetch_faculty_full($pdo);
+    $auditLogs = fetch_audit_logs_full($pdo);
+
+    // App Settings + computed academic structure maps
     $settings = [];
     foreach ($pdo->query('SELECT setting_key, setting_value FROM app_settings')->fetchAll() as $r) {
         $decoded = json_decode($r['setting_value'], true);
         $settings[$r['setting_key']] = json_last_error() === JSON_ERROR_NONE ? $decoded : $r['setting_value'];
     }
+    $settings['school_metadata'] = $schoolMetadata;
+    $settings['program_to_school_map'] = $programToSchoolMap;
+    $settings['archived_soe_programs'] = $archivedSoePrograms;
 
     json_ok([
+        'roles' => $roles,
+        'users' => $users,
+        'systemTypes' => $systemTypes,
         'schools' => $activeSchools,
         'archivedSchools' => $archivedSchools,
         'pillars' => $pillars,
@@ -193,9 +405,16 @@ try {
         'pastEditionsData' => $pastEditionsData,
         'curriculumEditions' => $curriculumEditions,
         'pastEditionsMeta' => $pastEditionsMeta,
+        'chedBenchmarks' => $chedBenchmarks,
+        'termUnitLoads' => $termUnitLoads,
+        'registrarDocsMeta' => $registrarDocsMeta,
         'flowGas' => $flowGas,
         'flowPeos' => $flowPeos,
         'flowSos' => $flowSos,
+        'mvvStatements' => $mvvStatements,
+        'soPeoMappings' => $soPeoMappings,
+        'peoGaMappings' => $peoGaMappings,
+        'gaMvvMappings' => $gaMvvMappings,
         'versions' => $versions,
         'curriculumMaps' => $curriculumMaps,
         'faculty' => $faculty,

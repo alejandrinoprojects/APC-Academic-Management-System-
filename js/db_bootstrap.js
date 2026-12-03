@@ -2,6 +2,9 @@
   'use strict';
 
   const DB = {
+    roles: [],
+    users: [],
+    systemTypes: [],
     schools: [],
     archivedSchools: [],
     pillars: {},
@@ -13,9 +16,16 @@
     pastEditionsData: {},
     curriculumEditions: [],
     pastEditionsMeta: {},
+    chedBenchmarks: [],
+    termUnitLoads: [],
+    registrarDocsMeta: [],
     flowGas: [],
     flowPeos: [],
     flowSos: [],
+    mvvStatements: [],
+    soPeoMappings: [],
+    peoGaMappings: [],
+    gaMvvMappings: [],
     versions: { so: [], peo: [], ga: [], mvv: [] },
     curriculumMaps: [],
     faculty: [],
@@ -53,6 +63,11 @@
     'apc_peo_versions',
     'apc_ga_versions',
     'apc_mvv_versions',
+    'apc_obe_peo_so_links',
+    'apc_obe_peo_ga_links',
+    'apc_obe_ga_mvv_links',
+    'apc_curric_editions',
+    'apc_curric_versions',
   ];
   const isDbBackedLsKey = (k) =>
     DB_BACKED_LS_KEYS.includes(k) ||
@@ -220,14 +235,38 @@
     appendAuditLog(entry) {
       return postJson('api/audit.php', 'POST', { entry });
     },
+    verifyAuditLog(idOrHash, verificationStatus = 'Verified') {
+      const payload = typeof idOrHash === 'number' || /^\d+$/.test(String(idOrHash || ''))
+        ? { id: Number(idOrHash), verificationStatus }
+        : { hash: String(idOrHash || ''), verificationStatus };
+      return postJson('api/audit.php', 'PATCH', payload);
+    },
     saveObe(payload) {
+      return postJson('api/obe.php', 'PUT', payload);
+    },
+    saveObeLinks(payload) {
       return postJson('api/obe.php', 'PUT', payload);
     },
     saveVersions(payload) {
       return postJson('api/versions.php', 'PUT', payload);
     },
+    saveEdition(editionPayload) {
+      const payload = editionPayload && editionPayload.edition ? editionPayload : { edition: editionPayload };
+      return postJson('api/versions.php', 'POST', payload);
+    },
     savePillars(pillars) {
       return postJson('api/pillars.php', 'PUT', { pillars });
+    },
+    loginUser(payload) {
+      return postJson('api/auth.php', 'POST', payload);
+    },
+    getBenchmarks(edition = 'CPE2026') {
+      return fetch(`api/benchmarks.php?edition=${encodeURIComponent(edition)}`)
+        .then((r) => r.json())
+        .catch((err) => {
+          console.warn('[APC_DB] Benchmarks fetch failed:', err);
+          return { ok: false, error: String(err) };
+        });
     },
     saveSetting(key, value) {
       return postJson('api/kv.php', 'PUT', { key, value });

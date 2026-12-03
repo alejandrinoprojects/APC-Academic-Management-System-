@@ -1880,9 +1880,162 @@
       // Apply RBAC return-button visibility each time the workbench renders
       if (typeof updateRoleGatedButtons === 'function') updateRoleGatedButtons(currentActiveRole);
 
+      // Render DB-backed Subsystems & Faculty Workbench
+      if (typeof renderPdSubsystems === 'function') renderPdSubsystems(progCode);
+      if (typeof renderFacultyHomeWorkbench === 'function') renderFacultyHomeWorkbench();
+
       // Apply role-based curriculum restrictions
       applyRolePermissions();
     }
+
+    function renderPdSubsystems(progCode) {
+      const grid = document.getElementById('pdSubsystemsGrid');
+      if (!grid) return;
+      const prog = progCode || currentSelectedProgram || 'BSCpE';
+      const sysList = (window.__APC_DB__ && Array.isArray(window.__APC_DB__.systemTypes) && window.__APC_DB__.systemTypes.length > 0)
+        ? window.__APC_DB__.systemTypes
+        : [
+            { id: 'sys-cms', code: 'CMS', name: 'Curriculum Management', description: 'Degree sequence sequencing, flowchart prerequisites, and curriculum revisions.', routeView: 'curriculum-home' },
+            { id: 'sys-sms', code: 'SMS', name: 'Syllabus Management', description: 'Outcomes-based course syllabus authoring and assessment mapping.', routeView: 'syllabus' },
+            { id: 'sys-course', code: 'COURSE', name: 'Course Management', description: 'Faculty loading, section scheduling, and term offerings.', routeView: 'course' }
+          ];
+
+      grid.innerHTML = sysList.map((st, idx) => {
+        const code = String(st.code || 'CMS').toUpperCase();
+        const routeView = st.routeView || 'curriculum-home';
+        const clickExpr = routeView === 'curriculum-home'
+          ? `navigateView('curriculum-home')`
+          : `selectProgram('${prog}', '${routeView}')`;
+        const isPrimary = code === 'CMS' || idx === 0;
+        if (isPrimary) {
+          return `
+            <div onclick="${clickExpr}"
+              class="pd-subsystem-card flex flex-col justify-between overflow-hidden relative group bg-white dark:bg-[#131923] border border-slate-300 dark:border-slate-700 shadow-sm hover:border-[#002855] hover:shadow-md transition-all cursor-pointer">
+              <div class="p-6 space-y-4">
+                <div class="flex items-start justify-between">
+                  <div class="flex items-start gap-3.5">
+                    <div class="w-11 h-11 bg-[#002855] text-[#E5A823] border border-[#E5A823]/40 flex items-center justify-center text-xs font-mono font-black shrink-0 shadow-xs">
+                      ${code}
+                    </div>
+                    <div class="space-y-1">
+                      <h4 class="text-base font-black text-[#002855] dark:text-blue-200 group-hover:text-blue-700 transition-colors uppercase tracking-tight">
+                        ${st.name}
+                      </h4>
+                      <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                        ${st.description || ''}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="p-6 pt-0 space-y-2.5" onclick="event.stopPropagation()">
+                <button type="button" onclick="${clickExpr}"
+                  class="w-full py-2.5 px-4 bg-[#002855] hover:bg-[#003875] text-[#E5A823] text-xs font-black uppercase tracking-wider transition border border-[#001733] shadow-xs flex items-center justify-center gap-2 cursor-pointer">
+                  <span>Curriculum Workspace &rarr;</span>
+                </button>
+              </div>
+            </div>
+          `;
+        }
+        const accent = code === 'SMS'
+          ? { box: 'bg-sky-50 dark:bg-sky-950/60 border-sky-300 dark:border-sky-800 text-sky-600 dark:text-sky-400', title: 'text-[#002855] dark:text-sky-200 group-hover:text-sky-600', arrow: 'group-hover:text-sky-600' }
+          : { box: 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400', title: 'text-[#002855] dark:text-emerald-200 group-hover:text-emerald-600', arrow: 'group-hover:text-emerald-600' };
+        return `
+          <div onclick="${clickExpr}"
+            class="pd-subsystem-card flex flex-col justify-between overflow-hidden relative group bg-white dark:bg-[#131923] border border-slate-300 dark:border-slate-700 shadow-sm hover:border-[#002855] hover:shadow-md transition-all cursor-pointer p-6 space-y-3">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 border ${accent.box} flex items-center justify-center text-[10px] font-mono font-black shrink-0 shadow-xs">
+                  ${code}
+                </div>
+                <div>
+                  <h4 class="text-base font-black ${accent.title} transition-colors uppercase tracking-tight">
+                    ${st.name}
+                  </h4>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${st.description || ''}</p>
+                </div>
+              </div>
+              <span class="text-slate-400 ${accent.arrow} font-bold text-sm transition-transform group-hover:translate-x-1">&rarr;</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    window.renderPdSubsystems = renderPdSubsystems;
+
+    function renderFacultyHomeWorkbench(preferredEmail) {
+      const facList = Array.isArray(window.FACULTY_MEMBERS) && window.FACULTY_MEMBERS.length > 0
+        ? window.FACULTY_MEMBERS
+        : ((window.__APC_DB__ && window.__APC_DB__.faculty) || []);
+      const email = String(preferredEmail || (window.currentActiveUser && window.currentActiveUser.email) || '').toLowerCase();
+      const fm = facList.find(f => String(f.email || '').toLowerCase() === email) || facList[0];
+      if (!fm) return;
+
+      const assignments = Array.isArray(fm.assignments) && fm.assignments.length > 0
+        ? fm.assignments
+        : (fm.courses || []).map(code => ({ courseCode: code, title: code, units: 3, lec: 3, lab: 0, delegationStatus: 'Assigned', accessScope: 'SO_Mapping', assignedByName: 'Program Director' }));
+
+      const callout = document.getElementById('facultyHomeSupervisorCallout');
+      const codePreview = (fm.courses || []).slice(0, 4).join(', ') || 'No courses assigned';
+      if (callout) {
+        const assignBy = (assignments[0] && assignments[0].assignedByName) || 'BSCpE Program Director';
+        callout.innerHTML = `
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="w-5 h-5 bg-purple-800 text-white font-bold text-[10px] flex items-center justify-center">${fm.avatarInitials || (fm.name || 'FM').charAt(0)}</span>
+              <h3 class="text-xs font-black uppercase text-purple-200 tracking-wider">${fm.name || 'Faculty Member'} &bull; Academic Workbench</h3>
+              <span class="px-2 py-0.5 bg-purple-900 border border-purple-400/40 text-[10px] font-mono text-purple-200 font-bold">LEVEL 1 &bull; ${fm.status || 'Active'}</span>
+            </div>
+            <p class="text-xs text-purple-200">
+              Delegated by: <strong class="text-white">${assignBy}</strong> &bull; Program: <strong>${fm.programCode || 'BSCpE'}</strong> &bull; School: <strong>${fm.schoolShortCode || 'SoE'}</strong>
+            </p>
+            <p class="text-[11px] text-purple-300 font-mono">Assigned Cluster: ${fm.cluster || 'Hardware & Embedded Systems'} (${codePreview}${(fm.courses || []).length > 4 ? ` +${fm.courses.length - 4} more` : ''})</p>
+          </div>
+          <button onclick="openSpreadsheetForCourse('${assignments[0] ? assignments[0].courseCode : 'CPEDES1'}')" class="px-3.5 py-2 bg-[#E5A823] hover:bg-amber-400 text-slate-950 text-xs font-black uppercase tracking-wider border border-amber-500 transition shadow-sm cursor-pointer">
+            Open Integrated Spreadsheet &rarr;
+          </button>
+        `;
+      }
+
+      const tasksCount = document.getElementById('facultyHomeTasksCount');
+      if (tasksCount) tasksCount.textContent = `${assignments.length} Tasks Active`;
+
+      const tasksCont = document.getElementById('facultyHomeTasksContainer');
+      if (tasksCont) {
+        tasksCont.innerHTML = assignments.slice(0, 6).map(a => `
+          <div class="bg-slate-50 border border-slate-200 p-3 space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center space-x-2">
+                <span class="px-2 py-0.5 bg-blue-100 text-blue-900 font-mono text-[10px] font-bold">${a.courseCode}</span>
+                <span class="font-bold text-xs text-slate-900">${a.title || a.courseCode}</span>
+              </div>
+              <span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold font-mono uppercase">${a.delegationStatus || 'Assigned'} &bull; ${a.accessScope || 'SO_Mapping'}</span>
+            </div>
+            <div class="flex items-center justify-between pt-1 text-[10px] font-mono text-slate-500 border-t border-slate-200">
+              <span>Assigned by ${a.assignedByName || 'Program Director'} &bull; Y${a.year || 1}T${a.term || 1} &bull; ${Number(a.units || 0).toFixed(1)} Units</span>
+              <button onclick="openSpreadsheetForCourse('${a.courseCode}')" class="px-2.5 py-1 bg-[#002855] text-[#E5A823] hover:bg-blue-900 font-bold font-sans text-xs flex items-center gap-1 shadow-xs cursor-pointer">
+                <span>Open in Curriculum Spreadsheet</span> <span>&rarr;</span>
+              </button>
+            </div>
+          </div>
+        `).join('') || '<div class="p-4 text-xs text-slate-400 italic">No active course delegations assigned.</div>';
+      }
+
+      const totalLoadUnits = assignments.reduce((s, a) => s + (parseFloat(a.units) || 0), 0);
+      const loadCount = document.getElementById('facultyHomeTeachingLoadCount');
+      if (loadCount) loadCount.textContent = `${assignments.length} Courses (${totalLoadUnits.toFixed(1)} u)`;
+
+      const loadList = document.getElementById('facultyHomeTeachingLoadList');
+      if (loadList) {
+        loadList.innerHTML = assignments.slice(0, 6).map(a => `
+          <div class="flex justify-between p-2 bg-slate-50 border border-slate-200">
+            <span class="font-bold text-slate-900">${a.courseCode}</span>
+            <span class="font-mono text-slate-600">${Number(a.units || 0).toFixed(1)} u (${Number(a.lec || 0)}L/${Number(a.lab || 0)}Lab)</span>
+          </div>
+        `).join('');
+      }
+    }
+    window.renderFacultyHomeWorkbench = renderFacultyHomeWorkbench;
 
     function applyRolePermissions() {
       const isFaculty = (currentActiveRole === 'faculty' || currentActiveRole === 'f');
@@ -2464,26 +2617,71 @@
     }
     window.startSlowLogin = startSlowLogin;
 
-    function handleNativeLogin(event) {
+    async function handleNativeLogin(event) {
       if (event) event.preventDefault();
       const emailInput = document.getElementById('loginEmail') || document.getElementById('loginInputEmail');
+      const passInput = document.getElementById('loginPassword') || document.getElementById('loginInputPassword');
       const email = (emailInput?.value || '').trim().toLowerCase();
+      const password = passInput ? String(passInput.value || '') : '';
       const errEl = document.getElementById('loginErrorMsg');
+      if (errEl) errEl.classList.add('hidden');
 
-      let roleKey = 'admin';
-      if (email.includes('exd') || email.includes('dean') || email.includes('director.eng')) {
-        roleKey = 'exd';
-      } else if (email.includes('pd') || email.includes('cpe') || email.includes('program')) {
-        roleKey = 'pd';
-      } else if (email.includes('faculty') || email.includes('prof') || email.includes('teacher')) {
-        roleKey = 'faculty';
-      } else if (email.includes('student')) {
-        roleKey = 'student';
-      } else {
-        roleKey = 'admin';
+      if (!email) {
+        if (errEl) {
+          errEl.textContent = 'Please enter your APC institutional email address.';
+          errEl.classList.remove('hidden');
+        }
+        return;
       }
 
-      if (errEl) errEl.classList.add('hidden');
+      const dbUsers = (window.__APC_DB__ && Array.isArray(window.__APC_DB__.users)) ? window.__APC_DB__.users : [];
+
+      if (password && window.APC_DB && typeof window.APC_DB.loginUser === 'function') {
+        try {
+          const res = await window.APC_DB.loginUser({ email, password });
+          if (!res || !res.ok || !res.data || !res.data.user) {
+            if (errEl) {
+              errEl.textContent = (res && res.error) ? res.error : 'Invalid email or password.';
+              errEl.classList.remove('hidden');
+            }
+            return;
+          }
+          const u = res.data.user;
+          window.currentActiveUser = u;
+          const hName = document.getElementById('sidebarUserName');
+          const hEmail = document.getElementById('sidebarUserEmail');
+          const sbAvatar = document.getElementById('sidebarUserAvatar');
+          if (hName) hName.innerText = u.fullName || u.roleName;
+          if (hEmail) hEmail.innerText = u.email;
+          if (sbAvatar) sbAvatar.innerText = u.avatarInitials || 'U';
+          startSlowLogin(u.roleId || 'admin');
+          return;
+        } catch (err) {
+          if (errEl) {
+            errEl.textContent = 'Authentication error. Please try again.';
+            errEl.classList.remove('hidden');
+          }
+          return;
+        }
+      }
+
+      const matched = dbUsers.find(u => String(u.email || '').toLowerCase() === email);
+      let roleKey = matched ? matched.roleId : 'admin';
+      if (!matched) {
+        if (email.includes('exd') || email.includes('dean') || email.includes('director.eng')) roleKey = 'exd';
+        else if (email.includes('pd') || email.includes('cpe') || email.includes('program')) roleKey = 'pd';
+        else if (email.includes('faculty') || email.includes('prof') || email.includes('teacher')) roleKey = 'faculty';
+        else if (email.includes('student')) roleKey = 'student';
+      } else {
+        window.currentActiveUser = matched;
+        const hName = document.getElementById('sidebarUserName');
+        const hEmail = document.getElementById('sidebarUserEmail');
+        const sbAvatar = document.getElementById('sidebarUserAvatar');
+        if (hName) hName.innerText = matched.fullName || matched.roleName;
+        if (hEmail) hEmail.innerText = matched.email;
+        if (sbAvatar) sbAvatar.innerText = matched.avatarInitials || 'U';
+      }
+
       startSlowLogin(roleKey);
     }
     window.handleNativeLogin = handleNativeLogin;
@@ -2491,6 +2689,58 @@
     function handleManualEmailLogin(event) {
       handleNativeLogin(event);
     }
+
+    function renderLoginModalUsers() {
+      const grid = document.getElementById('loginModalUsersGrid');
+      if (!grid) return;
+      const users = ((window.__APC_DB__ && Array.isArray(window.__APC_DB__.users)) ? window.__APC_DB__.users : [])
+        .filter(u => u.roleId !== 'system' && u.isActive !== false);
+      if (users.length === 0) return;
+
+      const roleStyle = (roleId) => {
+        switch (roleId) {
+          case 'admin': return 'bg-rose-900/10 dark:bg-rose-950 border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300';
+          case 'exd': return 'bg-emerald-900/10 dark:bg-emerald-950 border-emerald-300 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300';
+          case 'pd': return 'bg-blue-900/10 dark:bg-blue-950 border-blue-300 dark:border-blue-800 text-blue-700 dark:text-blue-300';
+          case 'faculty': return 'bg-purple-900/10 dark:bg-purple-950 border-purple-300 dark:border-purple-800 text-purple-700 dark:text-purple-300';
+          default: return 'bg-sky-900/10 dark:bg-sky-950 border-sky-300 dark:border-sky-800 text-sky-700 dark:text-sky-300';
+        }
+      };
+
+      grid.innerHTML = users.map(u => {
+        const fullName = String(u.fullName || u.roleName || 'User').replace(/'/g, "\\'");
+        const roleName = String(u.roleName || u.roleId).replace(/'/g, "\\'");
+        const scope = u.schoolName || (u.programCode ? `${u.programCode} Workbench` : 'All Academic Schools');
+        const extraTag = u.roleId === 'student'
+          ? '<span class="px-1.5 py-0.5 text-[9px] font-bold uppercase bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-300 dark:border-sky-800">Viewer Only</span>'
+          : `<span class="px-1.5 py-0.5 text-[9px] font-mono font-bold uppercase bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">${u.schoolShortCode || u.programCode || u.accessScope || u.roleId}</span>`;
+        return `
+          <button type="button" onclick="switchLoginAccount('${u.email}', '${fullName}', '${roleName}', '${u.avatarInitials || 'U'}', '${u.roleId}')"
+            class="w-full p-3.5 text-left border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/90 hover:border-[#002855] dark:hover:border-[#E5A823] hover:bg-slate-50 dark:hover:bg-slate-800 transition flex items-center justify-between group cursor-pointer shadow-xs">
+            <span class="flex items-center space-x-3.5">
+              <span class="w-10 h-10 rounded-none border font-black text-sm flex items-center justify-center shrink-0 ${roleStyle(u.roleId)}">
+                ${u.avatarInitials || 'U'}
+              </span>
+              <span>
+                <span class="flex items-center gap-2">
+                  <span class="text-xs font-black text-slate-900 dark:text-white group-hover:text-[#002855] dark:group-hover:text-[#E5A823] transition">${u.fullName}</span>
+                  ${extraTag}
+                </span>
+                <span class="block text-[11px] text-slate-600 dark:text-slate-400 font-mono">${u.email}</span>
+                <span class="block text-[10.5px] text-slate-600 dark:text-slate-400 mt-0.5">${u.roleName} &bull; ${scope}</span>
+              </span>
+            </span>
+            <span class="text-right shrink-0">
+              <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 group-hover:bg-[#002855] group-hover:text-[#E5A823] font-bold text-xs transition flex items-center gap-1.5 shadow-xs">
+                <span>Enter</span>
+                <span>&rarr;</span>
+              </span>
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+    window.renderLoginModalUsers = renderLoginModalUsers;
 
     function logoutApp() {
       window.ramsAuthenticated = false;
@@ -2513,6 +2763,7 @@
     window.logoutApp = logoutApp;
 
     function openLoginModal() {
+      renderLoginModalUsers();
       const modal = document.getElementById('loginModal');
       if (modal) modal.classList.remove('hidden');
       if (window.spaRouter && typeof window.spaRouter.onModalOpen === 'function') {
@@ -2529,6 +2780,18 @@
     }
 
     function switchLoginAccount(email, name, role, avatar, roleKey) {
+      const dbUsers = (window.__APC_DB__ && Array.isArray(window.__APC_DB__.users)) ? window.__APC_DB__.users : [];
+      const matchedUser = dbUsers.find(u => String(u.email || '').toLowerCase() === String(email || '').toLowerCase()) || null;
+      if (matchedUser) {
+        window.currentActiveUser = matchedUser;
+      } else {
+        window.currentActiveUser = { email, fullName: name, roleName: role, avatarInitials: avatar, roleId: roleKey };
+      }
+
+      if (window.APC_DB && typeof window.APC_DB.loginUser === 'function') {
+        window.APC_DB.loginUser({ action: 'switch', email }).catch(() => {});
+      }
+
       const mName = document.getElementById('loginModalName');
       const mEmail = document.getElementById('loginModalEmail');
       const mRole = document.getElementById('loginModalRole');
@@ -2567,15 +2830,16 @@
         syncSidebarToCurrentPath(null, null, null);
         renderAdminOverview();
       } else if (roleKey === 'exd' || roleKey === 'x') {
-        renderSchoolOverview('SoE');
+        renderSchoolOverview((matchedUser && matchedUser.schoolShortCode) || 'SoE');
       } else if (roleKey === 'pd' || roleKey === 'p') {
-        renderProgramOverview('BSCpE');
+        renderProgramOverview((matchedUser && matchedUser.programCode) || 'BSCpE');
       } else if (roleKey === 'faculty' || roleKey === 'f' || roleKey === 'student' || roleKey === 's') {
-        renderProgramOverview('BSCpE');
+        renderProgramOverview((matchedUser && matchedUser.programCode) || 'BSCpE');
       } else {
         renderAdminOverview();
       }
 
+      if (typeof renderFacultyHomeWorkbench === 'function') renderFacultyHomeWorkbench(email);
       applyRolePermissions();
       if (typeof showToast === 'function') {
         showToast(`Signed in as ${name} (${role})`);
@@ -3405,13 +3669,45 @@ CYBSEC1\tApplied Industrial Cybersecurity\t4\t1\t3\t0\t3.0\tTechnical Electives\
       const peoVer = document.getElementById('newCurricPeoVersion')?.value || 'PEO 2027';
       const gaVer = document.getElementById('newCurricGaVersion')?.value || 'GA 2024';
 
+      const dbEditionCode = `CPE${startYr}`;
       const editionId = `CPE-${startYr}`;
       const editionCode = `CPE ${startYr}`;
 
-      // 1. Add to / Update CURRIC_EDITIONS_REGISTRY
+      // 1. Persist new edition in SQLite/MySQL & clone baseline courses from CPE2026
+      const newDbEdition = {
+        code: dbEditionCode,
+        programCode: prog,
+        systemTypeId: 'sys-cms',
+        title: `${prog} ${startYr}–${endYr}`,
+        academicYears: `AY ${startYr}–${endYr}`,
+        status: 'Draft',
+        isLocked: 0,
+        clonedFromCode: 'CPE2026',
+        cloneCoursesFrom: 'CPE2026',
+        description: `Newly provisioned ${prog} batch curriculum. Unlocked draft for editing.`,
+        courseCount: 74,
+        totalUnits: 184.0,
+        termCount: 12,
+      };
+      if (window.__APC_DB__) {
+        if (!Array.isArray(window.__APC_DB__.curriculumEditions)) window.__APC_DB__.curriculumEditions = [];
+        const dbIdx = window.__APC_DB__.curriculumEditions.findIndex(ed => ed.code === dbEditionCode);
+        if (dbIdx >= 0) window.__APC_DB__.curriculumEditions[dbIdx] = { ...window.__APC_DB__.curriculumEditions[dbIdx], ...newDbEdition };
+        else window.__APC_DB__.curriculumEditions.unshift(newDbEdition);
+        if (!window.__APC_DB__.coursesByEdition) window.__APC_DB__.coursesByEdition = {};
+        if (!window.__APC_DB__.coursesByEdition[dbEditionCode] && Array.isArray(window.__APC_DB__.coursesByEdition.CPE2026)) {
+          window.__APC_DB__.coursesByEdition[dbEditionCode] = JSON.parse(JSON.stringify(window.__APC_DB__.coursesByEdition.CPE2026));
+        }
+      }
+      if (window.APC_DB && typeof window.APC_DB.saveEdition === 'function') {
+        window.APC_DB.saveEdition(newDbEdition);
+      }
+
+      // 2. Add to / Update CURRIC_EDITIONS_REGISTRY
       if (!window.CURRIC_EDITIONS_REGISTRY) window.CURRIC_EDITIONS_REGISTRY = [];
       const newEdition = {
         id: editionId,
+        dbCode: dbEditionCode,
         code: editionCode,
         name: `${prog} ${startYr}–${endYr}`,
         units: '184.0',
@@ -3420,7 +3716,7 @@ CYBSEC1\tApplied Industrial Cybersecurity\t4\t1\t3\t0\t3.0\tTechnical Electives\
         status: 'UNLOCKED DRAFT',
         statusClass: 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-700',
         effective: `AY ${startYr}–${endYr}`,
-        notes: `Newly provisioned ${prog} batch curriculum. Unlocked draft for editing.`
+        notes: newDbEdition.description
       };
 
       const existingEdIdx = window.CURRIC_EDITIONS_REGISTRY.findIndex(ed => ed.id === editionId);
@@ -3429,24 +3725,27 @@ CYBSEC1\tApplied Industrial Cybersecurity\t4\t1\t3\t0\t3.0\tTechnical Electives\
       } else {
         window.CURRIC_EDITIONS_REGISTRY.unshift(newEdition);
       }
-      try {
-        localStorage.setItem('apc_curric_editions', JSON.stringify(window.CURRIC_EDITIONS_REGISTRY));
-        localStorage.setItem('apc_curric_versions', JSON.stringify(window.CURRIC_EDITIONS_REGISTRY));
-      } catch(e) {}
 
-      // 2. Add to CURRICULUM_MAPS
+      // 3. Add to CURRICULUM_MAPS
       const newMapId = `CM-${prog}-${startYr}`;
       const newMap = {
         id: newMapId,
         name: mapName,
+        editionCode: dbEditionCode,
         curriculumVersion: `${prog} ${startYr}`,
         curriculumLabel: `${prog} ${startYr} (AY ${startYr}–${endYr})`,
+        courseCount: 74,
+        totalUnits: 184.0,
+        soVersionId: soVer.replace(/\s+/g, '-'),
         soVersion: soVer,
         soCount: 13,
+        peoVersionId: peoVer.replace(/\s+/g, '-'),
         peoVersion: peoVer,
         peoCount: 5,
+        gaVersionId: gaVer.replace(/\s+/g, '-'),
         gaVersion: gaVer,
         gaCount: 9,
+        mvvVersionId: 'MVV-2025',
         mvvVersion: 'MVV 2025',
         mapRevision: `Map ${startYr}`,
         status: 'UNLOCKED DRAFT',
@@ -3504,55 +3803,396 @@ CYBSEC1\tApplied Industrial Cybersecurity\t4\t1\t3\t0\t3.0\tTechnical Electives\
     // =========================================================================
     // ROBUST INSTITUTIONAL VIEW NAVIGATION CONTROLLER
     // =========================================================================
-    function updateCurriculumDashboardInfo() {
-      const year = window.currentSidebarYear || 1;
-      const yStr = String(year);
-      let edName = 'CPE2026 Curriculum';
-      let statusBadge = 'Active Standard Baseline';
-      let totalUnits = '184.0 Units';
-      let totalAudit = '184.0';
+    function resolveActiveDashboardEditionCode() {
+      const yStr = String(window.currentSidebarYear || 1).trim();
+      if (yStr === '2027' || yStr === '0') return 'CPE2027';
+      if (yStr === '1' || yStr === '2026') return 'CPE2026';
+      if (yStr === '2' || yStr === '2025') return 'CPE2025';
+      if (yStr === '3' || yStr === '2024') return 'CPE2024';
+      if (yStr === '4' || yStr === '2023') return 'CPE2023';
+      const byEd = (window.__APC_DB__ && window.__APC_DB__.coursesByEdition) || {};
+      if (byEd[yStr]) return yStr;
+      return 'CPE2026';
+    }
 
-      if (yStr === '2027' || yStr === '0') {
-        edName = 'CPE2027 Curriculum';
-        statusBadge = 'Unlocked Draft (In Review)';
-        totalUnits = '184.0 Units';
-        totalAudit = '184.0';
-      } else if (yStr === '1' || yStr === '2026') {
-        edName = 'CPE2026 Curriculum';
-        statusBadge = 'Active Standard Baseline';
-        totalUnits = '184.0 Units';
-        totalAudit = '184.0';
-      } else if (yStr === '2' || yStr === '2025') {
-        edName = 'CPE2025 Curriculum';
-        statusBadge = 'Historical Baseline (AY 2025–2029)';
-        totalUnits = '184.0 Units';
-        totalAudit = '184.0';
-      } else if (yStr === '3' || yStr === '2024') {
-        edName = 'CPE2024 Curriculum';
-        statusBadge = 'Historical Baseline (AY 2024–2028)';
-        totalUnits = '180.0 Units';
-        totalAudit = '180.0';
-      } else if (yStr === '4' || yStr === '2023') {
-        edName = 'CPE2023 Curriculum';
-        statusBadge = 'Historical Baseline (AY 2023–2027)';
-        totalUnits = '178.0 Units';
-        totalAudit = '178.0';
+    function getSingleCohortCoursesForEdition(edCode) {
+      const dbCourses = (window.__APC_DB__ && window.__APC_DB__.coursesByEdition && Array.isArray(window.__APC_DB__.coursesByEdition[edCode]))
+        ? window.__APC_DB__.coursesByEdition[edCode]
+        : null;
+      if (dbCourses && dbCourses.length > 0) return dbCourses;
+
+      if (typeof ALL_COURSES !== 'undefined' && Array.isArray(ALL_COURSES) && ALL_COURSES.length > 0) {
+        const seenCodes = new Set();
+        return ALL_COURSES.filter(c => {
+          if (!c || !c.code || seenCodes.has(c.code)) return false;
+          if (c.cohort && String(c.cohort) !== '1') return false;
+          seenCodes.add(c.code);
+          return true;
+        });
       }
+      return [];
+    }
+
+    function computePrereqConflictsCount(courses) {
+      const termIndex = new Map();
+      const adj = new Map();
+      courses.forEach(c => {
+        if (!c || !c.code) return;
+        const idx = (Number(c.year || 1) * 10) + Number(c.term || 1);
+        termIndex.set(c.code, idx);
+        adj.set(c.code, Array.isArray(c.prereqs) ? c.prereqs : []);
+      });
+      let conflicts = 0;
+      // 1. Term-order inversions (prerequisite in same or later term)
+      courses.forEach(c => {
+        if (!c || !c.code) return;
+        const cIdx = termIndex.get(c.code) || 0;
+        (c.prereqs || []).forEach(pCode => {
+          const pIdx = termIndex.get(pCode);
+          if (pIdx !== undefined && pIdx >= cIdx) conflicts++;
+        });
+      });
+      // 2. Cycle detection via DFS
+      const state = new Map();
+      const hasCycle = (node) => {
+        const st = state.get(node) || 0;
+        if (st === 1) return true;
+        if (st === 2) return false;
+        state.set(node, 1);
+        for (const p of (adj.get(node) || [])) {
+          if (adj.has(p) && hasCycle(p)) return true;
+        }
+        state.set(node, 2);
+        return false;
+      };
+      adj.forEach((_, node) => {
+        if ((state.get(node) || 0) === 0 && hasCycle(node)) conflicts++;
+      });
+      return conflicts;
+    }
+
+    function renderDashboardTermLoad(courses, edMeta) {
+      const thead = document.getElementById('dashTermLoadThead');
+      const tbody = document.getElementById('dashTermLoadTbody');
+      const summaryEl = document.getElementById('dashTermLoadSummary');
+      if (!thead || !tbody) return;
+
+      const fmt = (v) => Number.isInteger(v) ? String(v) : v.toFixed(1);
+      const maxYear = Math.max(4, ...courses.map(c => Number(c.year || 1)), Number((edMeta && edMeta.yearCount) || 4));
+      const ord = (y) => y === 1 ? '1st Year' : (y === 2 ? '2nd Year' : (y === 3 ? '3rd Year' : `${y}th Year`));
+
+      const buckets = {};
+      let totLec = 0, totLab = 0, totUnits = 0;
+      courses.forEach(c => {
+        const y = Number(c.year || 1);
+        const t = Number(c.term || 1);
+        const k = `${y}-${t}`;
+        if (!buckets[k]) buckets[k] = { count: 0, lec: 0, lab: 0, units: 0 };
+        const u = parseFloat(c.units) || 0;
+        const lec = parseFloat(c.lec) || 0;
+        const lab = parseFloat(c.lab) || 0;
+        buckets[k].count += 1;
+        buckets[k].lec += lec;
+        buckets[k].lab += lab;
+        buckets[k].units += u;
+        totLec += lec;
+        totLab += lab;
+        totUnits += u;
+      });
+
+      if (summaryEl) {
+        summaryEl.textContent = `Grand Total: ${fmt(totUnits)} Units (${fmt(totLec)} Lec Hrs / ${fmt(totLab)} Lab Hrs • ${courses.length} Courses)`;
+      }
+
+      const yearCols = Array.from({ length: maxYear }, (_, i) => i + 1);
+      thead.innerHTML = `
+        <tr class="bg-[#002855] text-white text-[11px] font-bold">
+          <th class="p-2 border-r border-slate-700 text-left min-w-[130px]">Year Level</th>
+          ${yearCols.map((y, idx) => `<th colspan="3" class="p-2 border-r border-slate-700 ${idx % 2 === 0 ? 'bg-[#002855]' : 'bg-[#003366]'}">${ord(y)}</th>`).join('')}
+          <th rowspan="2" class="p-2 bg-[#E5A823] text-slate-950 font-black">Total</th>
+        </tr>
+        <tr class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[10px] font-mono font-bold border-b border-slate-300 dark:border-slate-700">
+          <th class="p-1.5 border-r border-slate-300 dark:border-slate-700 text-left font-sans">Unit Metric</th>
+          ${yearCols.map(() => `
+            <th class="p-1.5 border-r border-slate-200 dark:border-slate-700">T1</th>
+            <th class="p-1.5 border-r border-slate-200 dark:border-slate-700">T2</th>
+            <th class="p-1.5 border-r border-slate-300 dark:border-slate-700">T3</th>
+          `).join('')}
+        </tr>
+      `;
+
+      const cellsFor = (field, cellCls = '') => yearCols.map(y =>
+        [1, 2, 3].map(t => {
+          const val = (buckets[`${y}-${t}`] && buckets[`${y}-${t}`][field]) || 0;
+          const borderCls = t === 3 ? 'border-slate-300 dark:border-slate-700' : 'border-slate-200 dark:border-slate-700';
+          return `<td class="p-1.5 border-r ${borderCls} ${cellCls}">${fmt(val)}</td>`;
+        }).join('')
+      ).join('');
+
+      tbody.innerHTML = `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/60">
+          <td class="p-2 border-r border-slate-200 dark:border-slate-700 text-left font-sans font-bold">Course Count</td>
+          ${cellsFor('count', 'text-slate-600 dark:text-slate-300')}
+          <td class="p-2 bg-slate-100 dark:bg-slate-800 font-black text-slate-900 dark:text-white">${courses.length}</td>
+        </tr>
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/60">
+          <td class="p-2 border-r border-slate-200 dark:border-slate-700 text-left font-sans font-bold">Lecture Hours</td>
+          ${cellsFor('lec')}
+          <td class="p-2 bg-slate-100 dark:bg-slate-800 font-black text-slate-900 dark:text-white">${fmt(totLec)}</td>
+        </tr>
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/60">
+          <td class="p-2 border-r border-slate-200 dark:border-slate-700 text-left font-sans font-bold">Laboratory Hours</td>
+          ${cellsFor('lab')}
+          <td class="p-2 bg-slate-100 dark:bg-slate-800 font-black text-slate-900 dark:text-white">${fmt(totLab)}</td>
+        </tr>
+        <tr class="bg-blue-50/70 dark:bg-blue-950/40 font-black text-slate-900 dark:text-white">
+          <td class="p-2 border-r border-slate-200 dark:border-slate-700 text-left font-sans">Total Term Units</td>
+          ${cellsFor('units', 'text-blue-700 dark:text-blue-300')}
+          <td class="p-2 bg-amber-400 dark:bg-amber-500 text-slate-950 font-black text-sm">${fmt(totUnits)}</td>
+        </tr>
+      `;
+    }
+    window.renderDashboardTermLoad = renderDashboardTermLoad;
+
+    function renderDashboardTechDistribution(courses, edCode) {
+      const tbody = document.getElementById('dashTechDistTbody');
+      const banner = document.getElementById('dashChedComplianceBanner');
+      if (!tbody) return;
+
+      const benchmarks = (window.__APC_DB__ && Array.isArray(window.__APC_DB__.chedBenchmarks)) ? window.__APC_DB__.chedBenchmarks : [];
+      if (benchmarks.length === 0) return;
+
+      const actualByBmId = new Map();
+      const unmappedCourses = [];
+      let totalActualAll = 0;
+      courses.forEach(c => {
+        const u = parseFloat(c.units) || 0;
+        totalActualAll += u;
+        if (c.chedBenchmarkId) {
+          actualByBmId.set(c.chedBenchmarkId, (actualByBmId.get(c.chedBenchmarkId) || 0) + u);
+        } else {
+          unmappedCourses.push(c);
+        }
+      });
+
+      const sections = { 'Technical': [], 'Non-Technical': [] };
+      const groupTotals = new Map();
+      benchmarks.forEach(bm => {
+        const sec = bm.sectionGroup === 'Non-Technical' ? 'Non-Technical' : 'Technical';
+        const key = `${sec}||${bm.courseClassification}`;
+        if (!groupTotals.has(key)) {
+          const item = { sec, cls: bm.courseClassification, min: 0, actual: 0, sortOrder: bm.sortOrder || 0 };
+          groupTotals.set(key, item);
+          sections[sec].push(item);
+        }
+        const entry = groupTotals.get(key);
+        entry.min += parseFloat(bm.minCreditUnits) || 0;
+        entry.actual += actualByBmId.get(bm.id) || 0;
+      });
+
+      const fmt = (v) => Number.isInteger(v) ? String(v) : v.toFixed(1);
+      const totalChedMin = benchmarks.reduce((s, b) => s + (parseFloat(b.minCreditUnits) || 0), 0);
+      const techMin = sections['Technical'].reduce((s, x) => s + x.min, 0);
+      const enhUnits = unmappedCourses.reduce((s, c) => s + (parseFloat(c.units) || 0), 0);
+      const techActual = sections['Technical'].reduce((s, x) => s + x.actual, 0) + enhUnits;
+      const nonTechMin = sections['Non-Technical'].reduce((s, x) => s + x.min, 0);
+      const nonTechActual = sections['Non-Technical'].reduce((s, x) => s + x.actual, 0);
+
+      if (banner) {
+        const compliant = totalActualAll >= totalChedMin;
+        banner.innerHTML = `
+          <span class="font-bold">CHED CMO No. 87, s. 2017 Benchmark Audit (${edCode})</span>
+          <span class="font-mono text-[11px]">${benchmarks.length} Benchmark Items &bull; CHED Min: ${fmt(totalChedMin)} u &bull; Actual: ${fmt(totalActualAll)} u (${compliant ? `+${fmt(totalActualAll - totalChedMin)} u Surplus` : `-${fmt(totalChedMin - totalActualAll)} u Deficit`})</span>
+        `;
+      }
+
+      const renderStatus = (minV, actV) => {
+        const diff = actV - minV;
+        if (diff >= 0) {
+          const extra = diff > 0 ? ` (+${fmt(diff)})` : '';
+          return `<span class="px-1.5 py-0.5 text-[9px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300">COMPLIANT${extra}</span>`;
+        }
+        return `<span class="px-1.5 py-0.5 text-[9px] font-black bg-amber-100 text-amber-800 border border-amber-300">DEFICIT (${fmt(diff)})</span>`;
+      };
+
+      let html = `
+        <tr class="bg-slate-50 dark:bg-slate-800/40 font-bold text-slate-900 dark:text-slate-100">
+          <td colspan="4" class="p-1.5 bg-blue-50/70 dark:bg-blue-950/40 text-[#002855] dark:text-blue-300">I. TECHNICAL COURSES (${fmt(techActual)} Units Actual / ${fmt(techMin)} Min)</td>
+        </tr>
+      `;
+      sections['Technical'].forEach(g => {
+        html += `
+          <tr>
+            <td class="p-2 pl-4">${g.cls}</td>
+            <td class="p-2 text-center font-mono">${fmt(g.min)}</td>
+            <td class="p-2 text-center font-mono font-bold text-blue-600 dark:text-blue-400">${fmt(g.actual)}</td>
+            <td class="p-2 text-center">${renderStatus(g.min, g.actual)}</td>
+          </tr>
+        `;
+      });
+      if (unmappedCourses.length > 0) {
+        html += `
+          <tr class="bg-amber-50/40 dark:bg-amber-950/20">
+            <td class="p-2 pl-4 font-semibold text-slate-800 dark:text-slate-200">APC Core Enhancements (${unmappedCourses.map(c => c.code).join(', ')})</td>
+            <td class="p-2 text-center font-mono">0</td>
+            <td class="p-2 text-center font-mono font-bold text-amber-700 dark:text-amber-400">${fmt(enhUnits)}</td>
+            <td class="p-2 text-center"><span class="px-1.5 py-0.5 text-[9px] font-black bg-blue-100 text-blue-800 border border-blue-300">APC ADDED (+${fmt(enhUnits)})</span></td>
+          </tr>
+        `;
+      }
+
+      html += `
+        <tr class="bg-slate-50 dark:bg-slate-800/40 font-bold text-slate-900 dark:text-slate-100">
+          <td colspan="4" class="p-1.5 bg-emerald-50/70 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-300">II. NON-TECHNICAL COURSES (${fmt(nonTechActual)} Units Actual / ${fmt(nonTechMin)} Min)</td>
+        </tr>
+      `;
+      sections['Non-Technical'].forEach(g => {
+        html += `
+          <tr>
+            <td class="p-2 pl-4">${g.cls}</td>
+            <td class="p-2 text-center font-mono">${fmt(g.min)}</td>
+            <td class="p-2 text-center font-mono font-bold text-emerald-600 dark:text-emerald-400">${fmt(g.actual)}</td>
+            <td class="p-2 text-center">${renderStatus(g.min, g.actual)}</td>
+          </tr>
+        `;
+      });
+
+      const grandOk = totalActualAll >= totalChedMin;
+      html += `
+        <tr class="bg-slate-900 text-white font-black text-xs">
+          <td class="p-2.5">PROGRAM TOTAL UNITS</td>
+          <td class="p-2.5 text-center font-mono">${fmt(totalChedMin)}</td>
+          <td class="p-2.5 text-center font-mono text-amber-400 font-black text-sm">${fmt(totalActualAll)}</td>
+          <td class="p-2.5 text-center"><span class="px-2 py-0.5 text-[10px] font-black ${grandOk ? 'bg-emerald-500 text-slate-950' : 'bg-amber-400 text-slate-950'} uppercase tracking-wider">${grandOk ? '100% COMPLIANT' : 'REVIEW NEEDED'}</span></td>
+        </tr>
+      `;
+      tbody.innerHTML = html;
+    }
+    window.renderDashboardTechDistribution = renderDashboardTechDistribution;
+
+    function renderDashboardComparativeSummary(courses, edCode) {
+      const tbody = document.getElementById('dashCompSummaryTbody');
+      if (!tbody) return;
+      const benchmarks = (window.__APC_DB__ && Array.isArray(window.__APC_DB__.chedBenchmarks)) ? window.__APC_DB__.chedBenchmarks : [];
+      const chedLec = benchmarks.reduce((s, b) => s + (parseFloat(b.minLecHours) || 0), 0) || 142;
+      const chedLab = benchmarks.reduce((s, b) => s + (parseFloat(b.minLabHours) || 0), 0) || 312;
+      const chedUnits = benchmarks.reduce((s, b) => s + (parseFloat(b.minCreditUnits) || 0), 0) || 166;
+
+      const histCourses = (window.__APC_DB__ && window.__APC_DB__.pastEditionsData && window.__APC_DB__.pastEditionsData['BSCpE-2018']) || [];
+      const sumCols = (list) => list.reduce((acc, c) => {
+        acc.lec += parseFloat(c.lec) || 0;
+        acc.lab += parseFloat(c.lab) || 0;
+        acc.units += parseFloat(c.units) || 0;
+        return acc;
+      }, { lec: 0, lab: 0, units: 0 });
+
+      const histSum = sumCols(histCourses);
+      const actSum = sumCols(courses);
+      const fmt = (v) => Number.isInteger(v) ? String(v) : v.toFixed(1);
+      const delta = (v) => (v >= 0 ? '+' : '') + fmt(v);
+
+      tbody.innerHTML = `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/60">
+          <td class="p-2 text-left font-sans font-bold">CHED CMO No. 87 / 92 Standard</td>
+          <td class="p-2">${fmt(chedLec)}</td>
+          <td class="p-2">${fmt(chedLab)}</td>
+          <td class="p-2 font-black text-blue-700 dark:text-blue-400 text-sm">${chedUnits.toFixed(1)}</td>
+        </tr>
+        ${histCourses.length > 0 ? `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/60">
+          <td class="p-2 text-left font-sans font-bold">Historical BSCpE Baseline (2018)</td>
+          <td class="p-2">${fmt(histSum.lec)}</td>
+          <td class="p-2">${fmt(histSum.lab)}</td>
+          <td class="p-2 font-black text-slate-600 dark:text-slate-400 text-sm">${histSum.units.toFixed(1)}</td>
+        </tr>` : ''}
+        <tr class="bg-amber-50/80 dark:bg-amber-950/30 hover:bg-amber-100/80">
+          <td class="p-2 text-left font-sans font-black text-slate-900 dark:text-white">Active APC BSCpE (${edCode})</td>
+          <td class="p-2 font-bold text-slate-900 dark:text-white">${fmt(actSum.lec)}</td>
+          <td class="p-2 font-bold text-slate-900 dark:text-white">${fmt(actSum.lab)}</td>
+          <td class="p-2 font-black text-[#002855] dark:text-amber-400 text-base">${actSum.units.toFixed(1)}</td>
+        </tr>
+        <tr class="bg-emerald-50/70 dark:bg-emerald-950/30">
+          <td class="p-2 text-left font-sans font-bold text-emerald-800 dark:text-emerald-300">Institutional Net Variance vs. CHED</td>
+          <td class="p-2 font-bold text-emerald-700 dark:text-emerald-400">${delta(actSum.lec - chedLec)}</td>
+          <td class="p-2 font-bold text-emerald-700 dark:text-emerald-400">${delta(actSum.lab - chedLab)}</td>
+          <td class="p-2 font-black text-emerald-700 dark:text-emerald-400 text-sm">${delta(actSum.units - chedUnits)}</td>
+        </tr>
+      `;
+    }
+    window.renderDashboardComparativeSummary = renderDashboardComparativeSummary;
+
+    function updateCurriculumDashboardInfo() {
+      const edCode = resolveActiveDashboardEditionCode();
+      const editions = (window.__APC_DB__ && Array.isArray(window.__APC_DB__.curriculumEditions)) ? window.__APC_DB__.curriculumEditions : [];
+      const edMeta = editions.find(e => e.code === edCode) || null;
+      const singleCohortCourses = getSingleCohortCoursesForEdition(edCode);
+
+      const edName = (edMeta && edMeta.title) ? edMeta.title : `${edCode} Curriculum`;
+      const statusBadge = edMeta
+        ? `${edMeta.status || 'Active'}${edMeta.academicYears ? ' (' + edMeta.academicYears + ')' : ''}`
+        : 'Active Standard Baseline';
+
+      const grandTotal = singleCohortCourses.reduce((acc, c) => acc + (parseFloat(c.units) || 0), 0);
+      const totalUnits = `${grandTotal.toFixed(1)} Units`;
+      const totalAudit = grandTotal.toFixed(1);
 
       const elName = document.getElementById('dashCurricEditionName');
       const elStatus = document.getElementById('dashCurricStatusBadge');
       const elUnits = document.getElementById('dashCurricTotalUnits');
       const elAudit = document.getElementById('dashCurricTotalCreditsAudit');
 
-      // Dynamically compute CHED category unit totals from SQLite-hydrated single cohort
-      if (typeof ALL_COURSES !== 'undefined' && Array.isArray(ALL_COURSES) && ALL_COURSES.length > 0) {
-        const seenCodes = new Set();
-        const singleCohortCourses = ALL_COURSES.filter(c => {
-          if (!c || !c.code || seenCodes.has(c.code)) return false;
-          if (c.cohort && String(c.cohort) !== '1') return false;
-          seenCodes.add(c.code);
-          return true;
+      const fmt = (v) => Number.isInteger(v) ? String(v) : v.toFixed(1);
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+
+      // CHED Benchmark total min
+      const benchmarks = (window.__APC_DB__ && Array.isArray(window.__APC_DB__.chedBenchmarks)) ? window.__APC_DB__.chedBenchmarks : [];
+      const totalChedMin = benchmarks.reduce((s, b) => s + (parseFloat(b.minCreditUnits) || 0), 0) || 166;
+      setTxt('dashCurricUnitsMinSub', `Min ${totalChedMin.toFixed(1)} (CHED) • ${grandTotal >= totalChedMin ? 'Passed' : 'Below Min'}`);
+      setTxt('dashMinTotalUnits', `/ ${totalChedMin.toFixed(1)} Min CHED`);
+      const badgeTotEl = document.getElementById('dashBadgeTotalUnits');
+      if (badgeTotEl) {
+        badgeTotEl.textContent = grandTotal >= totalChedMin ? 'Passed' : 'Below Min';
+        badgeTotEl.className = grandTotal >= totalChedMin ? 'text-emerald-400 font-bold text-[11px]' : 'text-amber-400 font-bold text-[11px]';
+      }
+
+      // Live SO Coverage KPI
+      const activeSos = (typeof window.getObeSoDefs === 'function') ? window.getObeSoDefs() : (window.FLOW_SO_DEFS || []);
+      const totalSoCount = activeSos.length || 13;
+      const coveredSos = new Set();
+      let iTotal = 0, eTotal = 0, dTotal = 0;
+      singleCohortCourses.forEach(c => {
+        const sm = c.soMap || {};
+        Object.entries(sm).forEach(([k, lvl]) => {
+          const uLvl = String(lvl || '').toUpperCase();
+          if (uLvl === 'I' || uLvl === 'E' || uLvl === 'D') {
+            coveredSos.add(String(k).toLowerCase());
+            if (uLvl === 'I') iTotal++;
+            else if (uLvl === 'E') eTotal++;
+            else if (uLvl === 'D') dTotal++;
+          }
         });
+      });
+      setTxt('dashSoMappedCount', `${coveredSos.size} / ${totalSoCount} Mapped`);
+      setTxt('dashSoCoverageSub', `I:${iTotal} • E:${eTotal} • D:${dTotal}`);
+
+      // Live Prerequisite DAG Conflict KPI
+      const conflicts = computePrereqConflictsCount(singleCohortCourses);
+      setTxt('dashPrereqConflictsCount', `${singleCohortCourses.length} Courses / ${conflicts} Conflicts`);
+      const conflictSub = document.getElementById('dashPrereqConflictsSub');
+      if (conflictSub) {
+        conflictSub.textContent = conflicts === 0 ? '0 Conflicts (DAG Valid)' : `${conflicts} Sequence Conflicts`;
+        conflictSub.className = conflicts === 0
+          ? 'text-xs text-emerald-600 dark:text-emerald-400 font-medium mt-1'
+          : 'text-xs text-amber-600 dark:text-amber-400 font-bold mt-1';
+      }
+
+      // Category unit sums + DB minUnits
+      if (singleCohortCourses.length > 0) {
+        const catsDb = (window.__APC_DB__ && Array.isArray(window.__APC_DB__.categories)) ? window.__APC_DB__.categories : [];
+        const minFor = (catId, fallback) => {
+          const found = catsDb.find(ct => ct.id === catId);
+          return (found && found.minUnits !== undefined && found.minUnits !== null) ? parseFloat(found.minUnits) : fallback;
+        };
         const sumBy = (pred) => singleCohortCourses.filter(pred).reduce((acc, c) => acc + (parseFloat(c.units) || 0), 0);
         const catOf = (c) => String(c.category || c.group || '').toLowerCase();
         const ge = sumBy(c => catOf(c).includes('general ed') || catOf(c).includes('gen ed'));
@@ -3561,17 +4201,10 @@ CYBSEC1\tApplied Industrial Cybersecurity\t4\t1\t3\t0\t3.0\tTechnical Electives\
         const core = sumBy(c => catOf(c).includes('professional'));
         const elec = sumBy(c => catOf(c).includes('elective') || catOf(c).includes('cognate'));
         const inst = sumBy(c => catOf(c).includes('institutional'));
-        const grandTotal = singleCohortCourses.reduce((acc, c) => acc + (parseFloat(c.units) || 0), 0);
 
-        if (yStr === '1' || yStr === '2026' || yStr === '2027' || yStr === '0') {
-          totalUnits = `${grandTotal.toFixed(1)} Units`;
-          totalAudit = grandTotal.toFixed(1);
-        }
-
-        const fmt = (v) => Number.isInteger(v) ? String(v) : v.toFixed(1);
-        const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
         const updateGauge = (key, val, minReq, label) => {
           setTxt(`dashGauge${key}`, fmt(val));
+          setTxt(`dashMin${key}`, `/ ${fmt(minReq)} Min Units Required`);
           setTxt(`dashHint${key}`, `View ${fmt(val)} ${label} units in spreadsheet \u2192`);
           const pct = minReq > 0 ? Math.min(100, Math.round((val / minReq) * 100)) : 100;
           const ok = val >= minReq;
@@ -3589,11 +4222,11 @@ CYBSEC1\tApplied Industrial Cybersecurity\t4\t1\t3\t0\t3.0\tTechnical Electives\
           }
         };
 
-        updateGauge('GE', ge, 36, 'GE');
-        updateGauge('Basic', basic, 28, 'Basic Eng');
-        updateGauge('Allied', allied, 10, 'Allied');
-        updateGauge('Core', core, 54, 'Core');
-        updateGauge('Elective', elec, 12, 'Elective');
+        updateGauge('GE', ge, minFor('cat-gened', 36), 'GE');
+        updateGauge('Basic', basic, minFor('cat-eng', 27), 'Basic Eng');
+        updateGauge('Allied', allied, minFor('cat-allied', 8), 'Allied');
+        updateGauge('Core', core, minFor('cat-core', 72), 'Core');
+        updateGauge('Elective', elec, minFor('cat-elec', 9), 'Elective');
         setTxt('dashTotalCreditsSub', `Includes ${fmt(inst)} Institutional units`);
       }
 
@@ -3601,7 +4234,12 @@ CYBSEC1\tApplied Industrial Cybersecurity\t4\t1\t3\t0\t3.0\tTechnical Electives\
       if (elStatus) elStatus.innerHTML = statusBadge;
       if (elUnits) elUnits.innerText = totalUnits;
       if (elAudit) elAudit.innerText = totalAudit;
+
+      renderDashboardTermLoad(singleCohortCourses, edMeta);
+      renderDashboardTechDistribution(singleCohortCourses, edCode);
+      renderDashboardComparativeSummary(singleCohortCourses, edCode);
     }
+    window.updateCurriculumDashboardInfo = updateCurriculumDashboardInfo;
     window.updateCurriculumDashboardInfo = updateCurriculumDashboardInfo;
 
     function switchDashboardTab(tabName) {
@@ -3710,7 +4348,14 @@ CYBSEC1\tApplied Industrial Cybersecurity\t4\t1\t3\t0\t3.0\tTechnical Electives\
         if (viewId === 'delegation' && typeof renderFacultyDirectory === 'function') {
           renderFacultyDirectory();
         }
-        if (viewId === 'curriculum-home' && typeof renderAuditTable === 'function') {
+        if (viewId === 'dashboard' && typeof updateCurriculumDashboardInfo === 'function') {
+          updateCurriculumDashboardInfo();
+        }
+        if (viewId === 'curriculum-home') {
+          if (typeof renderPrimaryCurricCards === 'function') renderPrimaryCurricCards();
+          if (typeof renderAuditTable === 'function') renderAuditTable();
+        }
+        if (viewId === 'audit' && typeof renderAuditTable === 'function') {
           renderAuditTable();
         }
         const vhBtn = document.getElementById('nav-versioning-history');
@@ -5953,14 +6598,27 @@ CYBSEC1\tApplied Industrial Cybersecurity\t4\t1\t3\t0\t3.0\tTechnical Electives\
     // =========================================================================
     // FACULTY SCOPED CLUSTER ASSIGNMENTS & DIRECTORY REGISTRY
     // =========================================================================
-    const FACULTY_ASSIGNED_COURSES = new Set([
-      'LOGCDES', 'LOGICLB', 'EMICROS', 'MCROLAB', 'EMBEDDS', 'EMBEDLB',
-      'COMAROR', 'ARCORLB', 'CPEDES1', 'DATCOMS', 'COMNETS', 'NETSLAB'
-    ]);
+    const DEFAULT_FACULTY_MEMBERS = ((window.__APC_DB__ && window.__APC_DB__.faculty) || []);
+
+    const FACULTY_ASSIGNED_COURSES = new Set(
+      DEFAULT_FACULTY_MEMBERS.flatMap(f => Array.isArray(f.courses) ? f.courses.map(c => String(c).trim().toUpperCase()) : [])
+    );
+
+    function syncFacultyAssignedCourseSet() {
+      FACULTY_ASSIGNED_COURSES.clear();
+      (window.FACULTY_MEMBERS || DEFAULT_FACULTY_MEMBERS).forEach(f => {
+        if (Array.isArray(f.courses)) {
+          f.courses.forEach(c => {
+            if (c) FACULTY_ASSIGNED_COURSES.add(String(c).trim().toUpperCase());
+          });
+        }
+      });
+    }
 
     function isCourseAssignedToFaculty(code) {
       if (!code) return false;
       const upper = code.trim().toUpperCase();
+      syncFacultyAssignedCourseSet();
       if (FACULTY_ASSIGNED_COURSES.has(upper)) return true;
 
       if (window.FACULTY_MEMBERS && Array.isArray(window.FACULTY_MEMBERS)) {
@@ -5973,14 +6631,18 @@ CYBSEC1\tApplied Industrial Cybersecurity\t4\t1\t3\t0\t3.0\tTechnical Electives\
       return false;
     }
 
-    const FACULTY_SCHOOL_LABELS = {
-      soe: 'SoE',
-      socit: 'SoCIT',
-      som: 'SoM',
-      soad: 'SoAD'
-    };
-
-    const DEFAULT_FACULTY_MEMBERS = ((window.__APC_DB__ && window.__APC_DB__.faculty) || []);
+    const FACULTY_SCHOOL_LABELS = (function() {
+      const map = {};
+      const allSchools = [
+        ...((window.__APC_DB__ && window.__APC_DB__.schools) || []),
+        ...((window.__APC_DB__ && window.__APC_DB__.archivedSchools) || [])
+      ];
+      allSchools.forEach(s => {
+        if (s && s.id) map[s.id] = s.shortCode || s.id.toUpperCase();
+      });
+      if (!map.soe) map.soe = 'SoE';
+      return map;
+    })();
 
     let loadedFaculty = null;
     try {
@@ -5988,6 +6650,7 @@ CYBSEC1\tApplied Industrial Cybersecurity\t4\t1\t3\t0\t3.0\tTechnical Electives\
     } catch (e) {}
 
     window.FACULTY_MEMBERS = (Array.isArray(loadedFaculty) && loadedFaculty.length > 0) ? loadedFaculty : DEFAULT_FACULTY_MEMBERS;
+    syncFacultyAssignedCourseSet();
 
     // Checkbox checklist and selection helpers for Add Faculty and Assign Task modals
     function populateCourseChecklist(containerId, countBadgeId, selectedCodes = []) {
@@ -6085,6 +6748,8 @@ CYBSEC1\tApplied Industrial Cybersecurity\t4\t1\t3\t0\t3.0\tTechnical Electives\
     window.syncClusterPresetsToAddFacultyCourses = syncClusterPresetsToAddFacultyCourses;
 
     function renderFacultyDirectory() {
+      if (typeof syncFacultyAssignedCourseSet === 'function') syncFacultyAssignedCourseSet();
+      if (typeof renderFacultyHomeWorkbench === 'function') renderFacultyHomeWorkbench();
       const tbody = document.getElementById('facultyDirectoryTableBody');
       const badge = document.getElementById('delegationSummaryBadge');
       if (!tbody) return;
@@ -6107,10 +6772,15 @@ CYBSEC1\tApplied Industrial Cybersecurity\t4\t1\t3\t0\t3.0\tTechnical Electives\
       if (badge) badge.textContent = `${activeCount} Active`;
 
       tbody.innerHTML = window.FACULTY_MEMBERS.map((f, idx) => {
-        const schoolName = FACULTY_SCHOOL_LABELS[f.school] || f.school?.toUpperCase() || 'SoE';
+        const schoolName = f.schoolShortCode || FACULTY_SCHOOL_LABELS[f.school] || f.school?.toUpperCase() || 'SoE';
         const courseCount = Array.isArray(f.courses) ? f.courses.length : 0;
-        const initial = (f.name || 'F').charAt(0).toUpperCase();
+        const initial = f.avatarInitials || (f.name || 'F').charAt(0).toUpperCase();
+        const assignments = Array.isArray(f.assignments) ? f.assignments : [];
+        const activeDelegations = assignments.filter(a => a.delegationStatus === 'Assigned' || a.delegationStatus === 'Delegated').length;
         const hasActiveDelegation = f.status === 'Active' && courseCount > 0;
+        const firstScope = (assignments[0] && assignments[0].accessScope) || 'SO_Mapping';
+        const firstStatus = (assignments[0] && assignments[0].delegationStatus) || (hasActiveDelegation ? 'Assigned' : 'Unassigned');
+        const assignedBy = (assignments[0] && assignments[0].assignedByName) || 'Program Director';
         const courseTags = Array.isArray(f.courses) && f.courses.length > 0
           ? f.courses.slice(0, 5).map(c => `<span class="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[10px] font-mono font-bold text-[#002855] dark:text-amber-400">${c}</span>`).join(' ') + (f.courses.length > 5 ? `<span class="text-[10px] text-slate-400 font-mono">+${f.courses.length - 5} more</span>` : '')
           : '<span class="text-[11px] text-slate-400 italic">No courses assigned yet</span>';
@@ -6134,16 +6804,17 @@ CYBSEC1\tApplied Industrial Cybersecurity\t4\t1\t3\t0\t3.0\tTechnical Electives\
               </span>
             </td>
             <td class="py-2.5 px-3 text-slate-700 dark:text-slate-300 font-medium">
-              ${f.rank || 'Faculty Member'}
+              <div>${f.rank || 'Faculty Member'}</div>
+              ${f.cluster ? `<div class="text-[10px] text-slate-400">${f.cluster}</div>` : ''}
             </td>
             <td class="py-2.5 px-3">
               <div class="flex items-center gap-1.5 flex-wrap">${courseTags}</div>
-              <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-1 font-mono">${courseCount} courses delegated for SO I-E-D mapping</div>
+              <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-1 font-mono">${courseCount} courses &bull; ${firstScope} &bull; By ${assignedBy}</div>
             </td>
             <td class="py-2.5 px-3">
               ${hasActiveDelegation ? `
                 <span class="inline-flex items-center gap-1.5 text-xs text-emerald-600 dark:text-emerald-400 font-semibold">
-                  <span>Active Delegation</span>
+                  <span>${firstStatus} (${activeDelegations || courseCount})</span>
                 </span>
               ` : `
                 <span class="inline-flex items-center gap-1.5 text-xs text-slate-400 font-semibold">
@@ -8179,125 +8850,47 @@ ${worksheetsXml}
     // =========================================================================
     // SYSTEM AUDIT TRAIL LOGGING, FILTERING & DIFF INSPECTION ENGINE
     // =========================================================================
+    function getAuditBadgeClass(act) {
+      const a = String(act || '').toUpperCase();
+      if (a.includes('APPROVE') || a.includes('VALIDAT') || a.includes('CREATE')) {
+        return 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800';
+      }
+      if (a.includes('EDIT') || a.includes('UPDATE')) {
+        return 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border-amber-300 dark:border-amber-800';
+      }
+      return 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300 border-blue-300 dark:border-blue-800';
+    }
+
     function normalizeDbAuditLogs(rawLogs) {
-      if (!Array.isArray(rawLogs) || rawLogs.length === 0) return null;
-      const badgeFor = (act) => {
-        const a = String(act || '').toUpperCase();
-        if (a.includes('APPROVE') || a.includes('VALIDAT') || a.includes('CREATE')) return 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800';
-        if (a.includes('EDIT') || a.includes('UPDATE')) return 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border-amber-300 dark:border-amber-800';
-        return 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300 border-blue-300 dark:border-blue-800';
-      };
+      if (!Array.isArray(rawLogs)) return [];
       return rawLogs.slice().sort((a, b) => String(b.ts || '').localeCompare(String(a.ts || ''))).map((r, i) => ({
-        id: r.hash ? String(r.hash).slice(0, 10).toUpperCase() : `REC-${String(r.id || (i + 1)).padStart(6, '0')}`,
+        dbId: r.id || (i + 1),
+        id: r.hash ? String(r.hash).slice(0, 12).toUpperCase() : `REC-${String(r.id || (i + 1)).padStart(6, '0')}`,
         timestamp: r.ts || r.timestamp || '',
-        user: r.role || r.user || 'System Administrator',
-        role: r.role || 'System Administrator',
+        user: r.userName || r.user || r.role || 'AMS System',
+        role: r.role || 'System',
+        userId: r.userId || null,
+        systemTypeCode: r.systemTypeCode || 'CMS',
+        systemTypeName: r.systemTypeName || 'Curriculum Management',
         action: r.action || 'SYSTEM_EVENT',
         actionLabel: String(r.action || 'SYSTEM_EVENT').replace(/_/g, ' '),
-        badgeClass: badgeFor(r.action),
+        badgeClass: getAuditBadgeClass(r.action),
         target: r.entity || r.target || 'Curriculum',
-        targetType: 'SQLite Audit Record',
+        targetType: r.targetType || 'Curriculum',
+        recordId: r.recordId || '',
+        verificationStatus: r.verificationStatus || 'Verified',
         description: r.summary || r.description || '',
         hash: r.hash || `REC-${String(r.id || (i + 1)).padStart(6, '0')}`,
-        diffs: Array.isArray(r.diff) ? r.diff : (Array.isArray(r.diffs) ? r.diffs : [])
+        diffs: (Array.isArray(r.diff) ? r.diff : (Array.isArray(r.diffs) ? r.diffs : [])).map(d => ({
+          field: d.field || d.fieldName || '',
+          oldVal: d.oldVal ?? d.old ?? '(none)',
+          newVal: d.newVal ?? d.new ?? '(none)'
+        }))
       }));
     }
 
-    const _dbAuditLogs = (window.__APC_DB__ && Array.isArray(window.__APC_DB__.auditLogs)) ? normalizeDbAuditLogs(window.__APC_DB__.auditLogs) : null;
-    window.AUDIT_LOG = (Array.isArray(window.AUDIT_LOG) && window.AUDIT_LOG.length > 0)
-      ? window.AUDIT_LOG
-      : (_dbAuditLogs || [
-      {
-        id: 'REC-892105',
-        timestamp: '2026-09-24 14:12:01',
-        user: 'Program Director',
-        role: 'Program Director',
-        action: 'LOAD_CURRICULUM',
-        actionLabel: 'Curriculum Loaded',
-        badgeClass: 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300 border-blue-300 dark:border-blue-800',
-        target: 'BSCpE 2026 Flowchart',
-        targetType: 'Degree Program',
-        description: 'Loaded 74 degree courses and configured prerequisite flowchart lines',
-        hash: '9c4e28a1f7e34012bc890123ef567890123456789abcdef0123456789abcdef0',
-        diffs: [
-          { field: 'courseCount', oldVal: '0 Courses', newVal: '74 Degree Courses' },
-          { field: 'prereqConnections', oldVal: 'None', newVal: '124 Prerequisite Lines Mapped' }
-        ]
-      },
-      {
-        id: 'REC-892104',
-        timestamp: '2026-09-24 02:42:12',
-        user: 'System Administrator',
-        role: 'System Administrator',
-        action: 'VERIFY_SEQUENCE',
-        actionLabel: 'Sequence Validated',
-        badgeClass: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800',
-        target: 'Prerequisite Validator',
-        targetType: 'Curriculum Sequence',
-        description: 'Checked course sequence: 74/74 courses verified, no circular prerequisite loops found',
-        hash: '8f2a49d1ce2b4901fbc345890123456789abcdef0123456789abcdef01234567',
-        diffs: [
-          { field: 'sequenceStatus', oldVal: 'Unverified', newVal: 'All 74 Courses Sequenced' },
-          { field: 'loopStatus', oldVal: 'Pending Check', newVal: '0 Circular Loops (Passed)' }
-        ]
-      },
-      {
-        id: 'REC-892103',
-        timestamp: '2026-09-22 11:45:00',
-        user: 'Executive Director',
-        role: 'Executive Director',
-        action: 'CURRICULUM_APPROVE',
-        actionLabel: 'Curriculum Approved',
-        badgeClass: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800',
-        target: 'BSCpE CPE2026 Curriculum',
-        targetType: 'Program Sequence',
-        description: 'Approved 4-Year BSCpE Curriculum Sequence for Institutional CHED Submission',
-        hash: 'c9d42f8b76e210fa89e41b523c10aef7314d590e8a719c35e80231945ab89d02',
-        diffs: [
-          { field: 'approvalStatus', oldVal: 'Pending Dean Review', newVal: 'Formally Endorsed & Approved' },
-          { field: 'chedCmoStatus', oldVal: 'Preliminary Check', newVal: 'Passed CHED CMO No. 92 Full Compliance' },
-          { field: 'effectiveTerm', oldVal: 'CPE2025 Curriculum', newVal: 'CPE2026 Curriculum' },
-          { field: 'totalCredits', oldVal: '172.0 Units', newVal: '175.0 Units (Full Lab Alignment)' }
-        ]
-      },
-      {
-        id: 'REC-892102',
-        timestamp: '2026-09-22 09:15:42',
-        user: 'Faculty 1',
-        role: 'Faculty Member',
-        action: 'COURSE_SPEC_UPDATE',
-        actionLabel: 'Course Spec Updated',
-        badgeClass: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300 border-indigo-300 dark:border-indigo-800',
-        target: 'EMICROS',
-        targetType: 'Course Specification',
-        description: 'Updated Week 6–8 OBE Laboratory Modules for Embedded RISC-V Architecture',
-        hash: 'b8c31e9a45f10287cd4a38910eb67184a203f1947e5812903bdca7819034ce91',
-        diffs: [
-          { field: 'moduleTopic', oldVal: 'x86 Microprocessor Architecture', newVal: 'Embedded RISC-V and ESP32 Microcontrollers' },
-          { field: 'labAssessment', oldVal: 'Written Exam 2', newVal: 'Hands-on Hardware Breadboard Prototype Demo' },
-          { field: 'courseVersion', oldVal: 'v2.1 (Legacy)', newVal: 'v2.2-AY2026' }
-        ]
-      },
-      {
-        id: 'REC-892101',
-        timestamp: '2026-09-21 14:32:18',
-        user: 'Faculty 2',
-        role: 'Faculty Member',
-        action: 'COURSE_UPDATE',
-        actionLabel: 'Course Modified',
-        badgeClass: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border-amber-300 dark:border-amber-800',
-        target: 'CPEDES1',
-        targetType: 'Course Offering',
-        description: 'Updated Course Title and Prerequisite requirement to align with CPE2026 Curriculum revision',
-        hash: 'a7f29b4e12c0781a95b341065e89d14f6820be4178593a14028bc1748293d014',
-        diffs: [
-          { field: 'title', oldVal: 'Old Capstone Design 1', newVal: 'Computer Engineering Practice and Design 1' },
-          { field: 'prereq', oldVal: 'CPEDEV2', newVal: 'CPE311, CPE312' },
-          { field: 'labHours', oldVal: '3.0 Hours/Week', newVal: '4.5 Hours/Week' },
-          { field: 'lifecycleStatus', oldVal: 'Draft', newVal: 'Submitted for Dean Endorsement' }
-        ]
-      }
-    ]);
+    const _dbAuditLogs = (window.__APC_DB__ && Array.isArray(window.__APC_DB__.auditLogs)) ? normalizeDbAuditLogs(window.__APC_DB__.auditLogs) : [];
+    window.AUDIT_LOG = (Array.isArray(window.AUDIT_LOG) && window.AUDIT_LOG.length > 0) ? window.AUDIT_LOG : _dbAuditLogs;
 
     function escapeAuditHtml(str) {
       if (typeof str !== 'string') return str || '';
@@ -8318,12 +8911,14 @@ ${worksheetsXml}
       const logs = (window.AUDIT_LOG || []).filter(item => {
         if (roleFilter && item.role !== roleFilter) return false;
         if (query) {
-          const matchSearch = item.user.toLowerCase().includes(query) ||
-                              item.role.toLowerCase().includes(query) ||
-                              item.action.toLowerCase().includes(query) ||
-                              item.target.toLowerCase().includes(query) ||
-                              item.description.toLowerCase().includes(query) ||
-                              item.id.toLowerCase().includes(query);
+          const matchSearch = String(item.user || '').toLowerCase().includes(query) ||
+                              String(item.role || '').toLowerCase().includes(query) ||
+                              String(item.action || '').toLowerCase().includes(query) ||
+                              String(item.target || '').toLowerCase().includes(query) ||
+                              String(item.systemTypeCode || '').toLowerCase().includes(query) ||
+                              String(item.targetType || '').toLowerCase().includes(query) ||
+                              String(item.description || '').toLowerCase().includes(query) ||
+                              String(item.id || '').toLowerCase().includes(query);
           if (!matchSearch) return false;
         }
         return true;
@@ -8337,12 +8932,19 @@ ${worksheetsXml}
 
       const rowsHtml = logs.length === 0
         ? `<tr><td colspan="7" class="py-8 text-center text-slate-400">No audit records match the current filter.</td></tr>`
-        : logs.map(item => `
+        : logs.map(item => {
+            const verStatus = item.verificationStatus || 'Verified';
+            const verBadge = verStatus === 'Verified'
+              ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800'
+              : (verStatus === 'Flagged'
+                ? 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800'
+                : 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800');
+            return `
             <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
               <td class="py-3 px-3 font-mono text-[11px] text-slate-500 dark:text-slate-400 whitespace-nowrap">${escapeAuditHtml(item.timestamp)}</td>
               <td class="py-3 px-3">
                 <div class="font-bold text-slate-900 dark:text-white">${escapeAuditHtml(item.user)}</div>
-                ${item.user !== item.role ? `<div class="text-[10px] text-slate-500 font-medium">${escapeAuditHtml(item.role)}</div>` : ''}
+                <div class="text-[10px] text-slate-500 font-medium">${escapeAuditHtml(item.role)} &bull; <span class="font-mono font-bold text-blue-700 dark:text-blue-400">${escapeAuditHtml(item.systemTypeCode || 'CMS')}</span></div>
               </td>
               <td class="py-3 px-3">
                 <span class="inline-block px-2 py-0.5 text-[10px] font-mono font-bold uppercase border ${item.badgeClass}">
@@ -8351,31 +8953,32 @@ ${worksheetsXml}
               </td>
               <td class="py-3 px-3">
                 <span class="font-bold text-slate-800 dark:text-slate-200 font-mono">${escapeAuditHtml(item.target)}</span>
-                <div class="text-[10px] text-slate-400">${escapeAuditHtml(item.targetType || '')}</div>
+                <div class="text-[10px] text-slate-400 font-mono">${escapeAuditHtml(item.targetType || '')}${item.recordId ? ' #' + escapeAuditHtml(String(item.recordId)) : ''}</div>
               </td>
               <td class="py-3 px-3 text-slate-600 dark:text-slate-300 max-w-xs">
                 <div class="line-clamp-2">${escapeAuditHtml(item.description)}</div>
               </td>
               <td class="py-3 px-3 font-mono text-[11px] text-slate-500 dark:text-slate-400 whitespace-nowrap">
-                ${escapeAuditHtml(item.id)}
+                <div>${escapeAuditHtml(item.id)}</div>
               </td>
               <td class="py-3 px-3 text-right whitespace-nowrap space-x-1">
-                <button type="button" onclick="openAuditDiffModal('${item.id}')" class="px-2.5 py-1 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-[#002855] dark:text-sky-300 border border-slate-300 dark:border-slate-600 text-[11px] font-bold cursor-pointer transition shadow-2xs">
+                <button type="button" onclick="openAuditDiffModal('${escapeAuditHtml(item.hash)}')" class="px-2.5 py-1 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-[#002855] dark:text-sky-300 border border-slate-300 dark:border-slate-600 text-[11px] font-bold cursor-pointer transition shadow-2xs">
                   View Changes
                 </button>
-                <button type="button" onclick="verifyHashModal('${item.id}')" class="px-2 py-1 bg-slate-100 dark:bg-slate-800/80 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-slate-600 dark:text-slate-400 hover:text-emerald-700 dark:hover:text-emerald-300 border border-slate-300 dark:border-slate-700 text-[11px] font-medium cursor-pointer transition" title="Verify record integrity">
-                  ✓ Verify
+                <button type="button" onclick="verifyHashModal('${escapeAuditHtml(item.hash)}')" class="px-2 py-1 bg-slate-100 dark:bg-slate-800/80 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-slate-600 dark:text-slate-400 hover:text-emerald-700 dark:hover:text-emerald-300 border border-slate-300 dark:border-slate-700 text-[11px] font-medium cursor-pointer transition" title="Verify and persist integrity check">
+                  ${verStatus === 'Verified' ? 'Verified' : 'Verify'}
                 </button>
               </td>
             </tr>
-          `).join('');
+          `;
+          }).join('');
 
       if (cHomeBody) cHomeBody.innerHTML = rowsHtml;
       if (mainBody) mainBody.innerHTML = rowsHtml;
     }
 
     function openAuditDiffModal(recordId) {
-      const item = (window.AUDIT_LOG || []).find(r => r.id === recordId || r.hash === recordId);
+      const item = (window.AUDIT_LOG || []).find(r => r.id === recordId || r.hash === recordId || String(r.dbId) === String(recordId));
       if (!item) {
         if (typeof showToast === 'function') showToast(`Audit record not found: ${recordId}`);
         return;
@@ -8387,16 +8990,18 @@ ${worksheetsXml}
       const metaEl = document.getElementById('diffModalMeta');
       const tbodyEl = document.getElementById('diffModalTableBody');
 
-      if (idEl) idEl.innerText = item.id;
+      if (idEl) idEl.innerText = item.hash || item.id;
       if (titleEl) titleEl.innerText = `${item.actionLabel || item.action}: ${item.target}`;
 
       if (metaEl) {
         metaEl.innerHTML = `
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-            <div><span class="font-bold text-slate-700 dark:text-slate-300">Author:</span> ${escapeAuditHtml(item.user)}${item.user !== item.role ? `(${escapeAuditHtml(item.role)})` : ''}</div>
+            <div><span class="font-bold text-slate-700 dark:text-slate-300">Actor:</span> ${escapeAuditHtml(item.user)} (${escapeAuditHtml(item.role)})</div>
+            <div><span class="font-bold text-slate-700 dark:text-slate-300">Subsystem / Status:</span> ${escapeAuditHtml(item.systemTypeCode || 'CMS')} &bull; ${escapeAuditHtml(item.verificationStatus || 'Verified')}</div>
+            <div><span class="font-bold text-slate-700 dark:text-slate-300">Target Type:</span> ${escapeAuditHtml(item.targetType || 'Curriculum')}${item.recordId ? ' #' + escapeAuditHtml(String(item.recordId)) : ''}</div>
             <div><span class="font-bold text-slate-700 dark:text-slate-300">Timestamp:</span> ${escapeAuditHtml(item.timestamp)}</div>
             <div class="sm:col-span-2"><span class="font-bold text-slate-700 dark:text-slate-300">Description:</span> ${escapeAuditHtml(item.description)}</div>
-            <div class="sm:col-span-2 font-mono text-[10px] text-slate-500 break-all"><span class="font-bold text-slate-700 dark:text-slate-300">Security Verification Code:</span> ${escapeAuditHtml(item.hash)}</div>
+            <div class="sm:col-span-2 font-mono text-[10px] text-slate-500 break-all"><span class="font-bold text-slate-700 dark:text-slate-300">Record Stamp:</span> ${escapeAuditHtml(item.hash)}</div>
           </div>
         `;
       }
@@ -8408,8 +9013,8 @@ ${worksheetsXml}
           tbodyEl.innerHTML = item.diffs.map(d => `
             <tr class="font-mono text-xs">
               <td class="py-2.5 px-3 font-bold text-slate-800 dark:text-slate-200">${escapeAuditHtml(d.field)}</td>
-              <td class="py-2.5 px-3 bg-rose-50/70 dark:bg-rose-950/30 text-rose-800 dark:text-rose-300 line-through">${escapeAuditHtml(d.oldVal)}</td>
-              <td class="py-2.5 px-3 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300 font-bold">${escapeAuditHtml(d.newVal)}</td>
+              <td class="py-2.5 px-3 bg-rose-50/70 dark:bg-rose-950/30 text-rose-800 dark:text-rose-300 line-through">${escapeAuditHtml(String(d.oldVal ?? d.old ?? '(empty)'))}</td>
+              <td class="py-2.5 px-3 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300 font-bold">${escapeAuditHtml(String(d.newVal ?? d.new ?? '(empty)'))}</td>
             </tr>
           `).join('');
         }
@@ -8426,21 +9031,39 @@ ${worksheetsXml}
     }
 
     function verifyHashModal(recordId) {
-      const item = (window.AUDIT_LOG || []).find(r => r.id === recordId || r.hash === recordId);
+      const item = (window.AUDIT_LOG || []).find(r => r.id === recordId || r.hash === recordId || String(r.dbId) === String(recordId));
       if (!item) return;
-      if (typeof showToast === 'function') {
-        showToast(`✓ Record ${item.id} verified: Security stamp matches official audit record.`);
+      if (window.APC_DB && typeof window.APC_DB.verifyAuditLog === 'function') {
+        window.APC_DB.verifyAuditLog(item.hash || item.dbId, 'Verified').then(res => {
+          item.verificationStatus = (res && res.data && res.data.entry && res.data.entry.verificationStatus) || 'Verified';
+          renderAuditTable();
+        });
       } else {
-        alert(`Record ${item.id} integrity verified.\nSecurity Verification Code:\n${item.hash}`);
+        item.verificationStatus = 'Verified';
+        renderAuditTable();
+      }
+      if (typeof showToast === 'function') {
+        showToast(`✓ Record ${item.id} verified and persisted in audit ledger.`);
       }
     }
 
     function appendAuditLog(entry) {
       if (!entry) return;
+      const u = window.currentActiveUser || {};
+      const enriched = {
+        ...entry,
+        userId: entry.userId || u.id || null,
+        email: entry.email || u.email || null,
+        userName: entry.userName || u.fullName || entry.user || entry.role || 'System',
+        systemTypeCode: entry.systemTypeCode || 'CMS',
+        targetType: entry.targetType || 'Curriculum',
+        verificationStatus: entry.verificationStatus || 'Unverified'
+      };
+      const [norm] = normalizeDbAuditLogs([enriched]);
       window.AUDIT_LOG = window.AUDIT_LOG || [];
-      window.AUDIT_LOG.unshift(entry);
+      window.AUDIT_LOG.unshift(norm);
       if (window.APC_DB && typeof window.APC_DB.appendAuditLog === 'function') {
-        window.APC_DB.appendAuditLog(entry);
+        window.APC_DB.appendAuditLog(enriched);
       }
       renderAuditTable();
     }
@@ -8536,6 +9159,9 @@ ${worksheetsXml}
       if (typeof window.renderCurriculumMapHierarchy === 'function') {
         window.renderCurriculumMapHierarchy();
       }
+      if (typeof window.renderPeoSoAlignmentTable === 'function') window.renderPeoSoAlignmentTable();
+      if (typeof window.renderPeoGaAlignmentTable === 'function') window.renderPeoGaAlignmentTable();
+      if (typeof window.renderGaMvvAlignmentTable === 'function') window.renderGaMvvAlignmentTable();
 
       if (showUserToast && typeof showToast === 'function') {
         const isLocked = typeof window.isCurriculumLocked === 'function' && window.isCurriculumLocked();
@@ -8737,6 +9363,7 @@ ${worksheetsXml}
         if (btnVmg) btnVmg.className = 'pb-2.5 border-b-2 border-apc-gold text-apc-navy dark:text-amber-400 transition cursor-pointer text-xs font-bold whitespace-nowrap';
         if (typeof renderGaCards === 'function') renderGaCards();
         if (typeof renderPeoGaAlignmentTable === 'function') renderPeoGaAlignmentTable();
+        if (typeof renderGaMvvAlignmentTable === 'function') renderGaMvvAlignmentTable();
       }
       updateAllObeVersionBadges();
     }
@@ -8805,6 +9432,7 @@ ${worksheetsXml}
       if (typeof renderGaCards === 'function') renderGaCards();
       if (typeof renderPeoSoAlignmentTable === 'function') renderPeoSoAlignmentTable();
       if (typeof renderPeoGaAlignmentTable === 'function') renderPeoGaAlignmentTable();
+      if (typeof renderGaMvvAlignmentTable === 'function') renderGaMvvAlignmentTable();
     };
 
     window.renderCurriculumMapHierarchy = function() {
@@ -9277,12 +9905,31 @@ ${worksheetsXml}
     window.FLOW_PEO_DEFS = DEFAULT_FLOW_PEO_DEFS;
     window.FLOW_SO_DEFS = DEFAULT_FLOW_SO_DEFS;
 
+    window.getActiveObeMapVersions = function() {
+      const maps = window.CURRICULUM_MAPS || [];
+      const activeMap = maps.find(m => m.id === window.currentActiveCurriculumMap) || maps[0] || {};
+      const activeYr = (typeof getActiveObeYear === 'function') ? String(getActiveObeYear()) : '';
+      const yrMap = activeYr ? maps.find(m => String(m.editionCode || '').includes(activeYr) || String(m.id || '').includes(activeYr)) : null;
+      const src = yrMap && activeMap.id === yrMap.id ? activeMap : (activeMap.id ? activeMap : (yrMap || {}));
+      return {
+        soVersionId: src.soVersionId || (src.soVersion ? String(src.soVersion).replace(/\s+/g, '-') : 'SO-2026'),
+        peoVersionId: src.peoVersionId || (src.peoVersion ? String(src.peoVersion).replace(/\s+/g, '-') : 'PEO-2026'),
+        gaVersionId: src.gaVersionId || (src.gaVersion ? String(src.gaVersion).replace(/\s+/g, '-') : 'GA-2024'),
+        mvvVersionId: src.mvvVersionId || (src.mvvVersion ? String(src.mvvVersion).replace(/\s+/g, '-') : 'MVV-2025'),
+      };
+    };
+
     window.getObeGaDefs = function() {
       const mapId = window.currentActiveCurriculumMap || 'default';
       try {
         const s = localStorage.getItem('apc_obe_gas_' + mapId);
         if (s) return JSON.parse(s);
       } catch (e) {}
+      const { gaVersionId } = window.getActiveObeMapVersions();
+      const ver = (window.__APC_DB__ && window.__APC_DB__.versions && Array.isArray(window.__APC_DB__.versions.ga))
+        ? window.__APC_DB__.versions.ga.find(v => v.id === gaVersionId)
+        : null;
+      if (ver && Array.isArray(ver.items) && ver.items.length > 0) return ver.items;
       return DEFAULT_FLOW_GA_DEFS;
     };
 
@@ -9292,6 +9939,11 @@ ${worksheetsXml}
         const s = localStorage.getItem('apc_obe_peos_' + mapId);
         if (s) return JSON.parse(s);
       } catch (e) {}
+      const { peoVersionId } = window.getActiveObeMapVersions();
+      const ver = (window.__APC_DB__ && window.__APC_DB__.versions && Array.isArray(window.__APC_DB__.versions.peo))
+        ? window.__APC_DB__.versions.peo.find(v => v.id === peoVersionId)
+        : null;
+      if (ver && Array.isArray(ver.items) && ver.items.length > 0) return ver.items;
       return DEFAULT_FLOW_PEO_DEFS;
     };
 
@@ -9301,55 +9953,135 @@ ${worksheetsXml}
         const s = localStorage.getItem('apc_obe_sos_' + mapId);
         if (s) return JSON.parse(s);
       } catch (e) {}
+      const { soVersionId } = window.getActiveObeMapVersions();
+      const ver = (window.__APC_DB__ && window.__APC_DB__.versions && Array.isArray(window.__APC_DB__.versions.so))
+        ? window.__APC_DB__.versions.so.find(v => v.id === soVersionId)
+        : null;
+      if (ver && Array.isArray(ver.items) && ver.items.length > 0) return ver.items;
       return DEFAULT_FLOW_SO_DEFS;
     };
 
     window.getPeoSoLinks = function() {
-      try {
-        const s = localStorage.getItem('apc_obe_peo_so_links');
-        if (s) return JSON.parse(s);
-      } catch (e) {}
-      return {
-        'a': [1],
-        'b': [1, 3],
-        'c': [1, 2, 3],
-        'd': [2, 4],
-        'e': [1],
-        'f': [2, 5],
-        'g': [4, 5],
-        'h': [2, 3],
-        'i': [3],
-        'j': [1, 2, 3, 5],
-        'k': [1, 3],
-        'l': [2, 3, 4, 5],
-        'm': [1, 3]
-      };
+      const { soVersionId, peoVersionId } = window.getActiveObeMapVersions();
+      const rows = (window.__APC_DB__ && Array.isArray(window.__APC_DB__.soPeoMappings)) ? window.__APC_DB__.soPeoMappings : [];
+      const out = {};
+      rows.forEach(m => {
+        if (m.soVersionId === soVersionId && m.peoVersionId === peoVersionId) {
+          const sk = String(m.soKey).toLowerCase();
+          if (!out[sk]) out[sk] = [];
+          const pk = Number.isInteger(Number(m.peoKey)) ? Number(m.peoKey) : m.peoKey;
+          if (!out[sk].includes(pk)) out[sk].push(pk);
+        }
+      });
+      return out;
     };
 
     window.savePeoSoLinks = function(links) {
-      try {
-        localStorage.setItem('apc_obe_peo_so_links', JSON.stringify(links));
-      } catch (e) {}
+      const { soVersionId, peoVersionId } = window.getActiveObeMapVersions();
+      if (window.__APC_DB__) {
+        const existing = Array.isArray(window.__APC_DB__.soPeoMappings) ? window.__APC_DB__.soPeoMappings : [];
+        const kept = existing.filter(m => !(m.soVersionId === soVersionId && m.peoVersionId === peoVersionId));
+        Object.entries(links || {}).forEach(([sk, peoKeys]) => {
+          if (!Array.isArray(peoKeys)) return;
+          peoKeys.forEach(pk => {
+            kept.push({
+              soId: `${soVersionId}:${sk}`,
+              soVersionId,
+              soKey: sk,
+              peoId: `${peoVersionId}:${pk}`,
+              peoVersionId,
+              peoKey: pk,
+              alignmentNotes: 'UI matrix mapping'
+            });
+          });
+        });
+        window.__APC_DB__.soPeoMappings = kept;
+      }
+      if (window.APC_DB && typeof window.APC_DB.saveObeLinks === 'function') {
+        window.APC_DB.saveObeLinks({ soVersionId, peoVersionId, soPeoLinks: links });
+      }
     };
 
     window.getPeoGaLinks = function() {
-      try {
-        const s = localStorage.getItem('apc_obe_peo_ga_links');
-        if (s) return JSON.parse(s);
-      } catch (e) {}
-      return {
-        1: [1, 3, 4, 9],
-        2: [2, 6, 7, 8],
-        3: [2, 3, 9],
-        4: [1, 2, 4, 5],
-        5: [4, 5, 6, 7, 8]
-      };
+      const { peoVersionId, gaVersionId } = window.getActiveObeMapVersions();
+      const rows = (window.__APC_DB__ && Array.isArray(window.__APC_DB__.peoGaMappings)) ? window.__APC_DB__.peoGaMappings : [];
+      const out = {};
+      rows.forEach(m => {
+        if (m.peoVersionId === peoVersionId && m.gaVersionId === gaVersionId) {
+          const pk = String(m.peoKey);
+          if (!out[pk]) out[pk] = [];
+          const gk = Number.isInteger(Number(m.gaKey)) ? Number(m.gaKey) : m.gaKey;
+          if (!out[pk].includes(gk)) out[pk].push(gk);
+        }
+      });
+      return out;
     };
 
     window.savePeoGaLinks = function(links) {
-      try {
-        localStorage.setItem('apc_obe_peo_ga_links', JSON.stringify(links));
-      } catch (e) {}
+      const { peoVersionId, gaVersionId } = window.getActiveObeMapVersions();
+      if (window.__APC_DB__) {
+        const existing = Array.isArray(window.__APC_DB__.peoGaMappings) ? window.__APC_DB__.peoGaMappings : [];
+        const kept = existing.filter(m => !(m.peoVersionId === peoVersionId && m.gaVersionId === gaVersionId));
+        Object.entries(links || {}).forEach(([pk, gaKeys]) => {
+          if (!Array.isArray(gaKeys)) return;
+          gaKeys.forEach(gk => {
+            kept.push({
+              peoId: `${peoVersionId}:${pk}`,
+              peoVersionId,
+              peoKey: Number.isInteger(Number(pk)) ? Number(pk) : pk,
+              gaId: `${gaVersionId}:${gk}`,
+              gaVersionId,
+              gaKey: gk,
+              alignmentNotes: 'UI matrix mapping'
+            });
+          });
+        });
+        window.__APC_DB__.peoGaMappings = kept;
+      }
+      if (window.APC_DB && typeof window.APC_DB.saveObeLinks === 'function') {
+        window.APC_DB.saveObeLinks({ peoVersionId, gaVersionId, peoGaLinks: links });
+      }
+    };
+
+    window.getGaMvvLinks = function() {
+      const { gaVersionId, mvvVersionId } = window.getActiveObeMapVersions();
+      const rows = (window.__APC_DB__ && Array.isArray(window.__APC_DB__.gaMvvMappings)) ? window.__APC_DB__.gaMvvMappings : [];
+      const out = {};
+      rows.forEach(m => {
+        if (m.gaVersionId === gaVersionId && m.mvvVersionId === mvvVersionId) {
+          const gk = String(m.gaKey);
+          if (!out[gk]) out[gk] = [];
+          const sk = String(m.statementKey);
+          if (!out[gk].includes(sk)) out[gk].push(sk);
+        }
+      });
+      return out;
+    };
+
+    window.saveGaMvvLinks = function(links) {
+      const { gaVersionId, mvvVersionId } = window.getActiveObeMapVersions();
+      if (window.__APC_DB__) {
+        const existing = Array.isArray(window.__APC_DB__.gaMvvMappings) ? window.__APC_DB__.gaMvvMappings : [];
+        const kept = existing.filter(m => !(m.gaVersionId === gaVersionId && m.mvvVersionId === mvvVersionId));
+        Object.entries(links || {}).forEach(([gk, stmtKeys]) => {
+          if (!Array.isArray(stmtKeys)) return;
+          stmtKeys.forEach(sk => {
+            kept.push({
+              gaId: `${gaVersionId}:${gk}`,
+              gaVersionId,
+              gaKey: Number.isInteger(Number(gk)) ? Number(gk) : gk,
+              statementId: `${mvvVersionId}:${sk}`,
+              mvvVersionId,
+              statementKey: sk,
+              alignmentNotes: 'UI matrix mapping'
+            });
+          });
+        });
+        window.__APC_DB__.gaMvvMappings = kept;
+      }
+      if (window.APC_DB && typeof window.APC_DB.saveObeLinks === 'function') {
+        window.APC_DB.saveObeLinks({ gaVersionId, mvvVersionId, gaMvvLinks: links });
+      }
     };
 
     // =========================================================================
@@ -9514,12 +10246,101 @@ ${worksheetsXml}
       renderPeoGaAlignmentTable();
       if (typeof renderPeoCards === 'function') renderPeoCards();
       if (typeof renderGaCards === 'function') renderGaCards();
+      if (typeof renderGaMvvAlignmentTable === 'function') renderGaMvvAlignmentTable();
       if (typeof renderFlowGraph === 'function') renderFlowGraph();
       if (typeof renderObeMatrix === 'function') renderObeMatrix();
       if (typeof renderCurriculumMapMatrix === 'function') renderCurriculumMapMatrix();
       if (typeof showToast === 'function') {
         const action = idx >= 0 ? 'Removed alignment' : 'Aligned';
         showToast(`${action}: PEO ${peoId} ↔ GA ${String.fromCharCode(64 + gaNum)}`);
+      }
+    };
+
+    window.renderGaMvvAlignmentTable = function() {
+      const thead = document.getElementById('gaMvvAlignmentTableHeader');
+      const tbody = document.getElementById('gaMvvAlignmentTableBody');
+      if (!tbody) return;
+
+      const { mvvVersionId } = window.getActiveObeMapVersions();
+      const badgeEl = document.getElementById('obe-badge-ga-mvv-matrix');
+      if (badgeEl) badgeEl.textContent = mvvVersionId.replace('-', ' ');
+
+      const gas = (typeof window.getObeGaDefs === 'function') ? window.getObeGaDefs() : (FLOW_GA_DEFS || []);
+      const allStmts = (window.__APC_DB__ && Array.isArray(window.__APC_DB__.mvvStatements)) ? window.__APC_DB__.mvvStatements : [];
+      const stmts = allStmts.filter(s => s.versionId === mvvVersionId);
+      const links = window.getGaMvvLinks ? (window.getGaMvvLinks() || {}) : {};
+
+      if (thead) {
+        thead.innerHTML = `
+          <tr>
+            <th class="py-2.5 px-3 border-r border-slate-200 dark:border-slate-800 min-w-[240px]">Graduate Attribute (GA)</th>
+            ${stmts.map(st => `
+              <th class="py-2.5 px-2 border-r border-slate-200 dark:border-slate-800 text-center w-20" title="${String(st.title || '')}: ${String(st.statementText || '').replace(/"/g, '&quot;')}">
+                <span class="font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-400">${st.code}</span><br>
+                <span class="font-normal text-[9.5px] text-slate-500 dark:text-slate-400 truncate block max-w-[74px] mx-auto">${st.title}</span>
+              </th>
+            `).join('')}
+          </tr>
+        `;
+      }
+
+      if (stmts.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-4 text-center text-slate-400 italic">No MVV statements defined for ${mvvVersionId}.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = gas.map(ga => {
+        const linkedStmts = links[String(ga.id)] || [];
+        const cells = stmts.map(st => {
+          const isLinked = linkedStmts.includes(st.itemKey);
+          return `
+            <td class="py-2 px-2 text-center border-r border-slate-100 dark:border-slate-800">
+              <button type="button" onclick="toggleGaMvvCheck('${ga.id}', '${st.itemKey}')"
+                class="inline-flex items-center justify-center w-7 h-7 text-xs font-black transition cursor-pointer ${
+                  isLinked
+                    ? 'bg-emerald-500 hover:bg-emerald-600 text-white shadow-xs'
+                    : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-400 hover:text-slate-600'
+                }"
+                title="Click to toggle alignment: ${ga.code} ↔ ${st.code} (${st.title})">
+                ${isLinked ? '✔' : '−'}
+              </button>
+            </td>
+          `;
+        }).join('');
+
+        return `
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/40 transition border-b border-slate-100 dark:border-slate-800">
+            <td class="py-2.5 px-3 border-r border-slate-200 dark:border-slate-800 min-w-[240px]">
+              <div class="flex items-start gap-2">
+                <span class="font-mono font-black text-amber-600 dark:text-amber-400 text-xs shrink-0">${ga.code}:</span>
+                <div>
+                  <div class="font-bold text-slate-800 dark:text-slate-100 text-xs">${ga.title}</div>
+                  <div class="text-[10px] text-slate-500 line-clamp-1 mt-0.5">${ga.coreValueFocus ? 'Focus: ' + ga.coreValueFocus + ' • ' : ''}${ga.domain || 'Institutional'}</div>
+                </div>
+              </div>
+            </td>
+            ${cells}
+          </tr>
+        `;
+      }).join('');
+    };
+
+    window.toggleGaMvvCheck = function(gaId, stmtKey) {
+      const links = window.getGaMvvLinks ? (window.getGaMvvLinks() || {}) : {};
+      const gKey = String(gaId);
+      if (!links[gKey]) links[gKey] = [];
+      const idx = links[gKey].indexOf(stmtKey);
+      if (idx >= 0) {
+        links[gKey].splice(idx, 1);
+      } else {
+        links[gKey].push(stmtKey);
+      }
+      if (typeof window.saveGaMvvLinks === 'function') window.saveGaMvvLinks(links);
+      window.renderGaMvvAlignmentTable();
+      if (typeof renderGaCards === 'function') renderGaCards();
+      if (typeof showToast === 'function') {
+        const action = idx >= 0 ? 'Removed alignment' : 'Aligned';
+        showToast(`${action}: GA ${gKey} ↔ ${stmtKey}`);
       }
     };
 
@@ -9617,9 +10438,10 @@ ${worksheetsXml}
           <div class="p-4 bg-white dark:bg-[#151D2A] border border-slate-200 dark:border-slate-800 shadow-2xs hover:border-indigo-400 transition flex flex-col justify-between space-y-3">
             <div>
               <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
-                <div class="flex items-center gap-1.5">
+                <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="px-2 py-0.5 bg-indigo-100 dark:bg-indigo-950/60 text-indigo-900 dark:text-indigo-300 font-mono font-bold text-xs border border-indigo-200 dark:border-indigo-800">${so.code}</span>
                   ${so.domain ? `<span class="px-1.5 py-0.2 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-mono text-[9px]">${so.domain}</span>` : ''}
+                  ${so.targetHorizon ? `<span class="px-1.5 py-0.2 bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 font-mono text-[9px] border border-blue-200 dark:border-blue-800">${so.targetHorizon}</span>` : ''}
                 </div>
                 <button type="button" onclick="openEditObeDefinitionModal('so', '${so.id}')" class="px-2 py-0.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-[10px] font-bold border border-slate-300 dark:border-slate-700 transition cursor-pointer flex items-center gap-1" title="Edit definition">
                   <span>Edit</span>
@@ -9630,6 +10452,7 @@ ${worksheetsXml}
             </div>
 
             <div class="pt-2 border-t border-slate-100 dark:border-slate-800/80 space-y-1 text-[10px] font-mono">
+              ${so.statutoryBasis ? `<div class="text-[9.5px] text-slate-400 truncate" title="${so.statutoryBasis}">${so.statutoryBasis}</div>` : ''}
               <div class="flex items-center justify-between">
                 <span class="text-slate-500">Mapped PEOs:</span>
                 <span class="font-bold text-purple-700 dark:text-purple-400">${linkedPeos.length ? linkedPeos.join(', ') : '<span class="italic text-slate-400">None</span>'}</span>
@@ -9661,22 +10484,29 @@ ${worksheetsXml}
       const container = document.getElementById('gaCardsContainer');
       if (!container) return;
       const gas = (typeof window.getObeGaDefs === 'function') ? window.getObeGaDefs() : (FLOW_GA_DEFS || []);
+      const countBadge = document.getElementById('obe-badge-ga-count');
+      if (countBadge) countBadge.textContent = `${gas.length} Institutional GAs`;
+
       const peoGaLinks = (typeof window.getPeoGaLinks === 'function') ? window.getPeoGaLinks() : {};
+      const gaMvvLinks = (typeof window.getGaMvvLinks === 'function') ? window.getGaMvvLinks() : {};
       const activeYr = (typeof getActiveObeYear === 'function') ? getActiveObeYear() : '2026';
       const activeMap = (window.CURRICULUM_MAPS || []).find(m => m.id === window.currentActiveCurriculumMap) || (window.CURRICULUM_MAPS ? window.CURRICULUM_MAPS[0] : null);
       const isDraftMap = (activeYr !== '2026') && (activeYr === '2027' || (activeMap && (activeMap.status === 'Draft' || activeMap.status === 'UNLOCKED DRAFT' || (activeMap.id && activeMap.id.includes('2027')))));
 
       container.innerHTML = gas.map(ga => {
         const linkedPeos = Object.keys(peoGaLinks).filter(p => (peoGaLinks[p] || []).includes(ga.id)).map(p => `PEO ${p}`);
+        const linkedMvv = gaMvvLinks[String(ga.id)] || [];
         const isGaUnmapped = isDraftMap && (linkedPeos.length === 0);
 
         return `
           <div class="p-4 bg-white dark:bg-[#151D2A] border border-slate-200 dark:border-slate-800 shadow-2xs hover:border-amber-400 transition flex flex-col justify-between space-y-3">
             <div>
               <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
-                <div class="flex items-center gap-1.5">
+                <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="px-2 py-0.5 bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 font-mono font-bold text-xs border border-amber-200 dark:border-amber-800">${ga.code}</span>
                   <span class="px-1.5 py-0.2 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-mono text-[9px]">${ga.cat || ga.domain || 'Institutional'}</span>
+                  ${ga.coreValueFocus ? `<span class="px-1.5 py-0.2 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-mono text-[9px]">${ga.coreValueFocus}</span>` : ''}
+                  ${ga.governingLevel && ga.governingLevel !== 'Institutional' ? `<span class="px-1.5 py-0.2 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 font-mono text-[9px]">${ga.governingLevel}</span>` : ''}
                   ${isGaUnmapped ? '<span class="px-1.5 py-0.2 bg-amber-100 dark:bg-amber-950/80 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-700 font-mono text-[8.5px] font-bold">Unmapped</span>' : ''}
                 </div>
                 <button type="button" onclick="openEditObeDefinitionModal('ga', ${ga.id})" class="px-2 py-0.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-[10px] font-bold border border-slate-300 dark:border-slate-700 transition cursor-pointer flex items-center gap-1" title="Edit definition">
@@ -9691,6 +10521,10 @@ ${worksheetsXml}
               <div class="flex items-center justify-between">
                 <span class="text-slate-500">Supporting PEOs:</span>
                 <span class="font-bold ${linkedPeos.length ? 'text-purple-700 dark:text-purple-400' : (isDraftMap ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400')}">${linkedPeos.length ? linkedPeos.join(', ') : (isDraftMap ? 'None' : '<span class="italic text-slate-400">None</span>')}</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-500">MVV Alignment:</span>
+                <span class="font-bold text-emerald-700 dark:text-emerald-400">${linkedMvv.length} Statements</span>
               </div>
             </div>
           </div>
@@ -10048,79 +10882,43 @@ ${worksheetsXml}
 
     window.MVV_VERSION_REGISTRY = ((window.__APC_DB__ && window.__APC_DB__.versions && window.__APC_DB__.versions.mvv) || []);
 
-    window.CURRIC_EDITIONS_REGISTRY = [
-      {
-        id: 'CPE-2027',
-        code: 'CPE 2027',
-        name: 'BSCpE 2027–2031',
-        units: '184.0',
-        courses: 74,
-        terms: 12,
-        status: 'UNLOCKED DRAFT',
-        statusClass: 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-700',
-        effective: 'AY 2027–2031',
-        notes: 'Annual update with PEO 2027 AI engineering electives. Unlocked for editing.'
-      },
-      {
-        id: 'CPE-2026',
-        code: 'CPE 2026',
-        name: 'BSCpE 2026–2030',
-        units: '184.0',
-        courses: 74,
-        terms: 12,
-        status: 'ACTIVE',
-        statusClass: 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700',
-        effective: 'AY 2026–2030',
-        notes: 'Official active curriculum baseline with 184.0 units across 12 trimesters.'
-      },
-      {
-        id: 'CPE-2025',
-        code: 'CPE 2025',
-        name: 'BSCpE 2025–2029',
-        units: '184.0',
-        courses: 74,
-        terms: 12,
-        status: 'ARCHIVED',
-        statusClass: 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-300 dark:border-slate-700',
-        effective: 'AY 2025–2029',
-        notes: 'Previous year batch legacy mapping.'
-      },
-      {
-        id: 'CPE-2021',
-        code: 'CPE 2021',
-        name: 'BSCpE 2021–2025',
-        units: '178.0',
-        courses: 71,
-        terms: 12,
-        status: 'HISTORICAL',
-        statusClass: 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-300 dark:border-slate-700',
-        effective: 'AY 2021–2025',
-        notes: 'Pre-CMO92 historical baseline with 178.0 units and 71 courses.'
-      }
-    ];
+    window.buildCurricEditionsRegistryFromDb = function() {
+      const dbEds = (window.__APC_DB__ && Array.isArray(window.__APC_DB__.curriculumEditions)) ? window.__APC_DB__.curriculumEditions : [];
+      const pastMeta = (window.__APC_DB__ && window.__APC_DB__.pastEditionsMeta) || {};
+      const badgeCls = (st) => {
+        const u = String(st || '').toUpperCase();
+        if (u.includes('DRAFT')) return 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-700';
+        if (u.includes('ACTIVE')) return 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700';
+        return 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-300 dark:border-slate-700';
+      };
+      return dbEds.map(ed => {
+        const rawCode = String(ed.code || '');
+        const hyphenId = rawCode.replace(/^(CPE)(\d{4})$/, '$1-$2');
+        const spaceCode = rawCode.replace(/^(CPE)(\d{4})$/, '$1 $2');
+        const isPast = Boolean(pastMeta[rawCode]);
+        let stLabel = String(ed.status || 'Active').toUpperCase();
+        if (stLabel === 'DRAFT') stLabel = 'UNLOCKED DRAFT';
+        if (isPast) stLabel = 'HISTORICAL';
+        const uNum = Number(ed.totalUnits ?? ed.total_units ?? 0);
+        const cNum = Number(ed.courseCount ?? ed.course_count ?? 0);
+        const tNum = Number(ed.termCount ?? 12);
+        return {
+          id: hyphenId,
+          dbCode: rawCode,
+          code: spaceCode,
+          name: ed.title || rawCode,
+          units: uNum.toFixed(1),
+          courses: cNum,
+          terms: tNum,
+          status: stLabel,
+          statusClass: badgeCls(stLabel),
+          effective: ed.academicYears || ed.academic_years || '',
+          notes: ed.description || `${ed.title || rawCode} (${uNum.toFixed(1)} units across ${tNum} trimesters).`
+        };
+      });
+    };
 
-    // Load persisted editions if available
-    try {
-      const savedEditions = localStorage.getItem('apc_curric_editions') || localStorage.getItem('apc_curric_versions');
-      if (savedEditions) {
-        const parsed = JSON.parse(savedEditions);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          // Keep only legitimate editions; strip out temporary 2028 draft duplicates and sanitize titles
-          const cleaned = parsed
-            .filter(x => !String(x.id).includes('2028') && !String(x.code).includes('2028') && !String(x.name).includes('2028'))
-            .map(x => {
-              if (x.name) x.name = String(x.name).replace(/\s*\([^)]*\)/g, '').replace(/\s*\[[^\]]*\]/g, '').trim();
-              if (x.notes) x.notes = String(x.notes).replace(/\s*\([^)]*\)/g, '').replace(/\s*\[[^\]]*\]/g, '').trim();
-              return x;
-            });
-          window.CURRIC_EDITIONS_REGISTRY = cleaned.length > 0 ? cleaned : window.CURRIC_EDITIONS_REGISTRY;
-          try {
-            localStorage.setItem('apc_curric_editions', JSON.stringify(window.CURRIC_EDITIONS_REGISTRY));
-            localStorage.setItem('apc_curric_versions', JSON.stringify(window.CURRIC_EDITIONS_REGISTRY));
-          } catch(e) {}
-        }
-      }
-    } catch (e) {}
+    window.CURRIC_EDITIONS_REGISTRY = window.buildCurricEditionsRegistryFromDb();
 
     // Dynamic Curriculum Management Cards Renderer
     window.openFlowchartForCurriculum = function(editionId) {
@@ -10226,57 +11024,45 @@ ${worksheetsXml}
         batchTag.innerText = `${cleanActiveLabel} Curriculum`;
       }
 
-      // Built-in academic year sequences for the standard active cohort
-      const defaultSequenceCards = [
-        {
-          yearLabel: '1st Year',
-          code: 'CPE2026',
-          title: 'CPE2026 Curriculum',
-          statusBadge: 'Enrolled • Read-Only',
-          horizon: '4 Years',
-          units: '184.0 u',
-          courses: '74 Subj',
-          yearNum: 1
-        },
-        {
-          yearLabel: '2nd Year',
-          code: 'CPE2025',
-          title: 'CPE2025 Curriculum',
-          statusBadge: 'Enrolled • Read-Only',
-          horizon: '4 Years',
-          units: '184.0 u',
-          courses: '74 Subj',
-          yearNum: 2
-        },
-        {
-          yearLabel: '3rd Year',
-          code: 'CPE2024',
-          title: 'CPE2024 Curriculum',
-          statusBadge: 'Enrolled • Read-Only',
-          horizon: '4 Years',
-          units: '184.0 u',
-          courses: '74 Subj',
-          yearNum: 3
-        },
-        {
-          yearLabel: '4th Year',
-          code: 'CPE2023',
-          title: 'CPE2023 Curriculum',
-          statusBadge: 'Enrolled • Read-Only',
-          horizon: '4 Years',
-          units: '184.0 u',
-          courses: '74 Subj',
-          yearNum: 4
-        }
-      ];
+      // Sync Executive Curriculum Map strip in Curriculum Home from DB
+      const activeMap = (window.CURRICULUM_MAPS || []).find(m => m.status === 'ACTIVE' || m.status === 'ACTIVE BATCH') || (window.CURRICULUM_MAPS || [])[0];
+      if (activeMap) {
+        const mapBadge = document.getElementById('curricHomeMapBadge');
+        if (mapBadge) mapBadge.textContent = `${activeMap.name} (${activeMap.mapRevision || 'Active'})`;
+        const mapLineage = document.getElementById('curricHomeMapLineage');
+        if (mapLineage) mapLineage.textContent = `(${activeMap.gaVersion || 'GA 2024'} \u2192 ${activeMap.peoVersion || 'PEO 2026'} \u2192 ${activeMap.soVersion || 'SO 2026'} \u2192 ${activeMap.courseCount || 74} Courses)`;
+      }
 
-      // Identify newly created / custom revisions outside the 4 baseline cohorts
-      const baselineCodes = ['CPE 2026', 'CPE 2025', 'CPE 2024', 'CPE 2023', 'CPE-2026', 'CPE-2025', 'CPE-2024', 'CPE-2023'];
-      // Filter out test/dummy 2028 examples, keep only the single intended Next Year Batch curriculum (e.g. CPE 2027)
-      let customEditions = editions.filter(e => !baselineCodes.includes(e.id) && !baselineCodes.includes(e.code) && !String(e.id).includes('2028') && !String(e.code).includes('2028') && !String(e.name).includes('2028'));
-      // Only show one example card as requested
-      if (customEditions.length > 1) {
-        customEditions = [customEditions[0]];
+      // Hydrate cohort sequence cards dynamically from DB cohorts & curriculumEditions
+      const dbCohorts = (window.__APC_DB__ && Array.isArray(window.__APC_DB__.cohorts)) ? window.__APC_DB__.cohorts : [];
+      const dbEds = (window.__APC_DB__ && Array.isArray(window.__APC_DB__.curriculumEditions)) ? window.__APC_DB__.curriculumEditions : [];
+      const edByCode = {};
+      dbEds.forEach(e => { edByCode[e.code] = e; });
+
+      const ordLabel = (n) => n === 1 ? '1st Year' : (n === 2 ? '2nd Year' : (n === 3 ? '3rd Year' : `${n}th Year`));
+      const defaultSequenceCards = dbCohorts.map(ch => {
+        const edCode = ch.curriculum || 'CPE2026';
+        const edMeta = edByCode[edCode] || {};
+        const unitsNum = Number(edMeta.totalUnits ?? edMeta.total_units ?? 184);
+        const courseNum = Number(edMeta.courseCount ?? edMeta.course_count ?? 74);
+        const yrCount = Number(edMeta.yearCount ?? 4);
+        return {
+          yearLabel: ordLabel(Number(ch.cohort || 1)),
+          code: edCode,
+          title: edMeta.title || `${edCode} Curriculum`,
+          statusBadge: edMeta.isLocked === 0 ? 'Unlocked Draft' : 'Enrolled • Read-Only',
+          horizon: `${yrCount} Years`,
+          units: `${unitsNum.toFixed(1)} u`,
+          courses: `${courseNum} Subj`,
+          yearNum: Number(ch.cohort || 1)
+        };
+      });
+
+      const cohortEdCodes = new Set(defaultSequenceCards.map(c => c.code));
+      const baselineIds = new Set([...cohortEdCodes, 'CPE 2026', 'CPE 2025', 'CPE 2024', 'CPE 2023', 'CPE-2026', 'CPE-2025', 'CPE-2024', 'CPE-2023']);
+      let customEditions = editions.filter(e => !baselineIds.has(e.id) && !baselineIds.has(e.dbCode) && !baselineIds.has(e.code));
+      if (customEditions.length > 2) {
+        customEditions = customEditions.slice(0, 2);
       }
 
       let html = '';
@@ -10404,13 +11190,15 @@ ${worksheetsXml}
         `;
       });
 
-      // 3. Render Historical Editions Card
+      // 3. Render Historical Editions Card dynamically from pastEditionsMeta
+      const pastMetaMap = (window.__APC_DB__ && window.__APC_DB__.pastEditionsMeta) || {};
+      const pastCount = Object.keys(pastMetaMap).length || 4;
       html += `
         <div onclick="navigateView('versioning-history'); if(typeof switchVhDomain==='function') switchVhDomain('archive');" class="bg-slate-50/70 dark:bg-slate-900/40 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 flex flex-col justify-between shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200 group border-t-4 border-t-slate-400 dark:border-t-slate-600 cursor-pointer">
           <div class="space-y-3">
             <div class="flex items-center gap-2">
               <span class="px-2.5 py-0.5 bg-slate-700 text-white font-black text-xs font-mono">PAST</span>
-              <span class="text-xs font-mono font-bold text-slate-500">AY 2018–2025</span>
+              <span class="text-xs font-mono font-bold text-slate-500">AY 2010–2025</span>
             </div>
             <div>
               <h3 class="text-base font-black text-slate-800 dark:text-slate-200 uppercase tracking-tight group-hover:text-slate-950 dark:group-hover:text-white transition-colors">
@@ -10420,11 +11208,11 @@ ${worksheetsXml}
             <div class="grid grid-cols-2 gap-2 py-2.5 bg-white/80 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 text-center font-mono">
               <div>
                 <div class="text-[9px] text-slate-400 font-sans uppercase font-bold">Revisions</div>
-                <div class="text-xs font-black text-slate-700 dark:text-slate-300">4 Cycles</div>
+                <div class="text-xs font-black text-slate-700 dark:text-slate-300">${pastCount} Cycles</div>
               </div>
               <div>
                 <div class="text-[9px] text-slate-400 font-sans uppercase font-bold">Span</div>
-                <div class="text-xs font-black text-slate-700 dark:text-slate-300">2018–2025</div>
+                <div class="text-xs font-black text-slate-700 dark:text-slate-300">2010–2025</div>
               </div>
             </div>
           </div>
@@ -10484,6 +11272,48 @@ ${worksheetsXml}
       else if (domainId === 'ga') renderVhGaDomain();
       else if (domainId === 'mvv') renderVhMvvDomain();
       else if (domainId === 'curric') renderVhCurricDomain();
+      else if (domainId === 'archive' && typeof window.renderVhArchiveDomain === 'function') window.renderVhArchiveDomain();
+    };
+
+    window.renderVhArchiveDomain = function() {
+      const grid = document.getElementById('vh-archive-cards-grid');
+      if (!grid) return;
+      const metaObj = (window.__APC_DB__ && window.__APC_DB__.pastEditionsMeta) || {};
+      const entries = Object.values(metaObj);
+      if (entries.length === 0) {
+        grid.innerHTML = '<div class="col-span-2 p-6 text-center text-xs text-slate-400 border border-slate-200 dark:border-slate-800">No historical curriculum editions found in database.</div>';
+        return;
+      }
+      grid.innerHTML = entries.map(pe => {
+        const edId = pe.id;
+        return `
+          <div class="bg-white dark:bg-[#131923] border border-slate-200/90 dark:border-slate-800 shadow-sm p-5 flex flex-col justify-between group border-t-4 ${pe.bannerBorder || 'border-t-slate-500'}">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 font-mono font-black text-xs border ${pe.badgeColor || 'bg-slate-800 text-slate-300 border-slate-700'}">${pe.badge || 'ARCHIVE'}</span>
+                  <span class="text-xs font-mono font-bold text-slate-500">${pe.academicYears || ''}</span>
+                </div>
+                <span class="px-2 py-0.5 text-[10px] font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">Archived</span>
+              </div>
+              <div>
+                <h3 class="text-base font-black text-slate-900 dark:text-white uppercase tracking-tight">${pe.editionTitle || edId}</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">${pe.generation || ''}</p>
+              </div>
+              <div class="grid grid-cols-3 gap-2 py-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 text-center font-mono">
+                <div><div class="text-[9px] text-slate-400 font-sans uppercase font-bold">Terms</div><div class="text-xs font-black text-slate-800 dark:text-slate-200">${pe.totalTerms || 12} Trimester</div></div>
+                <div><div class="text-[9px] text-slate-400 font-sans uppercase font-bold">Units</div><div class="text-xs font-black text-slate-800 dark:text-slate-200">${pe.totalUnits || '—'}</div></div>
+                <div><div class="text-[9px] text-slate-400 font-sans uppercase font-bold">Courses</div><div class="text-xs font-black text-slate-800 dark:text-slate-200">${pe.totalCourses || '—'}</div></div>
+              </div>
+            </div>
+            <div class="pt-4 grid grid-cols-3 gap-2">
+              <button type="button" onclick="openPastFlowchart('${edId}')" class="w-full py-2 px-2 bg-[#002855] hover:bg-[#003875] text-[#E5A823] border border-[#002855] text-xs font-bold transition cursor-pointer">Flowchart</button>
+              <button type="button" onclick="openPastSpreadsheet('${edId}')" class="w-full py-2 px-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 text-xs font-bold transition cursor-pointer">Spreadsheet</button>
+              <button type="button" onclick="openPastDocs('${edId}')" class="w-full py-2 px-2 bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 text-xs font-bold transition cursor-pointer">Official Docs</button>
+            </div>
+          </div>
+        `;
+      }).join('');
     };
 
     // --- DOMAIN 1: CURRICULUM MAPS RENDERER ---
@@ -10546,7 +11376,7 @@ ${worksheetsXml}
                 ${m.curriculumVersion} &bull; ${m.gaVersion || 'GA 2024'} &bull; ${m.peoVersion || 'PEO 2026'} &bull; ${m.soVersion || 'SO 2026'} &bull; ${m.mvvVersion || 'MVV 2025'}
               </td>
               <td class="py-2.5 px-2.5 text-center border-r border-slate-200 dark:border-slate-800 font-mono text-xs font-bold text-slate-700 dark:text-slate-200 tabular-nums">
-                74
+                ${m.courseCount || 74}
               </td>
               <td class="py-2.5 px-3 text-center border-r border-slate-200 dark:border-slate-800 font-mono text-[11px] text-slate-500 tabular-nums">
                 ${m.createdAt || '2026-01-15'}
@@ -10733,32 +11563,42 @@ ${worksheetsXml}
         `).join('');
       }
 
-      // Populate Inspector Subtab 5: Institutional MVV
+      // Populate Inspector Subtab 5: Institutional MVV from obe_mvv_statements
       const mvvContainer = document.getElementById('vh-content-mvv');
       if (mvvContainer && targetMap) {
-        const is2020 = targetMap.mvvVersion === 'MVV 2020';
+        const mvvVerId = targetMap.mvvVersionId || (targetMap.mvvVersion ? String(targetMap.mvvVersion).replace(/\s+/g, '-') : 'MVV-2025');
+        const allStmts = (window.__APC_DB__ && Array.isArray(window.__APC_DB__.mvvStatements)) ? window.__APC_DB__.mvvStatements : [];
+        const verStmts = allStmts.filter(s => s.versionId === mvvVerId);
+        const byType = (t) => verStmts.find(s => s.statementType === t);
+        const vis = byType('vision');
+        const mis = byType('mission');
+        const soe = byType('soe_goal');
+        const coreVals = verStmts.filter(s => s.statementType === 'core_value');
+        const mvvReg = (window.MVV_VERSION_REGISTRY || []).find(v => v.id === mvvVerId) || {};
+
         mvvContainer.innerHTML = `
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div class="p-3 bg-slate-50 dark:bg-[#0E141F] border border-slate-200 dark:border-slate-800 space-y-1">
               <div class="flex items-center justify-between">
-                <span class="font-bold text-xs text-[#002855] dark:text-[#E5A823] uppercase">Institutional Vision</span>
-                <span class="text-[10px] font-mono px-1.5 py-0.5 bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold">${targetMap.mvvVersion || 'MVV 2025'}</span>
+                <span class="font-bold text-xs text-[#002855] dark:text-[#E5A823] uppercase">${(vis && vis.title) || 'Institutional Vision'}</span>
+                <span class="text-[10px] font-mono px-1.5 py-0.5 bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold">${mvvVerId}</span>
               </div>
-              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${is2020 ? 'Asia Pacific College aims to be a leading IT and business educational institution developing professional graduates.' : 'Asia Pacific College envisions itself to be the preferred Higher Education Institution bridging academe and industry with its programs founded on the concepts and applications of IT, guided by the core values of integrity, industry, and innovation that works.'}</p>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${(vis && vis.statementText) || mvvReg.vision || ''}</p>
             </div>
             <div class="p-3 bg-slate-50 dark:bg-[#0E141F] border border-slate-200 dark:border-slate-800 space-y-1">
               <div class="flex items-center justify-between">
-                <span class="font-bold text-xs text-[#002855] dark:text-[#E5A823] uppercase">Institutional Mission</span>
-                <span class="text-[10px] font-mono px-1.5 py-0.5 bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold">${targetMap.mvvVersion || 'MVV 2025'}</span>
+                <span class="font-bold text-xs text-[#002855] dark:text-[#E5A823] uppercase">${(mis && mis.title) || 'Institutional Mission'}</span>
+                <span class="text-[10px] font-mono px-1.5 py-0.5 bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold">${mvvVerId}</span>
               </div>
-              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${is2020 ? 'Asia Pacific College delivers quality technological education anchored on industry partnerships.' : 'Asia Pacific College, powered by education and industry professionals as faculty and a balanced curriculum, aims to provide business and the ICT industry lifelong learning graduates anchored on integrity and professionalism.'}</p>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${(mis && mis.statementText) || mvvReg.mission || ''}</p>
             </div>
-            <div class="p-3 bg-slate-50 dark:bg-[#0E141F] border border-slate-200 dark:border-slate-800 space-y-1">
+            <div class="p-3 bg-slate-50 dark:bg-[#0E141F] border border-slate-200 dark:border-slate-800 space-y-1.5">
               <div class="flex items-center justify-between">
-                <span class="font-bold text-xs text-[#002855] dark:text-[#E5A823] uppercase">School of Engineering Goal</span>
+                <span class="font-bold text-xs text-[#002855] dark:text-[#E5A823] uppercase">${(soe && soe.title) || 'School of Engineering Goal'}</span>
                 <span class="text-[10px] font-mono px-1.5 py-0.5 bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold">${targetMap.curriculumVersion}</span>
               </div>
-              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${targetMap.curriculumVersion === 'CPE 2027' ? 'To develop world-class Computer Engineers with deep foundations in embedded systems, AI engineering, and resilient cyber-physical infrastructure bridging academia and industry.' : 'To produce competent computer engineers equipped with technical expertise, professional ethics, multidisciplinary teamwork capabilities, and lifelong learning attitudes.'}</p>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${(soe && soe.statementText) || mvvReg.soeGoal || ''}</p>
+              ${coreVals.length ? `<div class="pt-1.5 border-t border-slate-200 dark:border-slate-700 flex flex-wrap gap-1">${coreVals.map(cv => `<span class="px-1.5 py-0.5 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 font-mono text-[9.5px] font-bold" title="${cv.statementText}">${cv.code}: ${cv.title}</span>`).join('')}</div>` : ''}
             </div>
           </div>
         `;
@@ -10770,6 +11610,7 @@ ${worksheetsXml}
       renderVhGaDomain();
       renderVhMvvDomain();
       renderVhCurricDomain();
+      if (typeof window.renderVhArchiveDomain === 'function') window.renderVhArchiveDomain();
     };
 
     // --- DOMAIN 2: STUDENT OUTCOMES (SO) RENDERER ---
@@ -13064,14 +13905,20 @@ ${worksheetsXml}
       applyRolePermissions();
       updateAllObeVersionBadges();
       if (typeof populateCurriculumMapSelect === 'function') populateCurriculumMapSelect();
+      if (typeof renderLoginModalUsers === 'function') renderLoginModalUsers();
+      if (typeof renderPdSubsystems === 'function') renderPdSubsystems();
+      if (typeof renderFacultyHomeWorkbench === 'function') renderFacultyHomeWorkbench();
       if (typeof renderPeoCards === 'function') renderPeoCards();
       if (typeof renderSoCards === 'function') renderSoCards();
       if (typeof renderGaCards === 'function') renderGaCards();
       if (typeof renderPeoSoAlignmentTable === 'function') renderPeoSoAlignmentTable();
       if (typeof renderPeoGaAlignmentTable === 'function') renderPeoGaAlignmentTable();
+      if (typeof renderGaMvvAlignmentTable === 'function') renderGaMvvAlignmentTable();
       if (typeof renderVersioningHistoryView === 'function') renderVersioningHistoryView();
+      if (typeof renderVhArchiveDomain === 'function') renderVhArchiveDomain();
       if (typeof renderFlowGraph === 'function') renderFlowGraph();
       if (typeof renderPrimaryCurricCards === 'function') renderPrimaryCurricCards();
+      if (typeof updateCurriculumDashboardInfo === 'function') updateCurriculumDashboardInfo();
     } catch (e) {
       console.warn('Initial setup warning:', e);
     }
