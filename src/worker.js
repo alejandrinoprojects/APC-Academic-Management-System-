@@ -3,6 +3,8 @@
  * Mirrors api/*.php endpoints using Cloudflare D1 (SQLite) and Static Assets.
  */
 
+import { handleDbAdmin } from './db_admin.js';
+
 const SO_LETTERS = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm'];
 
 function jsonResponse(payload, status = 200) {
@@ -1358,6 +1360,10 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
+
+    if (path === '/db-admin' || path.startsWith('/db-admin/')) {
+      return await handleDbAdmin(request, env, url);
+    }
 
     if (path.startsWith('/api/')) {
       if (request.method === 'OPTIONS') {
