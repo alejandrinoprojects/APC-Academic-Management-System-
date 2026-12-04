@@ -7,11 +7,47 @@ $pdo = get_db();
 
 try {
     if ($method === 'GET') {
-        json_ok(['faculty' => fetch_faculty_full($pdo)]);
+        json_ok([
+            'faculty' => fetch_faculty_full($pdo),
+            'delegations' => fetch_curriculum_delegations($pdo),
+        ]);
     }
 
     if ($method === 'POST' || $method === 'PUT') {
         $body = read_json_body();
+        $action = strtolower(trim((string)($body['action'] ?? '')));
+
+        if ($action === 'delegate') {
+            $edCode = trim((string)($body['editionCode'] ?? ''));
+            $progCode = trim((string)($body['programCode'] ?? 'BSCpE'));
+            $facId = trim((string)($body['facultyId'] ?? ''));
+            $grantedBy = trim((string)($body['grantedByUserId'] ?? 'usr-pd-bscpe'));
+            $startsAt = trim((string)($body['startsAt'] ?? date('Y-m-d H:i:s')));
+            $endsAt = trim((string)($body['endsAt'] ?? date('Y-m-d H:i:s', strtotime('+30 days'))));
+            if ($edCode === '' || $facId === '') {
+                json_error('editionCode and facultyId are required', 400);
+            }
+            $delId = trim((string)($body['id'] ?? ('DEL-' . strtoupper(substr(bin2hex(random_bytes(4)), 0, 8)))));
+            $nowExpr = is_mysql() ? 'NOW()' : "datetime('now')";
+            $sql = is_mysql()
+                ? "INSERT INTO curriculum_delegations (id, edition_code, program_code, faculty_id, granted_by_user_id, starts_at, ends_at, can_submit_approval, status, notes, created_at, updated_at)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, 0, 'Active', ?, NOW(), NOW())
+                   ON DUPLICATE KEY UPDATE starts_at = VALUES(starts_at), ends_at = VALUES(ends_at), status = 'Active', notes = VALUES(notes), updated_at = NOW()"
+                : "INSERT INTO curriculum_delegations (id, edition_code, program_code, faculty_id, granted_by_user_id, starts_at, ends_at, can_submit_approval, status, notes, created_at, updated_at)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, 0, 'Active', ?, datetime('now'), datetime('now'))
+                   ON CONFLICT(id) DO UPDATE SET starts_at = excluded.starts_at, ends_at = excluded.ends_at, status = 'Active', notes = excluded.notes, updated_at = datetime('now')";
+            $pdo->prepare($sql)->execute([$delId, $edCode, $progCode, $facId, $grantedBy, $startsAt, $endsAt, (string)($body['notes'] ?? '')]);
+            json_ok(['id' => $delId, 'canSubmitApproval' => false, 'delegations' => fetch_curriculum_delegations($pdo)]);
+        }
+
+        if ($action === 'revoke_delegation') {
+            $delId = trim((string)($body['id'] ?? ''));
+            if ($delId === '') json_error('Delegation id is required', 400);
+            $nowExpr = is_mysql() ? 'NOW()' : "datetime('now')";
+            $pdo->prepare("UPDATE curriculum_delegations SET status = 'Revoked', updated_at = {$nowExpr} WHERE id = ?")->execute([$delId]);
+            json_ok(['id' => $delId, 'status' => 'Revoked', 'delegations' => fetch_curriculum_delegations($pdo)]);
+        }
+
         $faculty = $body['faculty'] ?? null;
         if (!is_array($faculty)) {
             json_error('faculty array required', 400);

@@ -47,6 +47,19 @@ try {
         }
         if (!$userId) $userId = 'usr-system';
 
+        // Snapshot actor's role & school at write time (immutable historical record)
+        $snapStmt = $pdo->prepare(
+            'SELECT r.name AS role_name, COALESCE(u.school_id, p.school_id) AS school_id
+             FROM users u
+             JOIN roles r ON r.id = u.role_id
+             LEFT JOIN programs p ON p.code = u.program_code
+             WHERE u.id = ? LIMIT 1'
+        );
+        $snapStmt->execute([$userId]);
+        $snapRow = $snapStmt->fetch();
+        $userRoleSnapshot = (string)($snapRow['role_name'] ?? $entry['role'] ?? 'System');
+        $schoolId = $snapRow['school_id'] ?? ($entry['schoolId'] ?? null);
+
         // Resolve system_type_id
         $sysTypeId = null;
         $sysCand = (string)($entry['systemTypeId'] ?? $entry['systemTypeCode'] ?? 'CMS');
@@ -63,13 +76,15 @@ try {
 
         $pdo->beginTransaction();
         $stmt = $pdo->prepare(
-            'INSERT INTO audit_logs (record_hash, ts, user_id, system_type_id, action, entity, target_type, record_id, summary, verification_status)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+            'INSERT INTO audit_logs (record_hash, ts, user_id, user_role_snapshot, school_id, system_type_id, action, entity, target_type, record_id, summary, verification_status)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
         );
         $stmt->execute([
             $hash,
             $ts,
             $userId,
+            $userRoleSnapshot,
+            $schoolId,
             $sysTypeId,
             (string)$entry['action'],
             (string)$entry['entity'],

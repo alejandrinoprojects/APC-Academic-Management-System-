@@ -99,7 +99,7 @@ function verify_user_password(string $password, string $storedHash): bool {
 
 function fetch_sanitized_users(PDO $pdo): array {
     $sql = 'SELECT u.id, u.email, u.first_name, u.last_name, u.avatar_initials,
-                   u.role_id, u.school_id, u.program_code, u.is_active, u.created_at, u.updated_at,
+                   u.role_id, u.school_id, u.program_code, u.department, u.is_active, u.created_at, u.updated_at,
                    r.name AS role_name, r.clearance_level, r.access_scope, r.default_home,
                    s.short_code AS school_short_code, s.name AS school_name,
                    p.name AS program_name
@@ -127,6 +127,7 @@ function fetch_sanitized_users(PDO $pdo): array {
             'schoolName' => $r['school_name'],
             'programCode' => $r['program_code'],
             'programName' => $r['program_name'],
+            'department' => $r['department'] ?? '',
             'isActive' => (int)$r['is_active'] === 1,
         ];
     }, $pdo->query($sql)->fetchAll());
@@ -246,12 +247,20 @@ function build_obe_versions_payload(PDO $pdo): array {
     $verRows = $pdo->query('SELECT * FROM obe_versions ORDER BY sort_order ASC')->fetchAll();
 
     $itemsByVer = [];
-    foreach ($pdo->query('SELECT * FROM obe_graduate_attributes ORDER BY sort_order ASC')->fetchAll() as $it) {
+    foreach ($pdo->query('SELECT * FROM obe_graduate_attributes ORDER BY sort_order ASC, item_version_number ASC')->fetchAll() as $it) {
+        if (empty($it['version_id'])) continue;
         $k = $it['item_key'];
         $itemsByVer['ga'][$it['version_id']][] = [
             'id' => ctype_digit((string)$k) ? (int)$k : $k,
             'dbId' => $it['id'],
+            'definitionId' => $it['ga_definition_id'],
+            'letterCode' => $it['letter_code'],
             'code' => $it['code'],
+            'itemVersionNumber' => (int)($it['item_version_number'] ?? 1),
+            'itemVersionLabel' => $it['item_version_label'] ?? ($it['code'] . ' v1'),
+            'versionYear' => isset($it['version_year']) ? (int)$it['version_year'] : null,
+            'parentItemId' => $it['parent_item_id'] ?? null,
+            'isLocked' => (int)($it['is_locked'] ?? 0) === 1,
             'domain' => $it['domain'] ?? '',
             'title' => $it['title'],
             'desc' => $it['description'] ?? '',
@@ -260,23 +269,41 @@ function build_obe_versions_payload(PDO $pdo): array {
             'status' => $it['status'] ?? 'Active',
         ];
     }
-    foreach ($pdo->query('SELECT * FROM obe_peos ORDER BY sort_order ASC')->fetchAll() as $it) {
+    foreach ($pdo->query('SELECT * FROM obe_peos ORDER BY sort_order ASC, item_version_number ASC')->fetchAll() as $it) {
+        if (empty($it['version_id'])) continue;
         $k = $it['item_key'];
         $itemsByVer['peo'][$it['version_id']][] = [
             'id' => ctype_digit((string)$k) ? (int)$k : $k,
             'dbId' => $it['id'],
+            'definitionId' => $it['peo_definition_id'],
+            'letterCode' => $it['letter_code'],
             'code' => $it['code'],
+            'itemVersionNumber' => (int)($it['item_version_number'] ?? 1),
+            'itemVersionLabel' => $it['item_version_label'] ?? ($it['code'] . ' v1'),
+            'versionYear' => isset($it['version_year']) ? (int)$it['version_year'] : null,
+            'parentItemId' => $it['parent_item_id'] ?? null,
+            'isLocked' => (int)($it['is_locked'] ?? 0) === 1,
+            'status' => $it['status'] ?? 'Active',
             'domain' => $it['domain'] ?? '',
             'title' => $it['title'],
             'desc' => $it['description'] ?? '',
         ];
     }
-    foreach ($pdo->query('SELECT * FROM obe_student_outcomes ORDER BY sort_order ASC')->fetchAll() as $it) {
+    foreach ($pdo->query('SELECT * FROM obe_student_outcomes ORDER BY sort_order ASC, item_version_number ASC')->fetchAll() as $it) {
+        if (empty($it['version_id'])) continue;
         $k = $it['item_key'];
         $itemsByVer['so'][$it['version_id']][] = [
             'id' => ctype_digit((string)$k) ? (int)$k : $k,
             'dbId' => $it['id'],
+            'definitionId' => $it['so_definition_id'],
+            'letterCode' => $it['letter_code'],
             'code' => $it['code'],
+            'itemVersionNumber' => (int)($it['item_version_number'] ?? 1),
+            'itemVersionLabel' => $it['item_version_label'] ?? ($it['code'] . ' v1'),
+            'versionYear' => isset($it['version_year']) ? (int)$it['version_year'] : null,
+            'parentItemId' => $it['parent_item_id'] ?? null,
+            'isLocked' => (int)($it['is_locked'] ?? 0) === 1,
+            'status' => $it['status'] ?? 'Active',
             'domain' => $it['domain'] ?? '',
             'title' => $it['title'],
             'desc' => $it['description'] ?? '',
@@ -309,8 +336,11 @@ function build_obe_versions_payload(PDO $pdo): array {
         $entry = [
             'id' => $v['id'],
             'programCode' => $v['program_code'] ?? null,
+            'versionYear' => isset($v['version_year']) ? (int)$v['version_year'] : null,
             'name' => $v['name'],
             'status' => $v['status'],
+            'isLocked' => (int)($v['is_locked'] ?? 0) === 1,
+            'lockedAt' => $v['locked_at'] ?? null,
             'statusClass' => status_badge_class((string)$v['status']),
             'effective' => $v['effective'] ?? '',
             'notes' => $v['notes'] ?? '',
@@ -348,6 +378,95 @@ function build_obe_versions_payload(PDO $pdo): array {
     }
 
     return [$versions, $itemsByVer, $mvvStatements];
+}
+
+function fetch_outcome_item_versions_payload(PDO $pdo): array {
+    $defs = [
+        'ga' => array_map(fn($r) => [
+            'id' => $r['id'],
+            'letterCode' => $r['letter_code'],
+            'code' => $r['code'],
+            'governingLevel' => $r['governing_level'],
+            'sortOrder' => (int)$r['sort_order'],
+        ], $pdo->query('SELECT * FROM ga_definitions ORDER BY sort_order ASC')->fetchAll()),
+        'peo' => array_map(fn($r) => [
+            'id' => $r['id'],
+            'programCode' => $r['program_code'],
+            'letterCode' => $r['letter_code'],
+            'code' => $r['code'],
+            'sortOrder' => (int)$r['sort_order'],
+        ], $pdo->query('SELECT * FROM peo_definitions ORDER BY sort_order ASC')->fetchAll()),
+        'so' => array_map(fn($r) => [
+            'id' => $r['id'],
+            'programCode' => $r['program_code'],
+            'letterCode' => $r['letter_code'],
+            'code' => $r['code'],
+            'sortOrder' => (int)$r['sort_order'],
+        ], $pdo->query('SELECT * FROM so_definitions ORDER BY sort_order ASC')->fetchAll()),
+        'clo' => array_map(fn($r) => [
+            'id' => $r['id'],
+            'courseId' => (int)$r['course_id'],
+            'letterCode' => $r['letter_code'],
+            'code' => $r['code'],
+            'sortOrder' => (int)$r['sort_order'],
+        ], $pdo->query('SELECT * FROM clo_definitions ORDER BY course_id ASC, sort_order ASC')->fetchAll()),
+    ];
+
+    $itemVersions = [];
+    foreach ($pdo->query('SELECT * FROM v_outcome_item_versions ORDER BY domain ASC, definition_id ASC, item_version_number ASC')->fetchAll() as $r) {
+        $itemVersions[$r['definition_id']][] = [
+            'domain' => $r['domain'],
+            'definitionId' => $r['definition_id'],
+            'letterCode' => $r['letter_code'],
+            'code' => $r['code'],
+            'itemId' => $r['item_id'],
+            'itemVersionNumber' => (int)$r['item_version_number'],
+            'itemVersionLabel' => $r['item_version_label'],
+            'versionId' => $r['version_id'],
+            'versionYear' => isset($r['version_year']) ? (int)$r['version_year'] : null,
+            'parentItemId' => $r['parent_item_id'],
+            'isLocked' => (int)($r['is_locked'] ?? 0) === 1,
+            'status' => $r['status'],
+            'titleOrStatement' => $r['title_or_statement'],
+        ];
+    }
+
+    $cloVersions = array_map(fn($r) => [
+        'id' => $r['id'],
+        'courseId' => (int)$r['course_id'],
+        'versionYear' => (int)$r['version_year'],
+        'status' => $r['status'],
+        'isLocked' => (int)($r['is_locked'] ?? 0) === 1,
+        'lockedAt' => $r['locked_at'],
+        'notes' => $r['notes'] ?? '',
+    ], $pdo->query('SELECT * FROM clo_versions ORDER BY course_id ASC, version_year ASC')->fetchAll());
+
+    $clos = array_map(fn($r) => [
+        'id' => $r['id'],
+        'definitionId' => $r['clo_definition_id'],
+        'cloVersionId' => $r['clo_version_id'],
+        'courseId' => (int)$r['course_id'],
+        'itemKey' => $r['item_key'],
+        'letterCode' => $r['letter_code'],
+        'code' => $r['code'],
+        'itemVersionNumber' => (int)$r['item_version_number'],
+        'itemVersionLabel' => $r['item_version_label'],
+        'versionYear' => isset($r['version_year']) ? (int)$r['version_year'] : null,
+        'parentItemId' => $r['parent_item_id'],
+        'statement' => $r['statement'],
+        'cognitiveLevel' => $r['cognitive_level'] ?? '',
+        'status' => $r['status'],
+        'isLocked' => (int)($r['is_locked'] ?? 0) === 1,
+    ], $pdo->query('SELECT * FROM course_learning_outcomes ORDER BY course_id ASC, sort_order ASC, item_version_number ASC')->fetchAll());
+
+    $cloSoMappings = array_map(fn($r) => [
+        'cloId' => $r['clo_id'],
+        'soId' => $r['so_id'],
+        'level' => $r['level'],
+        'alignmentNotes' => $r['alignment_notes'] ?? '',
+    ], $pdo->query('SELECT * FROM clo_so_mappings')->fetchAll());
+
+    return [$defs, $itemVersions, $cloVersions, $clos, $cloSoMappings];
 }
 
 function build_pillars_from_mvv(PDO $pdo): array {
@@ -413,16 +532,20 @@ function build_pillars_from_mvv(PDO $pdo): array {
 }
 
 function fetch_curriculum_maps(PDO $pdo): array {
-    $rows = $pdo->query('SELECT * FROM v_curriculum_maps_full ORDER BY sort_order ASC')->fetchAll();
+    $rows = $pdo->query('SELECT * FROM v_curriculum_maps_full ORDER BY sort_order ASC, map_year DESC')->fetchAll();
     return array_map(function ($r) {
-        $edCode = (string)$r['edition_code'];
-        $curricVer = preg_replace('/^(CPE)(\d{4})$/', '$1 $2', $edCode) ?? $edCode;
+        $edCode = (string)($r['edition_code'] ?? '');
+        $curricVer = $edCode !== '' ? (preg_replace('/^(CPE)(\d{4})$/', '$1 $2', $edCode) ?? $edCode) : '';
         return [
             'id' => $r['id'],
             'name' => $r['name'],
+            'programCode' => $r['program_code'],
+            'programName' => $r['program_name'] ?? $r['program_code'],
+            'mapYear' => (int)($r['map_year'] ?? 0),
             'editionCode' => $edCode,
+            'linkedEditionCount' => (int)($r['linked_edition_count'] ?? 0),
             'curriculumVersion' => $curricVer,
-            'curriculumLabel' => trim((string)$r['curriculum_title'] . ' (' . (string)$r['academic_years'] . ')'),
+            'curriculumLabel' => trim((string)($r['program_name'] ?? $r['program_code']) . ' (' . (string)($r['map_year'] ?? '') . ')'),
             'courseCount' => (int)$r['course_count'],
             'totalUnits' => (float)$r['total_units'],
             'soVersionId' => $r['so_version_id'],
@@ -442,6 +565,8 @@ function fetch_curriculum_maps(PDO $pdo): array {
             'mvvVersionName' => $r['mvv_version_name'],
             'mapRevision' => $r['map_revision'] ?? '',
             'status' => $r['status'],
+            'isLocked' => (int)($r['is_locked'] ?? 0) === 1,
+            'lockedAt' => $r['locked_at'] ?? null,
             'statusClass' => status_badge_class((string)$r['status']),
             'createdAt' => $r['created_at'] ?? '',
             'program' => $r['program_code'],
@@ -503,6 +628,8 @@ function fetch_faculty_full(PDO $pdo): array {
             'assignments' => $assignments,
             'assignedCourseCount' => (int)$r['assigned_course_count'],
             'activeDelegationCount' => (int)$r['active_delegation_count'],
+            'activeWindowCount' => (int)($r['active_window_count'] ?? 0),
+            'delegationEndsAt' => $r['delegation_ends_at'] ?? null,
         ];
     }
     return $rows;
@@ -531,14 +658,17 @@ function fetch_audit_logs_full(PDO $pdo): array {
         $lid = (int)$r['id'];
         $userName = trim((string)($r['first_name'] ?? '') . ' ' . (string)($r['last_name'] ?? ''));
         $diffs = $diffsByLog[$lid] ?? [];
+        $snapRole = !empty($r['user_role_snapshot']) ? $r['user_role_snapshot'] : ($r['role_name'] ?? 'System');
         return [
             'id' => $lid,
             'hash' => $r['record_hash'] ?? '',
             'ts' => $r['ts'],
-            'role' => $r['role_name'] ?? 'System',
+            'role' => $snapRole,
+            'userRoleSnapshot' => $snapRole,
             'roleId' => $r['role_id'] ?? 'system',
+            'schoolId' => $r['school_id'] ?? null,
             'userId' => $r['user_id'],
-            'userName' => $userName !== '' ? $userName : ($r['role_name'] ?? 'AMS System'),
+            'userName' => $userName !== '' ? $userName : $snapRole,
             'systemTypeId' => $r['system_type_id'] ?? 'sys-cms',
             'systemTypeCode' => $r['system_type_code'] ?? 'CMS',
             'systemTypeName' => $r['system_type_name'] ?? 'Curriculum Management',
@@ -551,4 +681,147 @@ function fetch_audit_logs_full(PDO $pdo): array {
             'diff' => !empty($diffs) ? $diffs : null,
         ];
     }, $pdo->query($sql)->fetchAll());
+}
+
+function fetch_permissions_payload(PDO $pdo): array {
+    $permissions = array_map(function ($r) {
+        return [
+            'id' => $r['id'],
+            'code' => $r['code'],
+            'category' => $r['category'],
+            'name' => $r['name'],
+            'description' => $r['description'] ?? '',
+            'minClearanceLevel' => (int)$r['min_clearance_level'],
+        ];
+    }, $pdo->query('SELECT * FROM permissions ORDER BY sort_order ASC, id ASC')->fetchAll());
+
+    $rolePermissions = [];
+    foreach ($pdo->query(
+        'SELECT rp.role_id, p.code
+         FROM role_permissions rp
+         JOIN permissions p ON p.id = rp.permission_id
+         ORDER BY p.sort_order ASC'
+    )->fetchAll() as $rp) {
+        $rolePermissions[$rp['role_id']][] = $rp['code'];
+    }
+    return [$permissions, $rolePermissions];
+}
+
+function fetch_program_system_types(PDO $pdo): array {
+    return array_map(function ($r) {
+        return [
+            'programCode' => $r['program_code'],
+            'systemTypeId' => $r['system_type_id'],
+            'code' => $r['code'],
+            'name' => $r['name'],
+            'description' => $r['description'] ?? '',
+            'routeView' => $r['route_view'],
+            'isEnabled' => (int)$r['is_enabled'] === 1,
+            'status' => $r['status'],
+        ];
+    }, $pdo->query(
+        'SELECT pst.*, st.code, st.name, st.description, st.route_view
+         FROM program_system_types pst
+         JOIN system_types st ON st.id = pst.system_type_id
+         ORDER BY pst.program_code ASC, st.sort_order ASC'
+    )->fetchAll());
+}
+
+function fetch_approval_requests(PDO $pdo): array {
+    return array_map(function ($r) {
+        return [
+            'id' => $r['id'],
+            'targetType' => $r['target_type'],
+            'editionCode' => $r['edition_code'],
+            'curriculumMapId' => $r['curriculum_map_id'],
+            'schoolId' => $r['school_id'],
+            'submittedByUserId' => $r['submitted_by_user_id'],
+            'submittedByName' => trim((string)($r['sub_first'] ?? '') . ' ' . (string)($r['sub_last'] ?? '')),
+            'submittedAt' => $r['submitted_at'],
+            'status' => $r['status'],
+            'reviewedByUserId' => $r['reviewed_by_user_id'],
+            'reviewedByName' => trim((string)($r['rev_first'] ?? '') . ' ' . (string)($r['rev_last'] ?? '')),
+            'reviewedAt' => $r['reviewed_at'],
+            'submissionNotes' => $r['submission_notes'] ?? '',
+            'reviewRemarks' => $r['review_remarks'] ?? '',
+        ];
+    }, $pdo->query(
+        'SELECT ar.*, su.first_name AS sub_first, su.last_name AS sub_last,
+                ru.first_name AS rev_first, ru.last_name AS rev_last
+         FROM approval_requests ar
+         LEFT JOIN users su ON su.id = ar.submitted_by_user_id
+         LEFT JOIN users ru ON ru.id = ar.reviewed_by_user_id
+         ORDER BY ar.submitted_at DESC, ar.id DESC'
+    )->fetchAll());
+}
+
+function fetch_curriculum_delegations(PDO $pdo): array {
+    return array_map(function ($r) {
+        return [
+            'id' => $r['id'],
+            'editionCode' => $r['edition_code'],
+            'programCode' => $r['program_code'],
+            'facultyId' => $r['faculty_id'],
+            'facultyUserId' => $r['faculty_user_id'],
+            'facultyName' => trim((string)($r['fac_first'] ?? '') . ' ' . (string)($r['fac_last'] ?? '')),
+            'grantedByUserId' => $r['granted_by_user_id'],
+            'startsAt' => $r['starts_at'],
+            'endsAt' => $r['ends_at'],
+            'canSubmitApproval' => false,
+            'status' => $r['status'],
+            'notes' => $r['notes'] ?? '',
+            'createdAt' => $r['created_at'],
+            'updatedAt' => $r['updated_at'],
+        ];
+    }, $pdo->query(
+        'SELECT cd.*, fm.user_id AS faculty_user_id, u.first_name AS fac_first, u.last_name AS fac_last
+         FROM curriculum_delegations cd
+         JOIN faculty_members fm ON fm.id = cd.faculty_id
+         JOIN users u ON u.id = fm.user_id
+         ORDER BY cd.created_at DESC, cd.id DESC'
+    )->fetchAll());
+}
+
+function fetch_ched_cmo_registry(PDO $pdo): array {
+    return array_map(function ($r) {
+        return [
+            'id' => $r['id'],
+            'cmoReference' => $r['cmo_reference'],
+            'programCode' => $r['program_code'],
+            'title' => $r['title'],
+            'effectiveYear' => (int)$r['effective_year'],
+            'sourceUrl' => $r['source_url'] ?? '',
+            'importSource' => $r['import_source'],
+            'status' => $r['status'],
+            'importedByUserId' => $r['imported_by_user_id'],
+            'importedAt' => $r['imported_at'],
+        ];
+    }, $pdo->query('SELECT * FROM ched_cmo_registry ORDER BY effective_year DESC, id ASC')->fetchAll());
+}
+
+function assert_edition_unlocked(PDO $pdo, string $editionCode): void {
+    $st = $pdo->prepare('SELECT is_locked, status FROM curriculum_editions WHERE code = ? LIMIT 1');
+    $st->execute([$editionCode]);
+    $row = $st->fetch();
+    if ($row && (int)$row['is_locked'] === 1) {
+        json_error("Curriculum edition '{$editionCode}' is locked ({$row['status']}) and immutable. Create a new version to make changes.", 409);
+    }
+}
+
+function assert_obe_version_unlocked(PDO $pdo, string $versionId): void {
+    $st = $pdo->prepare('SELECT is_locked, status FROM obe_versions WHERE id = ? LIMIT 1');
+    $st->execute([$versionId]);
+    $row = $st->fetch();
+    if ($row && (int)$row['is_locked'] === 1) {
+        json_error("OBE version '{$versionId}' is locked ({$row['status']}) and immutable. Create a new version for a new year.", 409);
+    }
+}
+
+function assert_curriculum_map_unlocked(PDO $pdo, string $mapId): void {
+    $st = $pdo->prepare('SELECT is_locked, status FROM curriculum_maps WHERE id = ? LIMIT 1');
+    $st->execute([$mapId]);
+    $row = $st->fetch();
+    if ($row && (int)$row['is_locked'] === 1) {
+        json_error("Curriculum Map '{$mapId}' is locked ({$row['status']}) and immutable. Create a new map version for a new year.", 409);
+    }
 }

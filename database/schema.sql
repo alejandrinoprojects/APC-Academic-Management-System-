@@ -29,7 +29,7 @@ CREATE TABLE IF NOT EXISTS schools (
   badge_border TEXT,
   badge_bg TEXT,
   banner_grad TEXT,
-  executive_director_user_id TEXT,
+  executive_director_user_id TEXT REFERENCES users(id) ON DELETE SET NULL ON UPDATE CASCADE,
   is_archived INTEGER NOT NULL DEFAULT 0,
   banner_image TEXT,
   logo_image TEXT,
@@ -42,7 +42,7 @@ CREATE TABLE IF NOT EXISTS programs (
   school_id TEXT NOT NULL REFERENCES schools(id) ON DELETE RESTRICT ON UPDATE CASCADE,
   slug TEXT NOT NULL UNIQUE,
   name TEXT NOT NULL,
-  program_director_user_id TEXT,
+  program_director_user_id TEXT REFERENCES users(id) ON DELETE SET NULL ON UPDATE CASCADE,
   is_archived INTEGER NOT NULL DEFAULT 0,
   sort_order INTEGER NOT NULL DEFAULT 0
 );
@@ -57,15 +57,40 @@ CREATE TABLE IF NOT EXISTS users (
   role_id TEXT NOT NULL REFERENCES roles(id) ON DELETE RESTRICT ON UPDATE CASCADE,
   school_id TEXT REFERENCES schools(id) ON DELETE SET NULL ON UPDATE CASCADE,
   program_code TEXT REFERENCES programs(code) ON DELETE SET NULL ON UPDATE CASCADE,
+  department TEXT,
   is_active INTEGER NOT NULL DEFAULT 1,
   created_at TEXT NOT NULL DEFAULT (datetime('now')),
-  updated_at TEXT NOT NULL DEFAULT (datetime('now')),
-  CHECK (NOT (school_id IS NOT NULL AND program_code IS NOT NULL))
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
 CREATE INDEX IF NOT EXISTS idx_users_role ON users(role_id);
 CREATE INDEX IF NOT EXISTS idx_users_school ON users(school_id);
 CREATE INDEX IF NOT EXISTS idx_users_program ON users(program_code);
+
+CREATE TABLE IF NOT EXISTS permissions (
+  id TEXT PRIMARY KEY,
+  code TEXT NOT NULL UNIQUE,
+  category TEXT NOT NULL,
+  name TEXT NOT NULL,
+  description TEXT,
+  min_clearance_level INTEGER NOT NULL DEFAULT 0,
+  sort_order INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS role_permissions (
+  role_id TEXT NOT NULL REFERENCES roles(id) ON DELETE CASCADE ON UPDATE CASCADE,
+  permission_id TEXT NOT NULL REFERENCES permissions(id) ON DELETE CASCADE ON UPDATE CASCADE,
+  PRIMARY KEY (role_id, permission_id)
+);
+
+CREATE TABLE IF NOT EXISTS program_system_types (
+  program_code TEXT NOT NULL REFERENCES programs(code) ON DELETE CASCADE ON UPDATE CASCADE,
+  system_type_id TEXT NOT NULL REFERENCES system_types(id) ON DELETE RESTRICT ON UPDATE CASCADE,
+  is_enabled INTEGER NOT NULL DEFAULT 1,
+  status TEXT NOT NULL DEFAULT 'Active' CHECK(status IN ('Active', 'Planned', 'Disabled')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (program_code, system_type_id)
+);
 
 CREATE TABLE IF NOT EXISTS curriculum_categories (
   id TEXT PRIMARY KEY,
@@ -78,12 +103,25 @@ CREATE TABLE IF NOT EXISTS curriculum_categories (
   badge_bg_class TEXT,
   border_class TEXT,
   text_class TEXT,
-  min_units REAL NOT NULL DEFAULT 0,
   sort_order INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS ched_cmo_registry (
+  id TEXT PRIMARY KEY,
+  cmo_reference TEXT NOT NULL UNIQUE,
+  program_code TEXT NOT NULL REFERENCES programs(code) ON DELETE CASCADE ON UPDATE CASCADE,
+  title TEXT NOT NULL,
+  effective_year INTEGER NOT NULL,
+  source_url TEXT,
+  import_source TEXT NOT NULL DEFAULT 'manual' CHECK(import_source IN ('manual', 'ched_catalog', 'pdf_extract', 'api_sync')),
+  status TEXT NOT NULL DEFAULT 'Active' CHECK(status IN ('Active', 'Superseded', 'Draft')),
+  imported_by_user_id TEXT REFERENCES users(id) ON DELETE SET NULL ON UPDATE CASCADE,
+  imported_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
 CREATE TABLE IF NOT EXISTS ched_benchmarks (
   id TEXT PRIMARY KEY,
+  cmo_registry_id TEXT REFERENCES ched_cmo_registry(id) ON DELETE SET NULL ON UPDATE CASCADE,
   cmo_reference TEXT NOT NULL,
   program_code TEXT NOT NULL REFERENCES programs(code) ON DELETE CASCADE ON UPDATE CASCADE,
   category_id TEXT NOT NULL REFERENCES curriculum_categories(id) ON DELETE RESTRICT ON UPDATE CASCADE,
@@ -100,15 +138,179 @@ CREATE TABLE IF NOT EXISTS ched_benchmarks (
 
 CREATE INDEX IF NOT EXISTS idx_ched_benchmarks_program ON ched_benchmarks(program_code);
 CREATE INDEX IF NOT EXISTS idx_ched_benchmarks_category ON ched_benchmarks(category_id);
+CREATE INDEX IF NOT EXISTS idx_ched_benchmarks_cmo ON ched_benchmarks(cmo_registry_id);
+
+CREATE TABLE IF NOT EXISTS obe_versions (
+  id TEXT PRIMARY KEY,
+  domain TEXT NOT NULL CHECK(domain IN ('mvv', 'ga', 'peo', 'so')),
+  program_code TEXT REFERENCES programs(code) ON DELETE SET NULL ON UPDATE CASCADE,
+  version_year INTEGER NOT NULL,
+  name TEXT NOT NULL,
+  standard TEXT,
+  status TEXT NOT NULL,
+  is_locked INTEGER NOT NULL DEFAULT 0,
+  locked_at TEXT,
+  effective TEXT,
+  notes TEXT,
+  parent_version_id TEXT REFERENCES obe_versions(id) ON DELETE SET NULL ON UPDATE CASCADE,
+  sort_order INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE INDEX IF NOT EXISTS idx_obe_versions_domain ON obe_versions(domain, sort_order);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_obe_ver_inst_year ON obe_versions(domain, version_year) WHERE program_code IS NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS idx_obe_ver_prog_year ON obe_versions(domain, program_code, version_year) WHERE program_code IS NOT NULL;
+
+CREATE TABLE IF NOT EXISTS obe_mvv_statements (
+  id TEXT PRIMARY KEY,
+  version_id TEXT NOT NULL REFERENCES obe_versions(id) ON DELETE CASCADE ON UPDATE CASCADE,
+  item_key TEXT NOT NULL,
+  code TEXT NOT NULL,
+  statement_type TEXT NOT NULL CHECK(statement_type IN ('mission', 'vision', 'core_value', 'soe_goal')),
+  title TEXT NOT NULL,
+  statement_text TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'Active',
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  UNIQUE(version_id, item_key)
+);
+
+CREATE INDEX IF NOT EXISTS idx_obe_mvv_version ON obe_mvv_statements(version_id, sort_order);
+
+CREATE TABLE IF NOT EXISTS ga_definitions (
+  id TEXT PRIMARY KEY,
+  letter_code TEXT NOT NULL UNIQUE,
+  code TEXT NOT NULL UNIQUE,
+  governing_level TEXT NOT NULL DEFAULT 'Institutional',
+  sort_order INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS obe_graduate_attributes (
+  id TEXT PRIMARY KEY,
+  ga_definition_id TEXT NOT NULL REFERENCES ga_definitions(id) ON DELETE RESTRICT ON UPDATE CASCADE,
+  version_id TEXT REFERENCES obe_versions(id) ON DELETE CASCADE ON UPDATE CASCADE,
+  item_key TEXT NOT NULL,
+  letter_code TEXT NOT NULL,
+  code TEXT NOT NULL,
+  item_version_number INTEGER NOT NULL DEFAULT 1,
+  item_version_label TEXT NOT NULL,
+  version_year INTEGER,
+  parent_item_id TEXT REFERENCES obe_graduate_attributes(id) ON DELETE SET NULL ON UPDATE CASCADE,
+  domain TEXT,
+  title TEXT NOT NULL,
+  description TEXT,
+  governing_level TEXT NOT NULL DEFAULT 'Institutional',
+  core_value_focus TEXT,
+  status TEXT NOT NULL DEFAULT 'Active',
+  is_locked INTEGER NOT NULL DEFAULT 0,
+  locked_at TEXT,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  UNIQUE(ga_definition_id, item_version_number)
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_ga_ver_key ON obe_graduate_attributes(version_id, item_key) WHERE version_id IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_ga_def_ver ON obe_graduate_attributes(ga_definition_id, item_version_number);
+
+CREATE TABLE IF NOT EXISTS peo_definitions (
+  id TEXT PRIMARY KEY,
+  program_code TEXT NOT NULL REFERENCES programs(code) ON DELETE CASCADE ON UPDATE CASCADE,
+  letter_code TEXT NOT NULL,
+  code TEXT NOT NULL,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  UNIQUE(program_code, letter_code),
+  UNIQUE(program_code, code)
+);
+
+CREATE TABLE IF NOT EXISTS obe_peos (
+  id TEXT PRIMARY KEY,
+  peo_definition_id TEXT NOT NULL REFERENCES peo_definitions(id) ON DELETE RESTRICT ON UPDATE CASCADE,
+  version_id TEXT REFERENCES obe_versions(id) ON DELETE CASCADE ON UPDATE CASCADE,
+  item_key TEXT NOT NULL,
+  letter_code TEXT NOT NULL,
+  code TEXT NOT NULL,
+  item_version_number INTEGER NOT NULL DEFAULT 1,
+  item_version_label TEXT NOT NULL,
+  version_year INTEGER,
+  parent_item_id TEXT REFERENCES obe_peos(id) ON DELETE SET NULL ON UPDATE CASCADE,
+  domain TEXT,
+  title TEXT NOT NULL,
+  description TEXT,
+  status TEXT NOT NULL DEFAULT 'Active',
+  is_locked INTEGER NOT NULL DEFAULT 0,
+  locked_at TEXT,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  UNIQUE(peo_definition_id, item_version_number)
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_peo_ver_key ON obe_peos(version_id, item_key) WHERE version_id IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_peo_def_ver ON obe_peos(peo_definition_id, item_version_number);
+
+CREATE TABLE IF NOT EXISTS so_definitions (
+  id TEXT PRIMARY KEY,
+  program_code TEXT NOT NULL REFERENCES programs(code) ON DELETE CASCADE ON UPDATE CASCADE,
+  letter_code TEXT NOT NULL,
+  code TEXT NOT NULL,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  UNIQUE(program_code, letter_code),
+  UNIQUE(program_code, code)
+);
+
+CREATE TABLE IF NOT EXISTS obe_student_outcomes (
+  id TEXT PRIMARY KEY,
+  so_definition_id TEXT NOT NULL REFERENCES so_definitions(id) ON DELETE RESTRICT ON UPDATE CASCADE,
+  version_id TEXT REFERENCES obe_versions(id) ON DELETE CASCADE ON UPDATE CASCADE,
+  item_key TEXT NOT NULL,
+  letter_code TEXT NOT NULL,
+  code TEXT NOT NULL,
+  item_version_number INTEGER NOT NULL DEFAULT 1,
+  item_version_label TEXT NOT NULL,
+  version_year INTEGER,
+  parent_item_id TEXT REFERENCES obe_student_outcomes(id) ON DELETE SET NULL ON UPDATE CASCADE,
+  domain TEXT,
+  title TEXT NOT NULL,
+  description TEXT,
+  target_horizon TEXT NOT NULL DEFAULT 'By Graduation',
+  statutory_basis TEXT NOT NULL DEFAULT 'CHED CMO No. 92, s. 2017 § 6.2',
+  status TEXT NOT NULL DEFAULT 'Active',
+  is_locked INTEGER NOT NULL DEFAULT 0,
+  locked_at TEXT,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  UNIQUE(so_definition_id, item_version_number)
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_so_ver_key ON obe_student_outcomes(version_id, item_key) WHERE version_id IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_so_def_ver ON obe_student_outcomes(so_definition_id, item_version_number);
+
+CREATE TABLE IF NOT EXISTS curriculum_maps (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  program_code TEXT NOT NULL REFERENCES programs(code) ON DELETE RESTRICT ON UPDATE CASCADE,
+  map_year INTEGER NOT NULL,
+  so_version_id TEXT NOT NULL REFERENCES obe_versions(id) ON DELETE RESTRICT ON UPDATE CASCADE,
+  peo_version_id TEXT NOT NULL REFERENCES obe_versions(id) ON DELETE RESTRICT ON UPDATE CASCADE,
+  ga_version_id TEXT NOT NULL REFERENCES obe_versions(id) ON DELETE RESTRICT ON UPDATE CASCADE,
+  mvv_version_id TEXT NOT NULL REFERENCES obe_versions(id) ON DELETE RESTRICT ON UPDATE CASCADE,
+  map_revision TEXT,
+  status TEXT NOT NULL,
+  is_locked INTEGER NOT NULL DEFAULT 0,
+  locked_at TEXT,
+  created_at TEXT,
+  notes TEXT,
+  approved_by_user_id TEXT REFERENCES users(id) ON DELETE SET NULL ON UPDATE CASCADE,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  UNIQUE(program_code, map_year)
+);
 
 CREATE TABLE IF NOT EXISTS curriculum_editions (
   code TEXT PRIMARY KEY,
   program_code TEXT NOT NULL REFERENCES programs(code) ON DELETE RESTRICT ON UPDATE CASCADE,
   system_type_id TEXT REFERENCES system_types(id) ON DELETE SET NULL ON UPDATE CASCADE,
+  curriculum_map_id TEXT REFERENCES curriculum_maps(id) ON DELETE RESTRICT ON UPDATE CASCADE,
+  version_year INTEGER,
   title TEXT NOT NULL,
   academic_years TEXT NOT NULL,
+  revision_description TEXT,
   status TEXT NOT NULL DEFAULT 'Active',
   is_locked INTEGER NOT NULL DEFAULT 0,
+  locked_at TEXT,
   cloned_from_code TEXT REFERENCES curriculum_editions(code) ON DELETE SET NULL ON UPDATE CASCADE,
   description TEXT,
   effective_date TEXT,
@@ -117,6 +319,15 @@ CREATE TABLE IF NOT EXISTS curriculum_editions (
 );
 
 CREATE INDEX IF NOT EXISTS idx_curriculum_editions_program ON curriculum_editions(program_code);
+CREATE INDEX IF NOT EXISTS idx_curriculum_editions_map ON curriculum_editions(curriculum_map_id);
+
+CREATE TRIGGER IF NOT EXISTS trg_curriculum_editions_lock_map
+BEFORE UPDATE ON curriculum_editions
+FOR EACH ROW
+WHEN OLD.is_locked = 1 AND OLD.curriculum_map_id IS NOT NULL AND NEW.curriculum_map_id != OLD.curriculum_map_id
+BEGIN
+  SELECT RAISE(ABORT, 'Locked curriculum edition map binding is permanent');
+END;
 
 CREATE TABLE IF NOT EXISTS past_editions (
   edition_code TEXT PRIMARY KEY REFERENCES curriculum_editions(code) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -181,100 +392,22 @@ CREATE TABLE IF NOT EXISTS course_requisites (
 
 CREATE INDEX IF NOT EXISTS idx_course_req_target ON course_requisites(target_course_id);
 
-CREATE TABLE IF NOT EXISTS obe_versions (
-  id TEXT PRIMARY KEY,
-  domain TEXT NOT NULL CHECK(domain IN ('mvv', 'ga', 'peo', 'so')),
-  program_code TEXT REFERENCES programs(code) ON DELETE SET NULL ON UPDATE CASCADE,
-  name TEXT NOT NULL,
-  standard TEXT,
-  status TEXT NOT NULL,
-  effective TEXT,
-  notes TEXT,
-  parent_version_id TEXT REFERENCES obe_versions(id) ON DELETE SET NULL ON UPDATE CASCADE,
-  sort_order INTEGER NOT NULL DEFAULT 0
-);
-
-CREATE INDEX IF NOT EXISTS idx_obe_versions_domain ON obe_versions(domain, sort_order);
-
-CREATE TABLE IF NOT EXISTS obe_mvv_statements (
-  id TEXT PRIMARY KEY,
-  version_id TEXT NOT NULL REFERENCES obe_versions(id) ON DELETE CASCADE ON UPDATE CASCADE,
-  item_key TEXT NOT NULL,
-  code TEXT NOT NULL,
-  statement_type TEXT NOT NULL CHECK(statement_type IN ('mission', 'vision', 'core_value', 'soe_goal')),
-  title TEXT NOT NULL,
-  statement_text TEXT NOT NULL,
-  status TEXT NOT NULL DEFAULT 'Active',
-  sort_order INTEGER NOT NULL DEFAULT 0,
-  UNIQUE(version_id, item_key)
-);
-
-CREATE INDEX IF NOT EXISTS idx_obe_mvv_version ON obe_mvv_statements(version_id, sort_order);
-
-CREATE TABLE IF NOT EXISTS obe_graduate_attributes (
-  id TEXT PRIMARY KEY,
-  version_id TEXT NOT NULL REFERENCES obe_versions(id) ON DELETE CASCADE ON UPDATE CASCADE,
-  item_key TEXT NOT NULL,
-  code TEXT NOT NULL,
-  domain TEXT,
-  title TEXT NOT NULL,
-  description TEXT,
-  governing_level TEXT NOT NULL DEFAULT 'Institutional',
-  core_value_focus TEXT,
-  status TEXT NOT NULL DEFAULT 'Active',
-  sort_order INTEGER NOT NULL DEFAULT 0,
-  UNIQUE(version_id, item_key)
-);
-
-CREATE TABLE IF NOT EXISTS obe_peos (
-  id TEXT PRIMARY KEY,
-  version_id TEXT NOT NULL REFERENCES obe_versions(id) ON DELETE CASCADE ON UPDATE CASCADE,
-  item_key TEXT NOT NULL,
-  code TEXT NOT NULL,
-  domain TEXT,
-  title TEXT NOT NULL,
-  description TEXT,
-  sort_order INTEGER NOT NULL DEFAULT 0,
-  UNIQUE(version_id, item_key)
-);
-
-CREATE TABLE IF NOT EXISTS obe_student_outcomes (
-  id TEXT PRIMARY KEY,
-  version_id TEXT NOT NULL REFERENCES obe_versions(id) ON DELETE CASCADE ON UPDATE CASCADE,
-  item_key TEXT NOT NULL,
-  code TEXT NOT NULL,
-  domain TEXT,
-  title TEXT NOT NULL,
-  description TEXT,
-  target_horizon TEXT NOT NULL DEFAULT 'By Graduation',
-  statutory_basis TEXT NOT NULL DEFAULT 'CHED CMO No. 92, s. 2017 § 6.2',
-  sort_order INTEGER NOT NULL DEFAULT 0,
-  UNIQUE(version_id, item_key)
-);
-
-CREATE TABLE IF NOT EXISTS ga_mvv_mappings (
-  ga_id TEXT NOT NULL REFERENCES obe_graduate_attributes(id) ON DELETE CASCADE ON UPDATE CASCADE,
-  statement_id TEXT NOT NULL REFERENCES obe_mvv_statements(id) ON DELETE CASCADE ON UPDATE CASCADE,
-  alignment_notes TEXT,
-  PRIMARY KEY (ga_id, statement_id)
-);
-
-CREATE INDEX IF NOT EXISTS idx_ga_mvv_stmt ON ga_mvv_mappings(statement_id);
-
 CREATE TABLE IF NOT EXISTS peo_ga_mappings (
+  curriculum_map_id TEXT NOT NULL REFERENCES curriculum_maps(id) ON DELETE CASCADE ON UPDATE CASCADE,
   peo_id TEXT NOT NULL REFERENCES obe_peos(id) ON DELETE CASCADE ON UPDATE CASCADE,
   ga_id TEXT NOT NULL REFERENCES obe_graduate_attributes(id) ON DELETE CASCADE ON UPDATE CASCADE,
   alignment_notes TEXT,
-  PRIMARY KEY (peo_id, ga_id)
+  PRIMARY KEY (curriculum_map_id, peo_id, ga_id)
 );
 
 CREATE INDEX IF NOT EXISTS idx_peo_ga_ga ON peo_ga_mappings(ga_id);
 
 CREATE TABLE IF NOT EXISTS so_peo_mappings (
+  curriculum_map_id TEXT NOT NULL REFERENCES curriculum_maps(id) ON DELETE CASCADE ON UPDATE CASCADE,
   so_id TEXT NOT NULL REFERENCES obe_student_outcomes(id) ON DELETE CASCADE ON UPDATE CASCADE,
   peo_id TEXT NOT NULL REFERENCES obe_peos(id) ON DELETE CASCADE ON UPDATE CASCADE,
   alignment_notes TEXT,
-  PRIMARY KEY (so_id, peo_id)
+  PRIMARY KEY (curriculum_map_id, so_id, peo_id)
 );
 
 CREATE INDEX IF NOT EXISTS idx_so_peo_peo ON so_peo_mappings(peo_id);
@@ -288,21 +421,60 @@ CREATE TABLE IF NOT EXISTS course_so_mappings (
 
 CREATE INDEX IF NOT EXISTS idx_course_so_so ON course_so_mappings(so_id);
 
-CREATE TABLE IF NOT EXISTS curriculum_maps (
+CREATE TABLE IF NOT EXISTS clo_versions (
   id TEXT PRIMARY KEY,
-  name TEXT NOT NULL,
-  edition_code TEXT NOT NULL REFERENCES curriculum_editions(code) ON DELETE RESTRICT ON UPDATE CASCADE,
-  so_version_id TEXT NOT NULL REFERENCES obe_versions(id) ON DELETE RESTRICT ON UPDATE CASCADE,
-  peo_version_id TEXT NOT NULL REFERENCES obe_versions(id) ON DELETE RESTRICT ON UPDATE CASCADE,
-  ga_version_id TEXT NOT NULL REFERENCES obe_versions(id) ON DELETE RESTRICT ON UPDATE CASCADE,
-  mvv_version_id TEXT NOT NULL REFERENCES obe_versions(id) ON DELETE RESTRICT ON UPDATE CASCADE,
-  map_revision TEXT,
-  status TEXT NOT NULL,
-  created_at TEXT,
+  course_id INTEGER NOT NULL REFERENCES courses(id) ON DELETE CASCADE ON UPDATE CASCADE,
+  version_year INTEGER NOT NULL,
+  status TEXT NOT NULL DEFAULT 'Draft',
+  is_locked INTEGER NOT NULL DEFAULT 0,
+  locked_at TEXT,
   notes TEXT,
-  approved_by_user_id TEXT REFERENCES users(id) ON DELETE SET NULL ON UPDATE CASCADE,
-  sort_order INTEGER NOT NULL DEFAULT 0
+  UNIQUE(course_id, version_year)
 );
+
+CREATE TABLE IF NOT EXISTS clo_definitions (
+  id TEXT PRIMARY KEY,
+  course_id INTEGER NOT NULL REFERENCES courses(id) ON DELETE CASCADE ON UPDATE CASCADE,
+  letter_code TEXT NOT NULL,
+  code TEXT NOT NULL,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  UNIQUE(course_id, letter_code),
+  UNIQUE(course_id, code)
+);
+
+CREATE TABLE IF NOT EXISTS course_learning_outcomes (
+  id TEXT PRIMARY KEY,
+  clo_definition_id TEXT NOT NULL REFERENCES clo_definitions(id) ON DELETE RESTRICT ON UPDATE CASCADE,
+  clo_version_id TEXT REFERENCES clo_versions(id) ON DELETE CASCADE ON UPDATE CASCADE,
+  course_id INTEGER NOT NULL REFERENCES courses(id) ON DELETE CASCADE ON UPDATE CASCADE,
+  item_key TEXT NOT NULL,
+  letter_code TEXT NOT NULL,
+  code TEXT NOT NULL,
+  item_version_number INTEGER NOT NULL DEFAULT 1,
+  item_version_label TEXT NOT NULL,
+  version_year INTEGER,
+  parent_item_id TEXT REFERENCES course_learning_outcomes(id) ON DELETE SET NULL ON UPDATE CASCADE,
+  statement TEXT NOT NULL,
+  cognitive_level TEXT,
+  status TEXT NOT NULL DEFAULT 'Active',
+  is_locked INTEGER NOT NULL DEFAULT 0,
+  locked_at TEXT,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  UNIQUE(clo_definition_id, item_version_number)
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_clo_ver_code ON course_learning_outcomes(clo_version_id, code) WHERE clo_version_id IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_clo_def_ver ON course_learning_outcomes(clo_definition_id, item_version_number);
+
+CREATE TABLE IF NOT EXISTS clo_so_mappings (
+  clo_id TEXT NOT NULL REFERENCES course_learning_outcomes(id) ON DELETE CASCADE ON UPDATE CASCADE,
+  so_id TEXT NOT NULL REFERENCES obe_student_outcomes(id) ON DELETE CASCADE ON UPDATE CASCADE,
+  level TEXT CHECK(level IN ('I', 'E', 'D')),
+  alignment_notes TEXT,
+  PRIMARY KEY (clo_id, so_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_clo_so_so ON clo_so_mappings(so_id);
 
 CREATE TABLE IF NOT EXISTS faculty_members (
   id TEXT PRIMARY KEY,
@@ -326,11 +498,49 @@ CREATE TABLE IF NOT EXISTS faculty_course_assignments (
 
 CREATE INDEX IF NOT EXISTS idx_faculty_assignments_course ON faculty_course_assignments(course_id);
 
+CREATE TABLE IF NOT EXISTS curriculum_delegations (
+  id TEXT PRIMARY KEY,
+  edition_code TEXT NOT NULL REFERENCES curriculum_editions(code) ON DELETE CASCADE ON UPDATE CASCADE,
+  program_code TEXT NOT NULL REFERENCES programs(code) ON DELETE CASCADE ON UPDATE CASCADE,
+  faculty_id TEXT NOT NULL REFERENCES faculty_members(id) ON DELETE CASCADE ON UPDATE CASCADE,
+  granted_by_user_id TEXT NOT NULL REFERENCES users(id) ON DELETE RESTRICT ON UPDATE CASCADE,
+  starts_at TEXT NOT NULL,
+  ends_at TEXT NOT NULL,
+  can_submit_approval INTEGER NOT NULL DEFAULT 0 CHECK(can_submit_approval = 0),
+  status TEXT NOT NULL DEFAULT 'Active' CHECK(status IN ('Active', 'Expired', 'Revoked')),
+  notes TEXT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_curric_deleg_edition ON curriculum_delegations(edition_code, status);
+CREATE INDEX IF NOT EXISTS idx_curric_deleg_faculty ON curriculum_delegations(faculty_id, status);
+
+CREATE TABLE IF NOT EXISTS approval_requests (
+  id TEXT PRIMARY KEY,
+  target_type TEXT NOT NULL CHECK(target_type IN ('curriculum_edition', 'curriculum_map')),
+  edition_code TEXT REFERENCES curriculum_editions(code) ON DELETE CASCADE ON UPDATE CASCADE,
+  curriculum_map_id TEXT REFERENCES curriculum_maps(id) ON DELETE CASCADE ON UPDATE CASCADE,
+  school_id TEXT NOT NULL REFERENCES schools(id) ON DELETE RESTRICT ON UPDATE CASCADE,
+  submitted_by_user_id TEXT NOT NULL REFERENCES users(id) ON DELETE RESTRICT ON UPDATE CASCADE,
+  submitted_at TEXT NOT NULL DEFAULT (datetime('now')),
+  status TEXT NOT NULL DEFAULT 'Pending' CHECK(status IN ('Pending', 'Approved', 'Returned', 'Withdrawn')),
+  reviewed_by_user_id TEXT REFERENCES users(id) ON DELETE SET NULL ON UPDATE CASCADE,
+  reviewed_at TEXT,
+  submission_notes TEXT,
+  review_remarks TEXT,
+  CHECK((target_type = 'curriculum_edition' AND edition_code IS NOT NULL) OR (target_type = 'curriculum_map' AND curriculum_map_id IS NOT NULL))
+);
+
+CREATE INDEX IF NOT EXISTS idx_approval_req_school_status ON approval_requests(school_id, status);
+
 CREATE TABLE IF NOT EXISTS audit_logs (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   record_hash TEXT NOT NULL UNIQUE,
   ts TEXT NOT NULL,
   user_id TEXT NOT NULL REFERENCES users(id) ON DELETE RESTRICT ON UPDATE CASCADE,
+  user_role_snapshot TEXT NOT NULL DEFAULT 'System Administrator',
+  school_id TEXT REFERENCES schools(id) ON DELETE SET NULL ON UPDATE CASCADE,
   system_type_id TEXT REFERENCES system_types(id) ON DELETE SET NULL ON UPDATE CASCADE,
   action TEXT NOT NULL,
   entity TEXT NOT NULL,
@@ -342,6 +552,7 @@ CREATE TABLE IF NOT EXISTS audit_logs (
 
 CREATE INDEX IF NOT EXISTS idx_audit_logs_user ON audit_logs(user_id);
 CREATE INDEX IF NOT EXISTS idx_audit_logs_target ON audit_logs(target_type, record_id);
+CREATE INDEX IF NOT EXISTS idx_audit_logs_school ON audit_logs(school_id);
 
 CREATE TABLE IF NOT EXISTS audit_log_diffs (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -355,13 +566,17 @@ CREATE TABLE IF NOT EXISTS audit_log_diffs (
 CREATE INDEX IF NOT EXISTS idx_audit_log_diffs_log ON audit_log_diffs(audit_log_id, sort_order);
 
 CREATE TABLE IF NOT EXISTS registrar_documents (
-  sheet_index INTEGER PRIMARY KEY,
   edition_code TEXT NOT NULL DEFAULT 'CPE2026' REFERENCES curriculum_editions(code) ON DELETE CASCADE ON UPDATE CASCADE,
+  sheet_index INTEGER NOT NULL,
   doc_type TEXT NOT NULL,
   title TEXT NOT NULL,
   doc_html TEXT NOT NULL,
   excel_sheet_json TEXT NOT NULL,
-  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+  ched_validation_status TEXT NOT NULL DEFAULT 'Pending' CHECK(ched_validation_status IN ('Pending', 'Compliant', 'Non-Compliant', 'No_CMO')),
+  is_custom_edited INTEGER NOT NULL DEFAULT 0,
+  generated_at TEXT,
+  updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (edition_code, sheet_index)
 );
 
 CREATE TABLE IF NOT EXISTS app_settings (
@@ -382,10 +597,16 @@ SELECT
   p.school_id,
   ce.system_type_id,
   COALESCE(st.code, 'CMS') AS system_type_code,
+  ce.curriculum_map_id,
+  cm.name AS curriculum_map_name,
+  cm.map_revision,
+  ce.version_year,
   ce.title,
   ce.academic_years,
+  ce.revision_description,
   ce.status,
   ce.is_locked,
+  ce.locked_at,
   ce.cloned_from_code,
   ce.description,
   ce.effective_date,
@@ -400,22 +621,25 @@ SELECT
 FROM curriculum_editions ce
 JOIN programs p ON p.code = ce.program_code
 LEFT JOIN system_types st ON st.id = ce.system_type_id
+LEFT JOIN curriculum_maps cm ON cm.id = ce.curriculum_map_id
 LEFT JOIN courses c ON c.edition_code = ce.code
 GROUP BY
   ce.code, ce.program_code, p.name, p.school_id, ce.system_type_id,
-  st.code, ce.title, ce.academic_years, ce.status, ce.is_locked,
-  ce.cloned_from_code, ce.description, ce.effective_date, ce.created_at, ce.updated_at;
+  st.code, ce.curriculum_map_id, cm.name, cm.map_revision, ce.version_year,
+  ce.title, ce.academic_years, ce.revision_description, ce.status, ce.is_locked,
+  ce.locked_at, ce.cloned_from_code, ce.description, ce.effective_date, ce.created_at, ce.updated_at;
 
 CREATE VIEW IF NOT EXISTS v_curriculum_maps_full AS
 SELECT
   cm.id,
   cm.name,
-  cm.edition_code,
-  ce.program_code,
-  ce.title AS curriculum_title,
-  ce.academic_years,
-  (SELECT COUNT(*) FROM courses c WHERE c.edition_code = cm.edition_code) AS course_count,
-  (SELECT COALESCE(SUM(c.units), 0) FROM courses c WHERE c.edition_code = cm.edition_code) AS total_units,
+  cm.program_code,
+  cm.map_year,
+  (SELECT ce.code FROM curriculum_editions ce WHERE ce.curriculum_map_id = cm.id ORDER BY ce.version_year DESC, ce.code DESC LIMIT 1) AS edition_code,
+  (SELECT COUNT(*) FROM curriculum_editions ce WHERE ce.curriculum_map_id = cm.id) AS linked_edition_count,
+  p.name AS program_name,
+  COALESCE((SELECT COUNT(*) FROM courses c JOIN curriculum_editions ce ON ce.code = c.edition_code WHERE ce.curriculum_map_id = cm.id AND ce.code = (SELECT ce2.code FROM curriculum_editions ce2 WHERE ce2.curriculum_map_id = cm.id ORDER BY ce2.version_year DESC, ce2.code DESC LIMIT 1)), 0) AS course_count,
+  COALESCE((SELECT SUM(c.units) FROM courses c JOIN curriculum_editions ce ON ce.code = c.edition_code WHERE ce.curriculum_map_id = cm.id AND ce.code = (SELECT ce2.code FROM curriculum_editions ce2 WHERE ce2.curriculum_map_id = cm.id ORDER BY ce2.version_year DESC, ce2.code DESC LIMIT 1)), 0) AS total_units,
   cm.so_version_id,
   sv.name AS so_version_name,
   (SELECT COUNT(*) FROM obe_student_outcomes so WHERE so.version_id = cm.so_version_id) AS so_count,
@@ -429,6 +653,8 @@ SELECT
   mv.name AS mvv_version_name,
   cm.map_revision,
   cm.status,
+  cm.is_locked,
+  cm.locked_at,
   cm.created_at,
   cm.notes,
   cm.approved_by_user_id,
@@ -438,12 +664,44 @@ SELECT
   END AS approved_by_name,
   cm.sort_order
 FROM curriculum_maps cm
-JOIN curriculum_editions ce ON ce.code = cm.edition_code
+JOIN programs p ON p.code = cm.program_code
 JOIN obe_versions sv ON sv.id = cm.so_version_id
 JOIN obe_versions pv ON pv.id = cm.peo_version_id
 JOIN obe_versions gv ON gv.id = cm.ga_version_id
 JOIN obe_versions mv ON mv.id = cm.mvv_version_id
 LEFT JOIN users u ON u.id = cm.approved_by_user_id;
+
+CREATE VIEW IF NOT EXISTS v_obe_alignment_hierarchy AS
+SELECT
+  ce.code AS edition_code,
+  ce.program_code,
+  cm.id AS curriculum_map_id,
+  cm.map_year,
+  ga.id AS ga_id,
+  ga.code AS ga_code,
+  ga.title AS ga_title,
+  peo.id AS peo_id,
+  peo.code AS peo_code,
+  peo.title AS peo_title,
+  so.id AS so_id,
+  so.item_key AS so_key,
+  so.code AS so_code,
+  so.title AS so_title,
+  c.id AS course_id,
+  c.code AS course_code,
+  c.title AS course_title,
+  c.year AS course_year,
+  c.term AS course_term,
+  csm.level AS mastery_level
+FROM curriculum_editions ce
+JOIN curriculum_maps cm ON cm.id = ce.curriculum_map_id
+JOIN peo_ga_mappings pgm ON pgm.curriculum_map_id = cm.id
+JOIN obe_graduate_attributes ga ON ga.id = pgm.ga_id AND ga.version_id = cm.ga_version_id
+JOIN obe_peos peo ON peo.id = pgm.peo_id AND peo.version_id = cm.peo_version_id
+JOIN so_peo_mappings spm ON spm.curriculum_map_id = cm.id AND spm.peo_id = peo.id
+JOIN obe_student_outcomes so ON so.id = spm.so_id AND so.version_id = cm.so_version_id
+JOIN course_so_mappings csm ON csm.so_id = so.id
+JOIN courses c ON c.id = csm.course_id AND c.edition_code = ce.code;
 
 CREATE VIEW IF NOT EXISTS v_faculty_directory AS
 SELECT
@@ -461,13 +719,16 @@ SELECT
   fm.rank_title,
   fm.cluster,
   fm.status,
-  COUNT(fca.id) AS assigned_course_count,
-  SUM(CASE WHEN fca.delegation_status IN ('Assigned', 'Delegated') THEN 1 ELSE 0 END) AS active_delegation_count
+  COUNT(DISTINCT fca.id) AS assigned_course_count,
+  COUNT(DISTINCT CASE WHEN fca.delegation_status IN ('Assigned', 'Delegated') THEN fca.id END) AS active_delegation_count,
+  COUNT(DISTINCT CASE WHEN cd.status = 'Active' THEN cd.id END) AS active_window_count,
+  MAX(CASE WHEN cd.status = 'Active' THEN cd.ends_at END) AS delegation_ends_at
 FROM faculty_members fm
 JOIN users u ON u.id = fm.user_id
 LEFT JOIN programs p ON p.code = u.program_code
 LEFT JOIN schools s ON s.id = COALESCE(u.school_id, p.school_id)
 LEFT JOIN faculty_course_assignments fca ON fca.faculty_id = fm.id
+LEFT JOIN curriculum_delegations cd ON cd.faculty_id = fm.id
 GROUP BY
   fm.id, fm.user_id, u.email, u.first_name, u.last_name, u.avatar_initials,
   u.role_id, u.school_id, p.school_id, s.short_code, u.program_code,
@@ -507,3 +768,24 @@ SELECT
   COALESCE(SUM(units), 0) AS total_units
 FROM courses
 GROUP BY edition_code, year, term;
+
+CREATE VIEW IF NOT EXISTS v_outcome_item_versions AS
+SELECT 'ga' AS domain, ga_definition_id AS definition_id, letter_code, code, id AS item_id,
+       item_version_number, item_version_label, version_id, version_year, parent_item_id,
+       is_locked, status, title AS title_or_statement
+FROM obe_graduate_attributes
+UNION ALL
+SELECT 'peo' AS domain, peo_definition_id AS definition_id, letter_code, code, id AS item_id,
+       item_version_number, item_version_label, version_id, version_year, parent_item_id,
+       is_locked, status, title AS title_or_statement
+FROM obe_peos
+UNION ALL
+SELECT 'so' AS domain, so_definition_id AS definition_id, letter_code, code, id AS item_id,
+       item_version_number, item_version_label, version_id, version_year, parent_item_id,
+       is_locked, status, title AS title_or_statement
+FROM obe_student_outcomes
+UNION ALL
+SELECT 'clo' AS domain, clo_definition_id AS definition_id, letter_code, code, id AS item_id,
+       item_version_number, item_version_label, clo_version_id AS version_id, version_year, parent_item_id,
+       is_locked, status, statement AS title_or_statement
+FROM course_learning_outcomes;

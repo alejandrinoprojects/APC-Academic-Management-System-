@@ -33,29 +33,63 @@ function upsert_curriculum_edition(PDO $pdo, array $ed): string {
         ? (string)$ed['clonedFromCode']
         : null;
 
+    $curStmt = $pdo->prepare('SELECT is_locked, curriculum_map_id FROM curriculum_editions WHERE code = ? LIMIT 1');
+    $curStmt->execute([$code]);
+    $curRow = $curStmt->fetch();
+    if ($curRow && (int)$curRow['is_locked'] === 1) {
+        json_error("Curriculum edition '{$code}' is locked and cannot be modified. Create a new version instead.", 409);
+    }
+
+    $cmapId = $ed['curriculumMapId'] ?? $ed['curriculum_map_id'] ?? ($curRow['curriculum_map_id'] ?? null);
+    if ($cmapId !== null && $cmapId !== '') {
+        $chkMap = $pdo->prepare('SELECT id FROM curriculum_maps WHERE id = ? LIMIT 1');
+        $chkMap->execute([(string)$cmapId]);
+        if (!$chkMap->fetchColumn()) {
+            $cmapId = null;
+        }
+    } else {
+        $cmapId = null;
+    }
+
+    $verYear = isset($ed['versionYear']) && is_numeric($ed['versionYear']) ? (int)$ed['versionYear'] : null;
+    if ($verYear === null && preg_match('/(\d{4})/', $code, $ym)) {
+        $verYear = (int)$ym[1];
+    }
+    $revDesc = (string)($ed['revisionDescription'] ?? $ed['revision_description'] ?? '');
+    $isLocked = !empty($ed['isLocked']) || !empty($ed['is_locked']) ? 1 : 0;
+    $lockedAt = $isLocked ? (is_mysql() ? date('Y-m-d H:i:s') : date('Y-m-d H:i:s')) : null;
+
     $sql = is_mysql()
-        ? 'INSERT INTO curriculum_editions (code, program_code, system_type_id, title, academic_years, status, is_locked, cloned_from_code, description, effective_date, created_at, updated_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())
+        ? 'INSERT INTO curriculum_editions (code, program_code, system_type_id, curriculum_map_id, version_year, title, academic_years, revision_description, status, is_locked, locked_at, cloned_from_code, description, effective_date, created_at, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())
            ON DUPLICATE KEY UPDATE
              program_code = VALUES(program_code),
              system_type_id = VALUES(system_type_id),
+             curriculum_map_id = VALUES(curriculum_map_id),
+             version_year = VALUES(version_year),
              title = VALUES(title),
              academic_years = VALUES(academic_years),
+             revision_description = VALUES(revision_description),
              status = VALUES(status),
              is_locked = VALUES(is_locked),
+             locked_at = VALUES(locked_at),
              cloned_from_code = VALUES(cloned_from_code),
              description = VALUES(description),
              effective_date = VALUES(effective_date),
              updated_at = NOW()'
-        : 'INSERT INTO curriculum_editions (code, program_code, system_type_id, title, academic_years, status, is_locked, cloned_from_code, description, effective_date, created_at, updated_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime(\'now\'), datetime(\'now\'))
+        : 'INSERT INTO curriculum_editions (code, program_code, system_type_id, curriculum_map_id, version_year, title, academic_years, revision_description, status, is_locked, locked_at, cloned_from_code, description, effective_date, created_at, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime(\'now\'), datetime(\'now\'))
            ON CONFLICT(code) DO UPDATE SET
              program_code = excluded.program_code,
              system_type_id = excluded.system_type_id,
+             curriculum_map_id = excluded.curriculum_map_id,
+             version_year = excluded.version_year,
              title = excluded.title,
              academic_years = excluded.academic_years,
+             revision_description = excluded.revision_description,
              status = excluded.status,
              is_locked = excluded.is_locked,
+             locked_at = excluded.locked_at,
              cloned_from_code = excluded.cloned_from_code,
              description = excluded.description,
              effective_date = excluded.effective_date,
@@ -65,10 +99,14 @@ function upsert_curriculum_edition(PDO $pdo, array $ed): string {
         $code,
         $prog,
         $sysId,
+        $cmapId,
+        $verYear,
         (string)($ed['title'] ?? "{$code} Curriculum"),
         (string)($ed['academicYears'] ?? $ed['academic_years'] ?? 'AY 2026–2030'),
+        $revDesc !== '' ? $revDesc : null,
         (string)($ed['status'] ?? 'Draft'),
-        !empty($ed['isLocked']) || !empty($ed['is_locked']) ? 1 : 0,
+        $isLocked,
+        $lockedAt,
         $clonedFrom,
         (string)($ed['description'] ?? ''),
         $ed['effectiveDate'] ?? $ed['effective_date'] ?? null,
@@ -155,6 +193,65 @@ try {
         $body = read_json_body();
         $pdo->beginTransaction();
 
+        $action = strtolower(trim((string)($body['action'] ?? '')));
+        if (in_array($action, ['submit_approval', 'approve', 'return'], true)) {
+            $targetType = (string)($body['targetType'] ?? 'curriculum_edition');
+            $editionCode = $targetType === 'curriculum_edition' ? trim((string)($body['editionCode'] ?? '')) : null;
+            $cmapId = $targetType === 'curriculum_map' ? trim((string)($body['curriculumMapId'] ?? '')) : null;
+            $actorId = trim((string)($body['userId'] ?? 'usr-pd-bscpe'));
+            $nowExpr = is_mysql() ? 'NOW()' : "datetime('now')";
+            $nowIso = date('Y-m-d H:i:s');
+
+            if ($action === 'submit_approval') {
+                $schoolId = trim((string)($body['schoolId'] ?? 'soe'));
+                $reqId = 'APR-' . strtoupper(substr(bin2hex(random_bytes(4)), 0, 8));
+                $pdo->prepare(
+                    "INSERT INTO approval_requests (id, target_type, edition_code, curriculum_map_id, school_id, submitted_by_user_id, submitted_at, status, submission_notes)
+                     VALUES (?, ?, ?, ?, ?, ?, {$nowExpr}, 'Pending', ?)"
+                )->execute([$reqId, $targetType, $editionCode, $cmapId, $schoolId, $actorId, (string)($body['notes'] ?? '')]);
+
+                if ($targetType === 'curriculum_edition' && $editionCode) {
+                    $pdo->prepare("UPDATE curriculum_editions SET status = 'Pending Approval', updated_at = {$nowExpr} WHERE code = ? AND is_locked = 0")->execute([$editionCode]);
+                } elseif ($targetType === 'curriculum_map' && $cmapId) {
+                    $pdo->prepare("UPDATE curriculum_maps SET status = 'Pending Approval' WHERE id = ? AND is_locked = 0")->execute([$cmapId]);
+                }
+                $pdo->commit();
+                json_ok(['id' => $reqId, 'status' => 'Pending']);
+            } elseif ($action === 'approve') {
+                $reqId = trim((string)($body['requestId'] ?? ''));
+                $remarks = (string)($body['remarks'] ?? 'Approved and locked by Executive Director.');
+                if ($reqId !== '') {
+                    $pdo->prepare("UPDATE approval_requests SET status = 'Approved', reviewed_by_user_id = ?, reviewed_at = {$nowExpr}, review_remarks = ? WHERE id = ?")
+                        ->execute([$actorId, $remarks, $reqId]);
+                }
+                if ($targetType === 'curriculum_edition' && $editionCode) {
+                    $pdo->prepare("UPDATE curriculum_editions SET status = 'Active', is_locked = 1, locked_at = {$nowExpr}, updated_at = {$nowExpr} WHERE code = ?")
+                        ->execute([$editionCode]);
+                } elseif ($targetType === 'curriculum_map' && $cmapId) {
+                    $pdo->prepare("UPDATE curriculum_maps SET status = 'ACTIVE', is_locked = 1, locked_at = {$nowExpr}, approved_by_user_id = ? WHERE id = ?")
+                        ->execute([$actorId, $cmapId]);
+                }
+                $pdo->commit();
+                json_ok(['status' => 'Approved', 'lockedAt' => $nowIso]);
+            } else {
+                $reqId = trim((string)($body['requestId'] ?? ''));
+                $remarks = (string)($body['remarks'] ?? 'Returned for revision.');
+                if ($reqId !== '') {
+                    $pdo->prepare("UPDATE approval_requests SET status = 'Returned', reviewed_by_user_id = ?, reviewed_at = {$nowExpr}, review_remarks = ? WHERE id = ?")
+                        ->execute([$actorId, $remarks, $reqId]);
+                }
+                if ($targetType === 'curriculum_edition' && $editionCode) {
+                    $pdo->prepare("UPDATE curriculum_editions SET status = 'Draft', updated_at = {$nowExpr} WHERE code = ? AND is_locked = 0")
+                        ->execute([$editionCode]);
+                } elseif ($targetType === 'curriculum_map' && $cmapId) {
+                    $pdo->prepare("UPDATE curriculum_maps SET status = 'Draft' WHERE id = ? AND is_locked = 0")
+                        ->execute([$cmapId]);
+                }
+                $pdo->commit();
+                json_ok(['status' => 'Returned']);
+            }
+        }
+
         if (isset($body['edition']) && is_array($body['edition'])) {
             upsert_curriculum_edition($pdo, $body['edition']);
         }
@@ -167,13 +264,17 @@ try {
         }
 
         if (isset($body['curriculumMaps']) && is_array($body['curriculumMaps'])) {
-            $edCodes = [];
-            foreach ($pdo->query('SELECT code FROM curriculum_editions')->fetchAll(PDO::FETCH_COLUMN) as $c) {
-                $edCodes[$c] = true;
+            $progCodes = [];
+            foreach ($pdo->query('SELECT code FROM programs')->fetchAll(PDO::FETCH_COLUMN) as $pc) {
+                $progCodes[$pc] = true;
             }
             $verIds = [];
             foreach ($pdo->query('SELECT id FROM obe_versions')->fetchAll(PDO::FETCH_COLUMN) as $v) {
                 $verIds[$v] = true;
+            }
+            $lockedMapIds = [];
+            foreach ($pdo->query('SELECT id, is_locked FROM curriculum_maps')->fetchAll() as $mr) {
+                if ((int)$mr['is_locked'] === 1) $lockedMapIds[$mr['id']] = true;
             }
             $userLookup = [];
             $userIds = [];
@@ -193,30 +294,34 @@ try {
             };
 
             $mapSql = is_mysql()
-                ? 'INSERT INTO curriculum_maps (id, name, edition_code, so_version_id, peo_version_id, ga_version_id, mvv_version_id, map_revision, status, created_at, notes, approved_by_user_id, sort_order)
-                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ? 'INSERT INTO curriculum_maps (id, name, program_code, map_year, so_version_id, peo_version_id, ga_version_id, mvv_version_id, map_revision, status, is_locked, locked_at, created_at, notes, approved_by_user_id, sort_order)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                    ON DUPLICATE KEY UPDATE
-                     name = VALUES(name), edition_code = VALUES(edition_code),
+                     name = VALUES(name), program_code = VALUES(program_code), map_year = VALUES(map_year),
                      so_version_id = VALUES(so_version_id), peo_version_id = VALUES(peo_version_id),
                      ga_version_id = VALUES(ga_version_id), mvv_version_id = VALUES(mvv_version_id),
-                     map_revision = VALUES(map_revision), status = VALUES(status), created_at = VALUES(created_at),
+                     map_revision = VALUES(map_revision), status = VALUES(status), is_locked = VALUES(is_locked),
+                     locked_at = VALUES(locked_at), created_at = VALUES(created_at),
                      notes = VALUES(notes), approved_by_user_id = VALUES(approved_by_user_id), sort_order = VALUES(sort_order)'
-                : 'INSERT INTO curriculum_maps (id, name, edition_code, so_version_id, peo_version_id, ga_version_id, mvv_version_id, map_revision, status, created_at, notes, approved_by_user_id, sort_order)
-                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                : 'INSERT INTO curriculum_maps (id, name, program_code, map_year, so_version_id, peo_version_id, ga_version_id, mvv_version_id, map_revision, status, is_locked, locked_at, created_at, notes, approved_by_user_id, sort_order)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                    ON CONFLICT(id) DO UPDATE SET
-                     name = excluded.name, edition_code = excluded.edition_code,
+                     name = excluded.name, program_code = excluded.program_code, map_year = excluded.map_year,
                      so_version_id = excluded.so_version_id, peo_version_id = excluded.peo_version_id,
                      ga_version_id = excluded.ga_version_id, mvv_version_id = excluded.mvv_version_id,
-                     map_revision = excluded.map_revision, status = excluded.status, created_at = excluded.created_at,
+                     map_revision = excluded.map_revision, status = excluded.status, is_locked = excluded.is_locked,
+                     locked_at = excluded.locked_at, created_at = excluded.created_at,
                      notes = excluded.notes, approved_by_user_id = excluded.approved_by_user_id, sort_order = excluded.sort_order';
             $insMap = $pdo->prepare($mapSql);
 
-            $incomingMapIds = [];
             foreach ($body['curriculumMaps'] as $idx => $cm) {
                 $id = (string)($cm['id'] ?? "cm_{$idx}");
-                $incomingMapIds[] = $id;
-                $edCand = (string)($cm['editionCode'] ?? str_replace(' ', '', (string)($cm['curriculumVersion'] ?? '')));
-                $edCode = isset($edCodes[$edCand]) ? $edCand : 'CPE2026';
+                if (isset($lockedMapIds[$id])) {
+                    continue; // Locked curriculum maps are immutable
+                }
+                $progCand = (string)($cm['programCode'] ?? $cm['program'] ?? 'BSCpE');
+                $progCode = isset($progCodes[$progCand]) ? $progCand : 'BSCpE';
+                $mapYear = isset($cm['mapYear']) && is_numeric($cm['mapYear']) ? (int)$cm['mapYear'] : (preg_match('/(\d{4})/', $id, $my) ? (int)$my[1] : (int)date('Y'));
 
                 $appUserId = null;
                 if (!empty($cm['approvedByUserId']) && isset($userIds[(string)$cm['approvedByUserId']])) {
@@ -225,26 +330,27 @@ try {
                     $k = strtolower(trim((string)$cm['approvedBy']));
                     $appUserId = $userLookup[$k] ?? 'usr-exd-soe';
                 }
+                $isLocked = !empty($cm['isLocked']) || !empty($cm['is_locked']) ? 1 : 0;
+                $lockedAt = $isLocked ? ($cm['lockedAt'] ?? date('Y-m-d H:i:s')) : null;
 
                 $insMap->execute([
                     $id,
                     (string)($cm['name'] ?? $id),
-                    $edCode,
+                    $progCode,
+                    $mapYear,
                     $normVer($cm['soVersionId'] ?? null, $cm['soVersion'] ?? null, 'SO-2026'),
                     $normVer($cm['peoVersionId'] ?? null, $cm['peoVersion'] ?? null, 'PEO-2026'),
                     $normVer($cm['gaVersionId'] ?? null, $cm['gaVersion'] ?? null, 'GA-2024'),
                     $normVer($cm['mvvVersionId'] ?? null, $cm['mvvVersion'] ?? null, 'MVV-2025'),
                     $cm['mapRevision'] ?? null,
-                    (string)($cm['status'] ?? 'ACTIVE'),
+                    (string)($cm['status'] ?? 'Draft'),
+                    $isLocked,
+                    $lockedAt,
                     $cm['createdAt'] ?? null,
                     $cm['notes'] ?? null,
                     $appUserId,
                     $idx,
                 ]);
-            }
-            if (!empty($incomingMapIds)) {
-                $ph = implode(',', array_fill(0, count($incomingMapIds), '?'));
-                $pdo->prepare("DELETE FROM curriculum_maps WHERE id NOT IN ({$ph})")->execute($incomingMapIds);
             }
         }
 
@@ -270,43 +376,59 @@ try {
             }
 
             if (empty($incomingVerIds)) {
-                $pdo->prepare('DELETE FROM obe_versions WHERE domain = ?')->execute([$domain]);
+                $pdo->prepare('DELETE FROM obe_versions WHERE domain = ? AND is_locked = 0')->execute([$domain]);
             } else {
                 $placeholders = implode(',', array_fill(0, count($incomingVerIds), '?'));
-                $pdo->prepare("DELETE FROM obe_versions WHERE domain = ? AND id NOT IN ({$placeholders})")
+                $pdo->prepare("DELETE FROM obe_versions WHERE domain = ? AND is_locked = 0 AND id NOT IN ({$placeholders})")
                     ->execute(array_merge([$domain], $incomingVerIds));
             }
 
             $upsertVerSql = is_mysql()
-                ? 'INSERT INTO obe_versions (id, domain, program_code, name, standard, status, effective, notes, parent_version_id, sort_order)
-                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ? 'INSERT INTO obe_versions (id, domain, program_code, version_year, name, standard, status, is_locked, locked_at, effective, notes, parent_version_id, sort_order)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                    ON DUPLICATE KEY UPDATE
-                     program_code = VALUES(program_code), name = VALUES(name), standard = VALUES(standard),
-                     status = VALUES(status), effective = VALUES(effective), notes = VALUES(notes),
-                     parent_version_id = VALUES(parent_version_id), sort_order = VALUES(sort_order)'
-                : 'INSERT INTO obe_versions (id, domain, program_code, name, standard, status, effective, notes, parent_version_id, sort_order)
-                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                     program_code = VALUES(program_code), version_year = VALUES(version_year), name = VALUES(name), standard = VALUES(standard),
+                     status = VALUES(status), is_locked = VALUES(is_locked), locked_at = VALUES(locked_at),
+                     effective = VALUES(effective), notes = VALUES(notes), parent_version_id = VALUES(parent_version_id), sort_order = VALUES(sort_order)'
+                : 'INSERT INTO obe_versions (id, domain, program_code, version_year, name, standard, status, is_locked, locked_at, effective, notes, parent_version_id, sort_order)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                    ON CONFLICT(id) DO UPDATE SET
-                     program_code = excluded.program_code, name = excluded.name, standard = excluded.standard,
-                     status = excluded.status, effective = excluded.effective, notes = excluded.notes,
-                     parent_version_id = excluded.parent_version_id, sort_order = excluded.sort_order';
+                     program_code = excluded.program_code, version_year = excluded.version_year, name = excluded.name, standard = excluded.standard,
+                     status = excluded.status, is_locked = excluded.is_locked, locked_at = excluded.locked_at,
+                     effective = excluded.effective, notes = excluded.notes, parent_version_id = excluded.parent_version_id, sort_order = excluded.sort_order';
             $insVer = $pdo->prepare($upsertVerSql);
+
+            $lockedVerIds = [];
+            foreach ($pdo->query("SELECT id FROM obe_versions WHERE is_locked = 1")->fetchAll(PDO::FETCH_COLUMN) as $lvid) {
+                $lockedVerIds[$lvid] = true;
+            }
 
             foreach ($body['items'] as $idx => $item) {
                 $id = (string)($item['id'] ?? "{$domain}_{$idx}");
+                if (isset($lockedVerIds[$id])) {
+                    continue; // Locked OBE versions are immutable
+                }
                 $parent = $item['parentMvvId'] ?? $item['parentGaId'] ?? $item['parentPeoId'] ?? $item['parentVersionId'] ?? null;
                 if ($parent && !isset($verIds[$parent])) $parent = null;
                 $prog = isset($item['programCode']) && isset($progCodes[(string)$item['programCode']])
                     ? (string)$item['programCode']
                     : (in_array($domain, ['peo', 'so'], true) ? 'BSCpE' : null);
+                $verYear = isset($item['versionYear']) && is_numeric($item['versionYear'])
+                    ? (int)$item['versionYear']
+                    : (preg_match('/(\d{4})/', $id, $ym) ? (int)$ym[1] : (int)date('Y'));
+                $isLocked = !empty($item['isLocked']) || !empty($item['is_locked']) ? 1 : 0;
+                $lockedAt = $isLocked ? ($item['lockedAt'] ?? date('Y-m-d H:i:s')) : null;
 
                 $insVer->execute([
                     $id,
                     $domain,
                     $prog,
+                    $verYear,
                     (string)($item['name'] ?? $id),
                     $item['standard'] ?? null,
                     (string)($item['status'] ?? 'ACTIVE'),
+                    $isLocked,
+                    $lockedAt,
                     $item['effective'] ?? null,
                     $item['notes'] ?? null,
                     $parent,

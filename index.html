@@ -246,7 +246,7 @@
                           <!-- Versioning History Button (On the same level as Management Homepage) -->
                           <button type="button" id="nav-versioning-history" onclick="navigateView('versioning-history')"
                             class="w-full flex items-center space-x-2 px-2 py-1 text-slate-400 hover:text-white hover:bg-slate-800/40 transition cursor-pointer text-left text-[11px] group">
-                            <span class="font-semibold text-slate-300 group-hover:text-amber-300">Versioning History</span>
+                            <span class="font-semibold text-slate-300 group-hover:text-amber-300">Curriculum Map Versions</span>
                           </button>
 
                           <!-- By Academic Year Section Header -->
@@ -787,12 +787,7 @@
                       </div>
                     </div>
                     <div class="h-0.5 bg-[#FF6B00] w-full"></div>
-                    <div class="flex justify-center -mt-7 relative z-10">
-                      <div class="apc-circle-badge w-14 h-14 rounded-full bg-white p-1.5 shadow-lg border-2 border-[#FF6B00] flex items-center justify-center overflow-hidden">
-                        <img src="assets/exd_soe_logo_crop.png" class="w-full h-full object-contain" alt="APC School of Engineering Emblem" onerror="this.onerror=null; this.src='assets/card_emblem_ref.png';">
-                      </div>
-                    </div>
-                    <div class="p-4 pt-2 text-slate-800 dark:text-slate-200 space-y-3 flex-1 flex flex-col justify-between">
+                    <div class="p-4 pt-4 text-slate-800 dark:text-slate-200 space-y-3 flex-1 flex flex-col justify-between">
                       <div class="space-y-3">
                         <div>
                           <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Executive Director:</label>
@@ -842,15 +837,9 @@
 <div id="homeExdProgramsView" class="hidden space-y-6 font-sans">
               
               <!-- ========================================================================= -->
-              <!-- 1. EXD HEADER: LOGO CONTAINER (LEFT) + PANORAMIC BANNER (RIGHT) -->
+              <!-- 1. EXD HEADER: PANORAMIC BANNER                                            -->
               <!-- ========================================================================= -->
               <div class="flex flex-col md:flex-row items-stretch gap-4">
-                
-                <!-- Left: White Box with Clean Official APC School of Engineering Emblem -->
-                <div id="exdLeftEmblemBox" class="w-full md:w-56 bg-white border border-slate-300 shadow-sm p-3 flex flex-col items-center justify-center text-center shrink-0 min-h-[140px]">
-                  <img src="assets/exd_soe_logo_crop.png" class="max-h-32 max-w-full object-contain" alt="APC School of Engineering" onerror="this.onerror=null; this.src='assets/apc_seal.png';" />
-                </div>
-
                 <!-- Right: High-Tech Geometric Vector Banner & Back Button -->
                 <div id="exdRightBannerBox" class="flex-1 bg-[#0f1b29] border border-slate-700 shadow-sm relative overflow-hidden flex items-center justify-between min-h-[140px] p-0 group">
                   <div class="absolute inset-0 pointer-events-none overflow-hidden">
@@ -930,90 +919,7 @@
 
                 <!-- DISTINCT DEGREE PROGRAM CARDS (Matching media_1789622758918.png & media_1789629033733.png) -->
                 <div id="exdDegreeProgramsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-                  <!-- ─── PROGRAM CARD 1: COMPUTER ENGINEERING (BSCpE) ─── -->
-                  <div onclick="selectProgram('BSCpE', 'homePdProgramView')" class="program-card bg-white dark:bg-[#181D26] border border-slate-300 dark:border-slate-700/80 shadow-md flex flex-col justify-between overflow-hidden relative cursor-pointer hover:border-[#E5A823] hover:shadow-xl hover:-translate-y-1 transition-all duration-200 group">
-                    <!-- Decorative Thematic Top Banner: Circuit Microchip -->
-                    <div class="relative h-28 bg-[#101826] overflow-hidden flex flex-col items-center justify-center text-center p-3">
-                      <svg aria-hidden="true" class="absolute inset-0 w-full h-full object-cover pointer-events-none opacity-50" preserveAspectRatio="none" viewBox="0 0 300 120" fill="none">
-                        <polygon points="0,0 130,0 80,120 0,120" fill="#1b2a47" fill-opacity="0.8"/>
-                        <polygon points="170,0 300,0 300,120 220,120" fill="#16233b" fill-opacity="0.8"/>
-                        <line x1="10" y1="20" x2="90" y2="20" stroke="#38BDF8" stroke-width="1.5"/>
-                        <line x1="90" y1="20" x2="110" y2="40" stroke="#38BDF8" stroke-width="1.5"/>
-                        <circle cx="10" cy="20" r="3" fill="#38BDF8"/>
-                        <circle cx="110" cy="40" r="2.5" fill="#38BDF8"/>
-                        <line x1="60" y1="30" x2="120" y2="30" stroke="#38BDF8" stroke-width="1.5"/>
-                        <line x1="120" y1="30" x2="150" y2="60" stroke="#38BDF8" stroke-width="1.5"/>
-                        <circle cx="60" cy="30" r="3" fill="#38BDF8"/>
-                        <line x1="180" y1="90" x2="240" y2="90" stroke="#FF6B00" stroke-width="1.5"/>
-                        <line x1="240" y1="90" x2="260" y2="70" stroke="#FF6B00" stroke-width="1.5"/>
-                        <line x1="260" y1="70" x2="290" y2="70" stroke="#FF6B00" stroke-width="1.5"/>
-                        <circle cx="240" cy="90" r="3" fill="#FF6B00"/>
-                        <circle cx="290" cy="70" r="2.5" fill="#FF6B00"/>
-                      </svg>
-                      <!-- Vector Microchip Badge -->
-                      <div class="relative z-10 w-9 h-9 rounded border border-cyan-400/50 bg-[#0b1728] flex items-center justify-center text-cyan-300 mb-1 shadow-sm">
-                        <span class="font-mono text-xs font-black">&lt;/&gt;</span>
-                      </div>
-                      <!-- Title Typography -->
-                      <div class="relative z-10 leading-tight">
-                        <span class="block text-[10px] font-black text-slate-200 tracking-widest uppercase drop-shadow-md banner-sub">BACHELOR OF SCIENCE IN</span>
-                        <span class="block text-sm sm:text-base font-black text-[#FF6B00] group-hover:text-amber-300 tracking-wider uppercase drop-shadow-md mt-0.5 transition-colors banner-title">COMPUTER ENGINEERING</span>
-                      </div>
-                    </div>
-                    <!-- Horizontal Colored Separator Stripe -->
-                    <div class="h-0.5 bg-[#FF6B00] w-full"></div>
-
-                    <!-- Inner Body Content -->
-                    <div class="p-4 flex-1 flex flex-col justify-between space-y-4">
-                      <div class="space-y-3">
-                        <!-- Director Block -->
-                        <div>
-                          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Program Director:</label>
-                          <div class="bg-slate-50 dark:bg-[#10151E] border border-slate-200 dark:border-slate-700/70 p-2 text-xs font-medium text-slate-900 dark:text-white">
-                            Program Director
-                          </div>
-                        </div>
-
-                        <!-- Active Curriculums Mini-Table -->
-                        <div>
-                          <div class="flex items-center justify-between mb-1.5">
-                            <label class="text-xs font-bold text-slate-700 dark:text-slate-300">Active Curriculums</label>
-                            <span class="text-[10px] text-amber-600 font-bold uppercase tracking-wider">Click to Manage</span>
-                          </div>
-                          <div class="bg-slate-50 dark:bg-[#10151E] border border-slate-200 dark:border-slate-700/70 p-2 space-y-1.5 font-mono text-[11px]">
-                            <div onclick="selectProgram('BSCpE', 'flowchart', null, 1)" class="flex items-center justify-between text-slate-800 dark:text-slate-200 hover:text-amber-600 dark:hover:text-amber-300 px-1 py-0.5 rounded cursor-pointer transition">
-                              <span>CPE2026 Curriculum</span>
-                              <span class="text-[9px] text-emerald-700 dark:text-emerald-400 font-bold uppercase bg-emerald-50 dark:bg-emerald-950/60 px-1.5 border border-emerald-300 dark:border-emerald-700/60">1st Year</span>
-                            </div>
-                            <div onclick="selectProgram('BSCpE', 'flowchart', null, 2)" class="flex items-center justify-between text-slate-800 dark:text-slate-200 hover:text-amber-600 dark:hover:text-amber-300 px-1 py-0.5 rounded cursor-pointer transition">
-                              <span>CPE2025 Curriculum</span>
-                              <span class="text-[9px] text-emerald-700 dark:text-emerald-400 font-bold uppercase bg-emerald-50 dark:bg-emerald-950/60 px-1.5 border border-emerald-300 dark:border-emerald-700/60">2nd Year</span>
-                            </div>
-                            <div onclick="selectProgram('BSCpE', 'flowchart', null, 3)" class="flex items-center justify-between text-slate-800 dark:text-slate-200 hover:text-amber-600 dark:hover:text-amber-300 px-1 py-0.5 rounded cursor-pointer transition">
-                              <span>CPE2024 Curriculum</span>
-                              <span class="text-[9px] text-emerald-700 dark:text-emerald-400 font-bold uppercase bg-emerald-50 dark:bg-emerald-950/60 px-1.5 border border-emerald-300 dark:border-emerald-700/60">3rd Year</span>
-                            </div>
-                            <div onclick="selectProgram('BSCpE', 'flowchart', null, 4)" class="flex items-center justify-between text-slate-800 dark:text-slate-200 hover:text-amber-600 dark:hover:text-amber-300 px-1 py-0.5 rounded cursor-pointer transition">
-                              <span>CPE2023 Curriculum</span>
-                              <span class="text-[9px] text-emerald-700 dark:text-emerald-400 font-bold uppercase bg-emerald-50 dark:bg-emerald-950/60 px-1.5 border border-emerald-300 dark:border-emerald-700/60">4th Year</span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      <!-- Bottom Actions -->
-                      <div class="space-y-3 pt-2">
-                        <div class="border-t border-slate-200 dark:border-slate-700/60 pt-2 flex items-center justify-end">
-                          <button type="button" onclick="event.stopPropagation(); openEditProgramModal('BSCpE')" class="w-8 h-8 bg-slate-100 dark:bg-[#10151E] hover:bg-amber-100 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700/70 text-slate-700 dark:text-amber-400 hover:text-amber-600 dark:hover:text-white flex items-center justify-center text-xs transition cursor-pointer shadow-xs" title="Edit BSCpE Program &amp; Director">
-                            
-                          </button>
-                        </div>
-                        <div class="h-2 bg-[#FF6B00] w-full -mb-4 -mx-4"></div>
-                      </div>
-                    </div>
-                  </div>
-
+                  <!-- Populated dynamically by renderSchoolOverview() from database -->
                   <!-- ─── EMPTY CARD: ADD DEGREE PROGRAM ─── -->
                   <div onclick="openAddProgramModal(currentSelectedSchool)" class="program-card min-h-[360px] bg-white dark:bg-[#181D26]/60 hover:bg-slate-50 dark:hover:bg-[#181D26] border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-[#E5A823] hover:shadow-xl hover:-translate-y-1 transition-all duration-200 cursor-pointer flex flex-col items-center justify-center p-8 text-center group select-none shadow-md">
                     <div class="w-14 h-14 rounded-full bg-slate-100 dark:bg-[#10151E] border border-slate-300 dark:border-slate-700 group-hover:border-[#E5A823] group-hover:bg-[#E5A823]/10 flex items-center justify-center text-slate-400 group-hover:text-[#E5A823] text-2xl font-light transition mb-3">
@@ -1042,7 +948,7 @@
                     <img src="assets/apc_seal.png" class="w-14 h-14 object-contain mx-auto p-0.5 border border-[#E5A823]" alt="APC Seal">
                     <div class="space-y-0.5">
                       <h4 id="pdHeaderRoleTitle" class="text-[10px] font-black text-slate-500 uppercase tracking-wider">PROGRAM DIRECTOR</h4>
-                      <p id="pdHeaderDirectorName" class="text-xs font-bold text-[#002855] dark:text-sky-300">Program Director</p>
+                      <p id="pdHeaderDirectorName" class="text-xs font-bold text-[#002855] dark:text-sky-300">—</p>
                     </div>
                   </div>
                 </div>
@@ -1091,15 +997,14 @@
                     </div>
                     <div class="space-y-1.5 max-w-3xl">
                       <div class="inline-flex items-center gap-2 px-2.5 py-0.5 bg-black/60 border border-[#FF6B00]/50 text-[#FF6B00] text-[10px] font-mono font-black uppercase tracking-widest shadow-xs">
-                        <span id="pdHeaderSchoolName">SCHOOL OF ENGINEERING</span>
+                        <span id="pdHeaderSchoolName">—</span>
                         <span class="text-[#FF6B00]/60">•</span>
-                        <span id="pdHeaderWorkbenchTag">PROGRAM DIRECTOR WORKBENCH</span>
+                        <span id="pdHeaderWorkbenchTag">ACADEMIC WORKBENCH</span>
                         <span class="text-[#FF6B00]/60">•</span>
-                        <span class="text-orange-200">BSCpE</span>
+                        <span id="pdHeaderProgCode" class="text-orange-200">—</span>
                       </div>
                       <h2 id="pdHeaderProgramTitle" class="text-xl sm:text-2xl font-black tracking-tight uppercase flex items-center gap-2 text-white">
-                        <span>BACHELOR OF SCIENCE IN</span>
-                        <span class="text-[#FF6B00]">COMPUTER ENGINEERING</span>
+                        <span>SELECT A PROGRAM</span>
                       </h2>
                       <div class="h-0.5 w-16 bg-gradient-to-r from-[#FF6B00] to-amber-400"></div>
                       <p id="pdHeaderWorkbenchDesc" class="hidden"></p>
@@ -1309,12 +1214,12 @@
               <span class="text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-100 flex items-center gap-1.5 font-mono">
                 <span>Curriculum Map:</span>
               </span>
-              <span id="curricHomeMapBadge" class="px-2.5 py-1 bg-blue-50 dark:bg-blue-950/60 text-blue-900 dark:text-blue-200 font-mono text-[11px] font-bold border border-blue-300 dark:border-blue-700 shadow-2xs">Curriculum Map 2026 (Latest Version)</span>
-              <span id="curricHomeMapLineage" class="text-xs font-mono text-slate-500 hidden md:inline">(GA 2024 &rarr; PEO 2026 &rarr; SO 2026 &rarr; 74 Courses)</span>
+              <span id="curricHomeMapBadge" class="px-2.5 py-1 bg-blue-50 dark:bg-blue-950/60 text-blue-900 dark:text-blue-200 font-mono text-[11px] font-bold border border-blue-300 dark:border-blue-700 shadow-2xs">—</span>
+              <span id="curricHomeMapLineage" class="text-xs font-mono text-slate-500 hidden md:inline"></span>
             </div>
             <div class="flex items-center gap-2">
-              <button type="button" onclick="navigateView('versioning-history')" class="px-3.5 py-1.5 bg-[#002855] hover:bg-[#001f42] text-[#E5A823] text-xs font-bold border border-[#E5A823]/60 transition flex items-center gap-1.5 cursor-pointer shadow-xs" title="Open Master Versioning History Registry">
-                <span>Versioning History &rarr;</span>
+              <button type="button" onclick="navigateView('versioning-history')" class="px-3.5 py-1.5 bg-[#002855] hover:bg-[#001f42] text-[#E5A823] text-xs font-bold border border-[#E5A823]/60 transition flex items-center gap-1.5 cursor-pointer shadow-xs" title="Open Curriculum Map Versions Registry">
+                <span>Curriculum Map Versions &rarr;</span>
               </button>
               <button type="button" onclick="openCurriculumMapTab()" class="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold border border-slate-300 dark:border-slate-700 transition flex items-center gap-1.5 cursor-pointer shadow-2xs" title="Open Curriculum Map &amp; Hierarchy View">
                 <span>Open Curriculum Map &rarr;</span>
@@ -1328,7 +1233,7 @@
               <div class="text-xs font-black uppercase tracking-widest text-slate-700 dark:text-slate-300 flex items-center gap-2">
                 <span>Curriculum Sequence by Academic Year</span>
               </div>
-              <span id="curricSequenceBatchTag" class="text-[10px] font-mono text-slate-400 uppercase tracking-wider">CPE2026 Curriculum</span>
+              <span id="curricSequenceBatchTag" class="text-[10px] font-mono text-slate-400 uppercase tracking-wider">—</span>
             </div>
           </div>
 
@@ -1598,7 +1503,7 @@
                 <span class="group-hover:-translate-x-0.5 transition-transform">&larr;</span>
                 <span>Back</span>
               </button>
-              <h2 class="text-base md:text-lg font-black tracking-tight text-white">Versioning History</h2>
+              <h2 class="text-base md:text-lg font-black tracking-tight text-white">Curriculum Map Versions</h2>
             </div>
             <div class="flex items-center gap-2 flex-wrap shrink-0">
               <button type="button" onclick="openCreateDomainVersionModal()" class="px-3 py-1.5 bg-[#E5A823] hover:bg-amber-400 text-[#002855] font-black text-xs uppercase tracking-wider transition cursor-pointer shadow-xs border border-amber-500 flex items-center gap-1.5" title="Create a new version of SO, PEO, GA, MVV, or Curriculums">
@@ -1718,26 +1623,29 @@
                 <div class="overflow-x-auto border border-slate-200 dark:border-slate-800 max-h-[440px]">
                   <table class="w-full text-left text-xs text-slate-700 dark:text-slate-300">
                     <thead class="bg-slate-50 dark:bg-[#0E141F] text-slate-700 dark:text-slate-200 font-bold border-b border-slate-200 dark:border-slate-800 sticky top-0 z-20">
-                      <tr>
-                        <th class="py-2 px-3 border-r border-slate-200 dark:border-slate-800 sticky left-0 bg-slate-50 dark:bg-[#0E141F] min-w-[95px]">Code</th>
-                        <th class="py-2 px-3 border-r border-slate-200 dark:border-slate-800 min-w-[200px]">Course Title</th>
-                        <th class="py-2 px-2 text-center border-r border-slate-200 dark:border-slate-800">Units</th>
-                        <th class="py-2 px-2 text-center border-r border-slate-200 dark:border-slate-800">Term</th>
-                        <th class="py-2 px-1 text-center border-r border-slate-200 dark:border-slate-800 w-7">a</th>
-                        <th class="py-2 px-1 text-center border-r border-slate-200 dark:border-slate-800 w-7">b</th>
-                        <th class="py-2 px-1 text-center border-r border-slate-200 dark:border-slate-800 w-7">c</th>
-                        <th class="py-2 px-1 text-center border-r border-slate-200 dark:border-slate-800 w-7">d</th>
-                        <th class="py-2 px-1 text-center border-r border-slate-200 dark:border-slate-800 w-7">e</th>
-                        <th class="py-2 px-1 text-center border-r border-slate-200 dark:border-slate-800 w-7">f</th>
-                        <th class="py-2 px-1 text-center border-r border-slate-200 dark:border-slate-800 w-7">g</th>
-                        <th class="py-2 px-1 text-center border-r border-slate-200 dark:border-slate-800 w-7">h</th>
-                        <th class="py-2 px-1 text-center border-r border-slate-200 dark:border-slate-800 w-7">i</th>
-                        <th class="py-2 px-1 text-center border-r border-slate-200 dark:border-slate-800 w-7">j</th>
-                        <th class="py-2 px-1 text-center border-r border-slate-200 dark:border-slate-800 w-7">k</th>
-                        <th class="py-2 px-1 text-center border-r border-slate-200 dark:border-slate-800 w-7">l</th>
-                        <th class="py-2 px-1 text-center border-r border-slate-200 dark:border-slate-800 w-7">m</th>
-                        <th class="py-2 px-2 text-center border-r border-slate-200 dark:border-slate-800 bg-purple-50/70 dark:bg-purple-950/40 text-purple-900 dark:text-purple-200 font-bold min-w-[70px]">PEOs</th>
-                        <th class="py-2 px-2 text-center bg-amber-50/70 dark:bg-amber-950/40 text-[#002855] dark:text-[#E5A823] font-bold min-w-[80px]">GAs</th>
+                      <tr class="border-b border-slate-200 dark:border-slate-800">
+                        <th rowspan="2" class="py-2 px-3 border-r border-slate-200 dark:border-slate-800 sticky left-0 bg-slate-50 dark:bg-[#0E141F] min-w-[95px]">Code</th>
+                        <th rowspan="2" class="py-2 px-3 border-r border-slate-200 dark:border-slate-800 min-w-[200px]">Course Title</th>
+                        <th rowspan="2" class="py-2 px-2 text-center border-r border-slate-200 dark:border-slate-800">Units</th>
+                        <th rowspan="2" class="py-2 px-2 text-center border-r border-slate-200 dark:border-slate-800">Term</th>
+                        <th colspan="13" class="py-1.5 px-2 text-center border-r border-slate-200 dark:border-slate-800 bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-900 dark:text-indigo-200 font-black uppercase tracking-wider text-[10px]">Student Outcomes (SO)</th>
+                        <th rowspan="2" class="py-2 px-2 text-center border-r border-slate-200 dark:border-slate-800 bg-purple-50/70 dark:bg-purple-950/40 text-purple-900 dark:text-purple-200 font-bold min-w-[70px]">PEOs</th>
+                        <th rowspan="2" class="py-2 px-2 text-center bg-amber-50/70 dark:bg-amber-950/40 text-[#002855] dark:text-[#E5A823] font-bold min-w-[80px]">GAs</th>
+                      </tr>
+                      <tr id="vh-matrix-so-headers">
+                        <th class="py-1.5 px-1 text-center border-r border-slate-200 dark:border-slate-800 min-w-[38px] font-mono text-[10px] text-indigo-800 dark:text-indigo-300" title="SO-a">SO-a</th>
+                        <th class="py-1.5 px-1 text-center border-r border-slate-200 dark:border-slate-800 min-w-[38px] font-mono text-[10px] text-indigo-800 dark:text-indigo-300" title="SO-b">SO-b</th>
+                        <th class="py-1.5 px-1 text-center border-r border-slate-200 dark:border-slate-800 min-w-[38px] font-mono text-[10px] text-indigo-800 dark:text-indigo-300" title="SO-c">SO-c</th>
+                        <th class="py-1.5 px-1 text-center border-r border-slate-200 dark:border-slate-800 min-w-[38px] font-mono text-[10px] text-indigo-800 dark:text-indigo-300" title="SO-d">SO-d</th>
+                        <th class="py-1.5 px-1 text-center border-r border-slate-200 dark:border-slate-800 min-w-[38px] font-mono text-[10px] text-indigo-800 dark:text-indigo-300" title="SO-e">SO-e</th>
+                        <th class="py-1.5 px-1 text-center border-r border-slate-200 dark:border-slate-800 min-w-[38px] font-mono text-[10px] text-indigo-800 dark:text-indigo-300" title="SO-f">SO-f</th>
+                        <th class="py-1.5 px-1 text-center border-r border-slate-200 dark:border-slate-800 min-w-[38px] font-mono text-[10px] text-indigo-800 dark:text-indigo-300" title="SO-g">SO-g</th>
+                        <th class="py-1.5 px-1 text-center border-r border-slate-200 dark:border-slate-800 min-w-[38px] font-mono text-[10px] text-indigo-800 dark:text-indigo-300" title="SO-h">SO-h</th>
+                        <th class="py-1.5 px-1 text-center border-r border-slate-200 dark:border-slate-800 min-w-[38px] font-mono text-[10px] text-indigo-800 dark:text-indigo-300" title="SO-i">SO-i</th>
+                        <th class="py-1.5 px-1 text-center border-r border-slate-200 dark:border-slate-800 min-w-[38px] font-mono text-[10px] text-indigo-800 dark:text-indigo-300" title="SO-j">SO-j</th>
+                        <th class="py-1.5 px-1 text-center border-r border-slate-200 dark:border-slate-800 min-w-[38px] font-mono text-[10px] text-indigo-800 dark:text-indigo-300" title="SO-k">SO-k</th>
+                        <th class="py-1.5 px-1 text-center border-r border-slate-200 dark:border-slate-800 min-w-[38px] font-mono text-[10px] text-indigo-800 dark:text-indigo-300" title="SO-l">SO-l</th>
+                        <th class="py-1.5 px-1 text-center border-r border-slate-200 dark:border-slate-800 min-w-[38px] font-mono text-[10px] text-indigo-800 dark:text-indigo-300" title="SO-m">SO-m</th>
                       </tr>
                     </thead>
                     <tbody id="vh-matrix-table-body" class="divide-y divide-slate-100 dark:divide-slate-800 font-medium">
@@ -1753,13 +1661,13 @@
                   <table class="w-full text-left text-xs text-slate-700 dark:text-slate-300">
                     <thead class="bg-slate-50 dark:bg-[#0E141F] text-slate-800 dark:text-slate-200 font-bold border-b border-slate-200 dark:border-slate-800">
                       <tr>
-                        <th class="py-2 px-3 border-r border-slate-200 dark:border-slate-800 w-16 text-center font-mono">Code</th>
+                        <th class="py-2 px-3 border-r border-slate-200 dark:border-slate-800 w-20 text-center font-mono">Code</th>
                         <th class="py-2 px-3 border-r border-slate-200 dark:border-slate-800 min-w-[240px]">Student Outcome Statement (CHED CMO 92)</th>
-                        <th class="py-2 px-3 border-r border-slate-200 dark:border-slate-800 text-center w-24">PEO 1</th>
-                        <th class="py-2 px-3 border-r border-slate-200 dark:border-slate-800 text-center w-24">PEO 2</th>
-                        <th class="py-2 px-3 border-r border-slate-200 dark:border-slate-800 text-center w-24">PEO 3</th>
-                        <th class="py-2 px-3 border-r border-slate-200 dark:border-slate-800 text-center w-24">PEO 4</th>
-                        <th class="py-2 px-3 text-center w-24">PEO 5</th>
+                        <th class="py-2 px-3 border-r border-slate-200 dark:border-slate-800 text-center w-24 font-mono">PEO-a</th>
+                        <th class="py-2 px-3 border-r border-slate-200 dark:border-slate-800 text-center w-24 font-mono">PEO-b</th>
+                        <th class="py-2 px-3 border-r border-slate-200 dark:border-slate-800 text-center w-24 font-mono">PEO-c</th>
+                        <th class="py-2 px-3 border-r border-slate-200 dark:border-slate-800 text-center w-24 font-mono">PEO-d</th>
+                        <th class="py-2 px-3 text-center w-24 font-mono">PEO-e</th>
                       </tr>
                     </thead>
                     <tbody id="vh-peo-so-table-body" class="divide-y divide-slate-100 dark:divide-slate-800 font-medium">
@@ -1776,15 +1684,15 @@
                     <thead class="bg-slate-50 dark:bg-[#0E141F] text-slate-800 dark:text-slate-200 font-bold border-b border-slate-200 dark:border-slate-800">
                       <tr>
                         <th class="py-2 px-3 border-r border-slate-200 dark:border-slate-800 min-w-[280px]">Program Educational Objectives (PEOs)</th>
-                        <th class="py-2 px-2 border-r border-slate-200 dark:border-slate-800 text-center w-12">GA A</th>
-                        <th class="py-2 px-2 border-r border-slate-200 dark:border-slate-800 text-center w-12">GA B</th>
-                        <th class="py-2 px-2 border-r border-slate-200 dark:border-slate-800 text-center w-12">GA C</th>
-                        <th class="py-2 px-2 border-r border-slate-200 dark:border-slate-800 text-center w-12">GA D</th>
-                        <th class="py-2 px-2 border-r border-slate-200 dark:border-slate-800 text-center w-12">GA E</th>
-                        <th class="py-2 px-2 border-r border-slate-200 dark:border-slate-800 text-center w-12">GA F</th>
-                        <th class="py-2 px-2 border-r border-slate-200 dark:border-slate-800 text-center w-12">GA G</th>
-                        <th class="py-2 px-2 border-r border-slate-200 dark:border-slate-800 text-center w-12">GA H</th>
-                        <th class="py-2 px-2 text-center w-12">GA I</th>
+                        <th class="py-2 px-2 border-r border-slate-200 dark:border-slate-800 text-center w-14 font-mono">GA-a</th>
+                        <th class="py-2 px-2 border-r border-slate-200 dark:border-slate-800 text-center w-14 font-mono">GA-b</th>
+                        <th class="py-2 px-2 border-r border-slate-200 dark:border-slate-800 text-center w-14 font-mono">GA-c</th>
+                        <th class="py-2 px-2 border-r border-slate-200 dark:border-slate-800 text-center w-14 font-mono">GA-d</th>
+                        <th class="py-2 px-2 border-r border-slate-200 dark:border-slate-800 text-center w-14 font-mono">GA-e</th>
+                        <th class="py-2 px-2 border-r border-slate-200 dark:border-slate-800 text-center w-14 font-mono">GA-f</th>
+                        <th class="py-2 px-2 border-r border-slate-200 dark:border-slate-800 text-center w-14 font-mono">GA-g</th>
+                        <th class="py-2 px-2 border-r border-slate-200 dark:border-slate-800 text-center w-14 font-mono">GA-h</th>
+                        <th class="py-2 px-2 text-center w-14 font-mono">GA-i</th>
                       </tr>
                     </thead>
                     <tbody id="vh-peo-ga-table-body" class="divide-y divide-slate-100 dark:divide-slate-800 font-medium">
@@ -2102,9 +2010,9 @@
                   <div>
                     <h3 class="font-black text-slate-900 dark:text-white text-xs flex items-center gap-1.5">
                       <span>Inspecting Batch:</span>
-                      <span id="vh-curric-inspect-title" class="text-purple-600 dark:text-purple-400 font-mono">CPE 2026 (Active Baseline)</span>
+                      <span id="vh-curric-inspect-title" class="text-purple-600 dark:text-purple-400 font-mono">—</span>
                     </h3>
-                    <p class="text-[11px] text-slate-500" id="vh-curric-inspect-subtitle">184.0 units across 12 terms.</p>
+                    <p class="text-[11px] text-slate-500" id="vh-curric-inspect-subtitle">Select a curriculum batch to inspect.</p>
                   </div>
                 </div>
                 <div class="flex items-center gap-2">
@@ -2148,7 +2056,7 @@
           <!-- Back Bar to Historical Editions Catalog -->
           <div class="flex flex-wrap items-center justify-between gap-3 bg-[#002855] text-white p-3.5 border border-slate-700 shadow-sm">
             <div class="flex items-center space-x-3">
-              <button type="button" onclick="navigateView('versioning-history'); if(typeof switchVhDomain==='function') switchVhDomain('archive');" class="px-3.5 py-1.5 bg-[#002855] hover:bg-[#001f42] text-white dark:text-[#E5A823] border border-[#E5A823]/40 font-bold text-xs flex items-center gap-2 transition cursor-pointer shadow-xs group" title="Return to Versioning History Archive">
+              <button type="button" onclick="navigateView('versioning-history'); if(typeof switchVhDomain==='function') switchVhDomain('archive');" class="px-3.5 py-1.5 bg-[#002855] hover:bg-[#001f42] text-white dark:text-[#E5A823] border border-[#E5A823]/40 font-bold text-xs flex items-center gap-2 transition cursor-pointer shadow-xs group" title="Return to Curriculum Map Versions Archive">
                 <span class="group-hover:-translate-x-0.5 transition-transform">&larr;</span>
                 <span>Back to Archive</span>
               </button>
@@ -2168,21 +2076,21 @@
             <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
               <div class="space-y-1">
                 <div class="inline-flex items-center gap-2 px-2.5 py-0.5 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-[10px] font-mono font-bold uppercase tracking-widest">
-                  <span id="pastFlowchartBadge" class="px-2 py-0.5 font-mono font-black text-xs border bg-slate-200 text-slate-800 border-slate-300 dark:bg-slate-700 dark:text-slate-100 dark:border-slate-600">REV 2</span>
+                  <span id="pastFlowchartBadge" class="px-2 py-0.5 font-mono font-black text-xs border bg-slate-200 text-slate-800 border-slate-300 dark:bg-slate-700 dark:text-slate-100 dark:border-slate-600">—</span>
                   <span>&bull;</span>
-                  <span id="pastFlowchartAY">AY 2021–2025</span>
+                  <span id="pastFlowchartAY">—</span>
                   <span>&bull;</span>
-                  <span id="pastFlowchartTerms">12 Trimesters</span>
+                  <span id="pastFlowchartTerms">0 Trimesters</span>
                   <span>&bull;</span>
-                  <span id="pastFlowchartUnits">170.0 u</span>
+                  <span id="pastFlowchartUnits">0.0 u</span>
                   <span>&bull;</span>
-                  <span id="pastFlowchartCoursesCount">72 Subj</span>
+                  <span id="pastFlowchartCoursesCount">0 Subj</span>
                 </div>
                 <h2 class="font-black text-slate-900 dark:text-white text-xl tracking-tight uppercase flex items-center gap-2">
-                  <span id="pastFlowchartTitle">BSCpE Curriculum 2021 Edition</span>
+                  <span id="pastFlowchartTitle">Historical Curriculum Edition</span>
                   <span class="text-[#E5A823]">Flowchart</span>
                 </h2>
-                <p id="pastFlowchartMetaSub" class="text-xs text-slate-500 dark:text-slate-400">OBE Generation 2 Baseline • Archived Official Registrar Flowchart Specification</p>
+                <p id="pastFlowchartMetaSub" class="text-xs text-slate-500 dark:text-slate-400">Archived Official Registrar Flowchart Specification</p>
               </div>
 
               <!-- Top Right Edition Switcher & Quick Navigation -->
@@ -2361,7 +2269,7 @@
                 </button>
                 <div class="flex flex-wrap items-baseline gap-2.5">
                   <h2 class="font-black text-slate-900 dark:text-white text-lg tracking-tight uppercase">Curriculum Flowchart</h2>
-                  <span class="text-[11px] font-mono font-bold text-slate-500 dark:text-slate-400">74 Courses &bull; 184.0 Units</span>
+                  <span id="flowchartSummarySubtitle" class="text-[11px] font-mono font-bold text-slate-500 dark:text-slate-400">0 Courses &bull; 0.0 Units</span>
                 </div>
               </div>
 
@@ -2526,8 +2434,8 @@
                   <span>Back</span>
                 </button>
                 <div>
-                  <h2 class="font-extrabold text-slate-900 dark:text-white text-lg tracking-tight">BSCpE Course Catalog</h2>
-                  <p class="text-xs text-slate-500 dark:text-slate-400">2026 Curriculum Baseline &bull; 74 Courses</p>
+                  <h2 class="font-extrabold text-slate-900 dark:text-white text-lg tracking-tight">Course Catalog</h2>
+                  <p id="catalogSummarySubtitle" class="text-xs text-slate-500 dark:text-slate-400">0 Courses</p>
                 </div>
               </div>
               <div class="flex flex-wrap items-center gap-1.5">
@@ -2689,10 +2597,7 @@
                 <input type="text" id="sheetSearchInput" onkeyup="sheetFilterChange()" placeholder="Filter Code, Title, AY, Prereq..." class="px-3 py-1.5 text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-none focus:outline-none focus:ring-1 focus:ring-[#002855] text-slate-800 dark:text-slate-100 w-48 sm:w-56 placeholder-slate-400">
                 
                 <select id="sheetYearFilter" onchange="sheetFilterChange()" class="px-3 py-1.5 text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-none focus:outline-none text-slate-700 dark:text-slate-200 cursor-pointer font-bold font-mono">
-                  <option value="1"selected>CPE 2026 Curriculum • 74 Courses ▾</option>
-                  <option value="2">CPE 2025 Curriculum • 74 Courses</option>
-                  <option value="3">CPE 2024 Curriculum • 74 Courses</option>
-                  <option value="4">CPE 2023 Curriculum • 74 Courses</option>
+                  <option value="1" selected>Active Edition</option>
                 </select>
 
                 <select id="sheetStandingFilter" onchange="sheetFilterChange()" class="px-3 py-1.5 text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-none focus:outline-none text-slate-700 dark:text-slate-200 cursor-pointer">
@@ -2876,9 +2781,9 @@
                     <span class="text-[10px] font-mono uppercase font-bold text-[#002855] dark:text-[#E5A823]">Curriculum</span>
                     <span class="hidden" id="cardCurricStatus"></span>
                   </div>
-                  <h5 class="font-black text-sm text-slate-900 dark:text-white font-mono" id="cardCurricId">CPE 2026</h5>
-                  <p class="text-xs text-slate-600 dark:text-slate-300 font-semibold" id="cardCurricName">BS Computer Engineering • 184.0 Units</p>
-                  <span class="hidden" id="cardCurricSpan">2026–2030</span>
+                  <h5 class="font-black text-sm text-slate-900 dark:text-white font-mono" id="cardCurricId">—</h5>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 font-semibold" id="cardCurricName">—</p>
+                  <span class="hidden" id="cardCurricSpan"></span>
                 </div>
 
                 <!-- SO Card -->
@@ -3311,34 +3216,6 @@
                 </div>
               </div>
 
-              <!-- Section 4: Graduate Attributes (GA) to Institutional MVV Alignment Matrix -->
-              <div class="p-5 bg-white dark:bg-[#111722] rounded-none border border-slate-200 dark:border-slate-800 shadow-xs space-y-3.5">
-                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
-                  <div class="flex items-center space-x-2.5">
-                    <div class="w-8 h-8 rounded-none bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center text-base"></div>
-                    <div>
-                      <h3 class="font-black text-slate-900 dark:text-white text-sm">Graduate Attributes (GA) to Institutional MVV Alignment (<span id="obe-badge-ga-mvv-matrix" class="text-emerald-700 dark:text-emerald-400">MVV 2025</span>)</h3>
-                      <p class="text-slate-500 dark:text-slate-400 text-[11px]">Maps APC Graduate Attributes directly onto Vision, Mission, Core Values, and School Goal statements</p>
-                    </div>
-                  </div>
-                  <div class="flex items-center gap-2">
-                    <span class="px-2.5 py-1 rounded-none bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 font-mono font-bold text-[10px] border border-amber-300 dark:border-amber-700">Click any cell to toggle alignment</span>
-                    <span class="px-2.5 py-1 rounded-none bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-mono font-bold text-[11px] border border-emerald-200 dark:border-emerald-800">MVV Alignment</span>
-                  </div>
-                </div>
-
-                <div class="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-none shadow-xs">
-                  <table class="w-full text-left text-xs text-slate-700 dark:text-slate-300">
-                    <thead id="gaMvvAlignmentTableHeader" class="bg-slate-50 dark:bg-[#0E141F] text-slate-800 dark:text-slate-200 font-bold border-b border-slate-200 dark:border-slate-800">
-                      <!-- Populated dynamically by renderGaMvvAlignmentTable() -->
-                    </thead>
-                    <tbody id="gaMvvAlignmentTableBody" class="divide-y divide-slate-100 dark:divide-slate-800 font-medium">
-                      <!-- Populated dynamically by renderGaMvvAlignmentTable() -->
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
             </div>
 
           </div>
@@ -3391,8 +3268,8 @@
               <div onclick="openRegistrarDoc(7)" class="bg-white dark:bg-[#131923] p-5 border border-slate-300 dark:border-slate-700 shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-amber-500 hover:shadow-md transition-all group" title="Click to view full Summary of Units breakdown">
                 <div class="min-w-0">
                   <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider group-hover:text-amber-600 transition">Total Credit Units</p>
-                  <h3 id="dashCurricTotalUnits" class="text-lg font-bold text-slate-900 dark:text-white mt-1 whitespace-nowrap tabular-nums group-hover:text-amber-600 transition">184.0 Units</h3>
-                  <p id="dashCurricUnitsMinSub" class="text-xs text-emerald-600 dark:text-emerald-400 font-medium mt-1">Min 166.0 (CHED) &bull; Passed</p>
+                  <h3 id="dashCurricTotalUnits" class="text-lg font-bold text-slate-900 dark:text-white mt-1 whitespace-nowrap tabular-nums group-hover:text-amber-600 transition">0.0 Units</h3>
+                  <p id="dashCurricUnitsMinSub" class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">—</p>
                   <span class="text-[10px] text-amber-600 dark:text-amber-400 font-semibold mt-1 inline-block opacity-0 group-hover:opacity-100 transition">View unit summary &rarr;</span>
                 </div>
                 <div class="w-10 h-10 bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 flex items-center justify-center shrink-0">
@@ -3461,14 +3338,14 @@
                 <div onclick="openIntegratedSpreadsheet('General Education', 'dashboard')" class="bg-slate-50 dark:bg-slate-800/60 p-4 border border-slate-300 dark:border-slate-700 space-y-2 cursor-pointer hover:border-emerald-500 hover:shadow-xs transition group" title="Click to view all General Education courses">
                   <div class="flex justify-between items-center text-xs">
                     <span class="font-bold text-slate-800 dark:text-slate-200 group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition">General Education (GE)</span>
-                    <span id="dashBadgeGE" class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50/70 dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-800/60 px-2 py-0.5">Compliant</span>
+                    <span id="dashBadgeGE" class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-2 py-0.5">—</span>
                   </div>
                   <div class="flex items-baseline space-x-2">
-                    <span id="dashGaugeGE" class="text-2xl font-black text-slate-900 dark:text-white tabular-nums">30</span>
-                    <span id="dashMinGE" class="text-xs text-slate-500 dark:text-slate-400">/ 36 Min Units Required</span>
+                    <span id="dashGaugeGE" class="text-2xl font-black text-slate-900 dark:text-white tabular-nums">0</span>
+                    <span id="dashMinGE" class="text-xs text-slate-500 dark:text-slate-400">/ — Min Units</span>
                   </div>
                   <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 overflow-hidden">
-                    <div id="dashBarGE" class="bg-emerald-500 h-2 transition-all" style="width: 83%;"></div>
+                    <div id="dashBarGE" class="bg-slate-400 h-2 transition-all" style="width: 0%;"></div>
                   </div>
                   <span id="dashHintGE" class="text-[10px] text-slate-500 dark:text-slate-400 group-hover:text-emerald-600 block opacity-0 group-hover:opacity-100 transition-opacity">View GE units in spreadsheet &rarr;</span>
                 </div>
@@ -3476,14 +3353,14 @@
                 <div onclick="openIntegratedSpreadsheet('Basic Engineering and Science', 'dashboard')" class="bg-slate-50 dark:bg-slate-800/60 p-4 border border-slate-300 dark:border-slate-700 space-y-2 cursor-pointer hover:border-emerald-500 hover:shadow-xs transition group" title="Click to view all Basic Engineering &amp; Science courses">
                   <div class="flex justify-between items-center text-xs">
                     <span class="font-bold text-slate-800 dark:text-slate-200 group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition">Basic Engineering &amp; Sciences</span>
-                    <span id="dashBadgeBasic" class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50/70 dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-800/60 px-2 py-0.5">Compliant</span>
+                    <span id="dashBadgeBasic" class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-2 py-0.5">—</span>
                   </div>
                   <div class="flex items-baseline space-x-2">
-                    <span id="dashGaugeBasic" class="text-2xl font-black text-slate-900 dark:text-white tabular-nums">36</span>
-                    <span id="dashMinBasic" class="text-xs text-slate-500 dark:text-slate-400">/ 27 Min Units Required</span>
+                    <span id="dashGaugeBasic" class="text-2xl font-black text-slate-900 dark:text-white tabular-nums">0</span>
+                    <span id="dashMinBasic" class="text-xs text-slate-500 dark:text-slate-400">/ — Min Units</span>
                   </div>
                   <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 overflow-hidden">
-                    <div id="dashBarBasic" class="bg-emerald-500 h-2 transition-all" style="width: 100%;"></div>
+                    <div id="dashBarBasic" class="bg-slate-400 h-2 transition-all" style="width: 0%;"></div>
                   </div>
                   <span id="dashHintBasic" class="text-[10px] text-slate-500 dark:text-slate-400 group-hover:text-emerald-600 block opacity-0 group-hover:opacity-100 transition-opacity">View Basic Eng units in spreadsheet &rarr;</span>
                 </div>
@@ -3491,14 +3368,14 @@
                 <div onclick="openIntegratedSpreadsheet('Allied Courses', 'dashboard')" class="bg-slate-50 dark:bg-slate-800/60 p-4 border border-slate-300 dark:border-slate-700 space-y-2 cursor-pointer hover:border-emerald-500 hover:shadow-xs transition group" title="Click to view all Allied Engineering courses">
                   <div class="flex justify-between items-center text-xs">
                     <span class="font-bold text-slate-800 dark:text-slate-200 group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition">Allied Engineering Courses</span>
-                    <span id="dashBadgeAllied" class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50/70 dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-800/60 px-2 py-0.5">Compliant</span>
+                    <span id="dashBadgeAllied" class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-2 py-0.5">—</span>
                   </div>
                   <div class="flex items-baseline space-x-2">
-                    <span id="dashGaugeAllied" class="text-2xl font-black text-slate-900 dark:text-white tabular-nums">8</span>
-                    <span id="dashMinAllied" class="text-xs text-slate-500 dark:text-slate-400">/ 8 Min Units Required</span>
+                    <span id="dashGaugeAllied" class="text-2xl font-black text-slate-900 dark:text-white tabular-nums">0</span>
+                    <span id="dashMinAllied" class="text-xs text-slate-500 dark:text-slate-400">/ — Min Units</span>
                   </div>
                   <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 overflow-hidden">
-                    <div id="dashBarAllied" class="bg-emerald-500 h-2 transition-all" style="width: 100%;"></div>
+                    <div id="dashBarAllied" class="bg-slate-400 h-2 transition-all" style="width: 0%;"></div>
                   </div>
                   <span id="dashHintAllied" class="text-[10px] text-slate-500 dark:text-slate-400 group-hover:text-emerald-600 block opacity-0 group-hover:opacity-100 transition-opacity">View Allied units in spreadsheet &rarr;</span>
                 </div>
@@ -3506,14 +3383,14 @@
                 <div onclick="openIntegratedSpreadsheet('Professional Courses - Common', 'dashboard')" class="bg-slate-50 dark:bg-slate-800/60 p-4 border border-slate-300 dark:border-slate-700 space-y-2 cursor-pointer hover:border-emerald-500 hover:shadow-xs transition group" title="Click to view all Professional Core courses">
                   <div class="flex justify-between items-center text-xs">
                     <span class="font-bold text-slate-800 dark:text-slate-200 group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition">Professional Core Courses</span>
-                    <span id="dashBadgeCore" class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50/70 dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-800/60 px-2 py-0.5">Compliant</span>
+                    <span id="dashBadgeCore" class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-2 py-0.5">—</span>
                   </div>
                   <div class="flex items-baseline space-x-2">
-                    <span id="dashGaugeCore" class="text-2xl font-black text-slate-900 dark:text-white tabular-nums">81</span>
-                    <span id="dashMinCore" class="text-xs text-slate-500 dark:text-slate-400">/ 72 Min Units Required</span>
+                    <span id="dashGaugeCore" class="text-2xl font-black text-slate-900 dark:text-white tabular-nums">0</span>
+                    <span id="dashMinCore" class="text-xs text-slate-500 dark:text-slate-400">/ — Min Units</span>
                   </div>
                   <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 overflow-hidden">
-                    <div id="dashBarCore" class="bg-emerald-500 h-2 transition-all" style="width: 100%;"></div>
+                    <div id="dashBarCore" class="bg-slate-400 h-2 transition-all" style="width: 0%;"></div>
                   </div>
                   <span id="dashHintCore" class="text-[10px] text-slate-500 dark:text-slate-400 group-hover:text-emerald-600 block opacity-0 group-hover:opacity-100 transition-opacity">View Core units in spreadsheet &rarr;</span>
                 </div>
@@ -3521,14 +3398,14 @@
                 <div onclick="openIntegratedSpreadsheet('Technical Electives', 'dashboard')" class="bg-slate-50 dark:bg-slate-800/60 p-4 border border-slate-300 dark:border-slate-700 space-y-2 cursor-pointer hover:border-emerald-500 hover:shadow-xs transition group" title="Click to view all Technical Electives / Cognates">
                   <div class="flex justify-between items-center text-xs">
                     <span class="font-bold text-slate-800 dark:text-slate-200 group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition">Technical Electives / Cognates</span>
-                    <span id="dashBadgeElective" class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50/70 dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-800/60 px-2 py-0.5">Compliant</span>
+                    <span id="dashBadgeElective" class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-2 py-0.5">—</span>
                   </div>
                   <div class="flex items-baseline space-x-2">
-                    <span id="dashGaugeElective" class="text-2xl font-black text-slate-900 dark:text-white tabular-nums">9</span>
-                    <span id="dashMinElective" class="text-xs text-slate-500 dark:text-slate-400">/ 9 Min Units Required</span>
+                    <span id="dashGaugeElective" class="text-2xl font-black text-slate-900 dark:text-white tabular-nums">0</span>
+                    <span id="dashMinElective" class="text-xs text-slate-500 dark:text-slate-400">/ — Min Units</span>
                   </div>
                   <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 overflow-hidden">
-                    <div id="dashBarElective" class="bg-emerald-500 h-2 transition-all" style="width: 100%;"></div>
+                    <div id="dashBarElective" class="bg-slate-400 h-2 transition-all" style="width: 0%;"></div>
                   </div>
                   <span id="dashHintElective" class="text-[10px] text-slate-500 dark:text-slate-400 group-hover:text-emerald-600 block opacity-0 group-hover:opacity-100 transition-opacity">View Elective units in spreadsheet &rarr;</span>
                 </div>
@@ -3536,13 +3413,13 @@
                 <div onclick="openIntegratedSpreadsheet('all', 'dashboard')" class="bg-[#002855] p-4 text-white space-y-2 border border-slate-800 shadow-sm cursor-pointer hover:border-[#E5A823] hover:shadow-md transition group" title="Click to view complete program curriculum spreadsheet">
                   <div class="flex justify-between items-center text-xs">
                     <span class="font-bold text-[#E5A823] group-hover:underline">Total Program Credits</span>
-                    <span id="dashBadgeTotalUnits" class="text-emerald-400 font-bold text-[11px]">Passed</span>
+                    <span id="dashBadgeTotalUnits" class="text-slate-300 font-bold text-[11px]">—</span>
                   </div>
                   <div class="flex items-baseline space-x-2">
-                    <span id="dashCurricTotalCreditsAudit" class="text-2xl font-black text-white tabular-nums">184.0</span>
-                    <span id="dashMinTotalUnits" class="text-xs text-slate-300">/ 166.0 Min CHED</span>
+                    <span id="dashCurricTotalCreditsAudit" class="text-2xl font-black text-white tabular-nums">0.0</span>
+                    <span id="dashMinTotalUnits" class="text-xs text-slate-300">/ — Min CHED</span>
                   </div>
-                  <div id="dashTotalCreditsSub" class="text-[10.5px] text-slate-300 font-mono">Includes 20 Institutional units</div>
+                  <div id="dashTotalCreditsSub" class="text-[10.5px] text-slate-300 font-mono">Includes 0 Institutional units</div>
                   <span class="text-[10px] text-[#E5A823] block opacity-0 group-hover:opacity-100 transition-opacity">View complete curriculum table &rarr;</span>
                 </div>
               </div>
@@ -3563,7 +3440,7 @@
                 </div>
                 <div class="flex items-center gap-2 text-xs">
                   <span id="dashTermLoadSummary" class="px-2 py-0.5 bg-blue-50 dark:bg-blue-950 text-blue-900 dark:text-blue-200 font-mono font-bold border border-blue-200 dark:border-blue-800">
-                    Grand Total: 184.0 Units
+                    Grand Total: 0.0 Units
                   </span>
                   <button type="button" onclick="openRegistrarDoc(1)" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-bold border border-slate-300 dark:border-slate-600 transition cursor-pointer">
                     View in Flowchart &rarr;
@@ -3589,8 +3466,8 @@
             <!-- Tab 3: Technical Distribution & Comparative Summary -->
             <div id="dashTabContent_distribution" class="hidden space-y-4">
             <div id="dashChedComplianceBanner" class="px-4 py-2.5 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-xs text-emerald-900 dark:text-emerald-200 flex flex-wrap items-center justify-between gap-2">
-              <span class="font-bold">CHED CMO No. 87, s. 2017 Benchmark Audit</span>
-              <span class="font-mono text-[11px]">59 Benchmark Items (166.0 Min Units) &bull; Live DB Aggregation</span>
+              <span class="font-bold">CHED CMO Benchmark Audit</span>
+              <span class="font-mono text-[11px]">Live DB Aggregation</span>
             </div>
             <!-- 2. TECHNICAL VS NON-TECHNICAL DISTRIBUTION & STATUTORY AUDIT (SHEET 7 SUMMARY OF UNITS) -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
@@ -3688,7 +3565,6 @@
                 <div class="flex items-center gap-1.5 bg-slate-50 dark:bg-slate-800/80 px-2.5 py-1.5 border border-slate-300 dark:border-slate-700">
                   <span class="text-[11px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">Curriculum Draft:</span>
                   <select id="delegationDraftSelect" onchange="onDelegationDraftSelectChange(this.value)" class="text-xs font-mono font-bold bg-white dark:bg-slate-900 text-[#002855] dark:text-amber-400 px-2 py-0.5 border border-slate-300 dark:border-slate-700 outline-none cursor-pointer">
-                    <option value="CPE-2027" selected>BSCpE 2027–2031 Draft</option>
                   </select>
                 </div>
                 <button type="button" id="btnQuickAssignAll" onclick="quickAssignAllCourses()" class="px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold shadow-xs transition flex items-center gap-1.5 cursor-pointer" title="Quickly distribute unassigned courses across active faculty">
@@ -3706,7 +3582,7 @@
               <div class="flex items-center justify-between">
                 <h3 class="font-extrabold text-sm text-slate-900 dark:text-white flex items-center gap-2">
                   <span>Faculty SO Mapping Delegations</span>
-                  <span id="delegationSummaryBadge" class="px-2 py-0.5 bg-blue-100 text-blue-900 dark:bg-blue-950 dark:text-blue-300 text-[10px] font-mono font-bold">2 Active</span>
+                  <span id="delegationSummaryBadge" class="px-2 py-0.5 bg-blue-100 text-blue-900 dark:bg-blue-950 dark:text-blue-300 text-[10px] font-mono font-bold">0 Active</span>
                 </h3>
               </div>
 
@@ -4392,126 +4268,10 @@
         <!-- Role / Account Switcher for Direct Role Navigation -->
         <div>
           <label class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-400 mb-2.5">
-            Select Role to Launch Homepage:
+            Dev Role Switcher (Debug Only — Populated from DB):
           </label>
           <div id="loginModalUsersGrid" class="grid grid-cols-1 gap-2.5">
-            
-            <!-- 1. System Administrator -->
-            <button type="button" onclick="switchLoginAccount('admin@apc.edu.ph', 'System Administrator', 'System Administrator', 'SA', 'admin')"
-              class="w-full p-3.5 text-left border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/90 hover:border-[#002855] dark:hover:border-[#E5A823] hover:bg-slate-50 dark:hover:bg-slate-800 transition flex items-center justify-between group cursor-pointer shadow-xs">
-              <span class="flex items-center space-x-3.5">
-                <span class="w-10 h-10 rounded-none bg-rose-900/10 dark:bg-rose-950 border border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300 font-black text-sm flex items-center justify-center shrink-0">
-                  SA
-                </span>
-                <span>
-                  <span class="flex items-center gap-2">
-                    <span class="text-xs font-black text-slate-900 dark:text-white group-hover:text-[#002855] dark:group-hover:text-[#E5A823] transition">System Administrator</span>
-                  </span>
-                  <span class="block text-[11px] text-slate-600 dark:text-slate-400 font-mono">admin@apc.edu.ph</span>
-                  <span class="block text-[10.5px] text-slate-600 dark:text-slate-400 mt-0.5">Homepage: Admin Institutional Overview &bull; All Academic Schools</span>
-                </span>
-              </span>
-              <span class="text-right shrink-0">
-                <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 group-hover:bg-[#002855] group-hover:text-[#E5A823] font-bold text-xs transition flex items-center gap-1.5 shadow-xs">
-                  <span>Enter</span>
-                  <span>&rarr;</span>
-                </span>
-              </span>
-            </button>
-
-            <!-- 2. Executive Director -->
-            <button type="button" onclick="switchLoginAccount('exdirector@apc.edu.ph', 'Executive Director', 'Executive Director', 'ED', 'exd')"
-              class="w-full p-3.5 text-left border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/90 hover:border-[#002855] dark:hover:border-[#E5A823] hover:bg-slate-50 dark:hover:bg-slate-800 transition flex items-center justify-between group cursor-pointer shadow-xs">
-              <span class="flex items-center space-x-3.5">
-                <span class="w-10 h-10 rounded-none bg-emerald-900/10 dark:bg-emerald-950 border border-emerald-300 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 font-black text-sm flex items-center justify-center shrink-0">
-                  ED
-                </span>
-                <span>
-                  <span class="flex items-center gap-2">
-                    <span class="text-xs font-black text-slate-900 dark:text-white group-hover:text-[#002855] dark:group-hover:text-[#E5A823] transition">Executive Director</span>
-                  </span>
-                  <span class="block text-[11px] text-slate-600 dark:text-slate-400 font-mono">exdirector@apc.edu.ph</span>
-                  <span class="block text-[10.5px] text-slate-600 dark:text-slate-400 mt-0.5">Homepage: School of Engineering (SoE) Executive Overview</span>
-                </span>
-              </span>
-              <span class="text-right shrink-0">
-                <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 group-hover:bg-[#002855] group-hover:text-[#E5A823] font-bold text-xs transition flex items-center gap-1.5 shadow-xs">
-                  <span>Enter</span>
-                  <span>&rarr;</span>
-                </span>
-              </span>
-            </button>
-
-            <!-- 3. Program Director -->
-            <button type="button" onclick="switchLoginAccount('programdirector@apc.edu.ph', 'Program Director', 'Program Director (BSCpE)', 'PD', 'pd')"
-              class="w-full p-3.5 text-left border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/90 hover:border-[#002855] dark:hover:border-[#E5A823] hover:bg-slate-50 dark:hover:bg-slate-800 transition flex items-center justify-between group cursor-pointer shadow-xs">
-              <span class="flex items-center space-x-3.5">
-                <span class="w-10 h-10 rounded-none bg-blue-900/10 dark:bg-blue-950 border border-blue-300 dark:border-blue-800 text-blue-700 dark:text-blue-300 font-black text-sm flex items-center justify-center shrink-0">
-                  PD
-                </span>
-                <span>
-                  <span class="flex items-center gap-2">
-                    <span class="text-xs font-black text-slate-900 dark:text-white group-hover:text-[#002855] dark:group-hover:text-[#E5A823] transition">Program Director</span>
-                  </span>
-                  <span class="block text-[11px] text-slate-600 dark:text-slate-400 font-mono">programdirector@apc.edu.ph</span>
-                  <span class="block text-[10.5px] text-slate-600 dark:text-slate-400 mt-0.5">Homepage: BSCpE Program Director Academic Workbench</span>
-                </span>
-              </span>
-              <span class="text-right shrink-0">
-                <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 group-hover:bg-[#002855] group-hover:text-[#E5A823] font-bold text-xs transition flex items-center gap-1.5 shadow-xs">
-                  <span>Enter</span>
-                  <span>&rarr;</span>
-                </span>
-              </span>
-            </button>
-
-            <!-- 4. Faculty Member -->
-            <button type="button" onclick="switchLoginAccount('faculty@apc.edu.ph', 'Faculty Member 1', 'Faculty Member (Hardware &amp; Embedded)', 'FM', 'faculty')"
-              class="w-full p-3.5 text-left border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/90 hover:border-[#002855] dark:hover:border-[#E5A823] hover:bg-slate-50 dark:hover:bg-slate-800 transition flex items-center justify-between group cursor-pointer shadow-xs">
-              <span class="flex items-center space-x-3.5">
-                <span class="w-10 h-10 rounded-none bg-purple-900/10 dark:bg-purple-950 border border-purple-300 dark:border-purple-800 text-purple-700 dark:text-purple-300 font-black text-sm flex items-center justify-center shrink-0">
-                  FM
-                </span>
-                <span>
-                  <span class="flex items-center gap-2">
-                    <span class="text-xs font-black text-slate-900 dark:text-white group-hover:text-[#002855] dark:group-hover:text-[#E5A823] transition">Faculty Member</span>
-                  </span>
-                  <span class="block text-[11px] text-slate-600 dark:text-slate-400 font-mono">faculty@apc.edu.ph</span>
-                  <span class="block text-[10.5px] text-slate-600 dark:text-slate-400 mt-0.5">Homepage: BSCpE Workbench (Scoped Cluster Contributor Permissions)</span>
-                </span>
-              </span>
-              <span class="text-right shrink-0">
-                <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 group-hover:bg-[#002855] group-hover:text-[#E5A823] font-bold text-xs transition flex items-center gap-1.5 shadow-xs">
-                  <span>Enter</span>
-                  <span>&rarr;</span>
-                </span>
-              </span>
-            </button>
-
-            <!-- 5. Student (Strictly Read-Only Viewer) -->
-            <button type="button" onclick="switchLoginAccount('student@apc.edu.ph', 'Student Viewer', 'Student (Read-Only Viewer)', 'ST', 'student')"
-              class="w-full p-3.5 text-left border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/90 hover:border-[#002855] dark:hover:border-[#E5A823] hover:bg-slate-50 dark:hover:bg-slate-800 transition flex items-center justify-between group cursor-pointer shadow-xs">
-              <span class="flex items-center space-x-3.5">
-                <span class="w-10 h-10 rounded-none bg-sky-900/10 dark:bg-sky-950 border border-sky-300 dark:border-sky-800 text-sky-700 dark:text-sky-300 font-black text-sm flex items-center justify-center shrink-0">
-                  ST
-                </span>
-                <span>
-                  <span class="flex items-center gap-2">
-                    <span class="text-xs font-black text-slate-900 dark:text-white group-hover:text-[#002855] dark:group-hover:text-[#E5A823] transition">Student</span>
-                    <span class="px-1.5 py-0.5 text-[9px] font-bold uppercase bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-300 dark:border-sky-800">Viewer Only</span>
-                  </span>
-                  <span class="block text-[11px] text-slate-600 dark:text-slate-400 font-mono">student@apc.edu.ph</span>
-                  <span class="block text-[10.5px] text-slate-600 dark:text-slate-400 mt-0.5">Read-only access to published BSCpE flowchart, prospectus, and curriculum views (SMS/CMS permissions pending)</span>
-                </span>
-              </span>
-              <span class="text-right shrink-0">
-                <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 group-hover:bg-[#002855] group-hover:text-[#E5A823] font-bold text-xs transition flex items-center gap-1.5 shadow-xs">
-                  <span>Enter</span>
-                  <span>&rarr;</span>
-                </span>
-              </span>
-            </button>
-
+            <!-- Populated dynamically by renderLoginModalUsers() from window.__APC_DB__.users -->
           </div>
         </div>
 
@@ -6074,11 +5834,11 @@ Student Outcomes: SO-A, SO-K" class="w-full px-3 py-2 bg-slate-50 border border-
           </div>
         </div>
 
-        <!-- Photos & Graphic Assets (Banner and Logo) -->
+        <!-- Photos & Graphic Assets (Banner) -->
         <div class="border border-slate-300 dark:border-slate-700/80 bg-slate-50 dark:bg-[#10151E] p-3.5 space-y-3">
           <label class="block text-slate-800 dark:text-slate-200 font-bold uppercase tracking-wider">Photos &amp; Graphic Assets</label>
           
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="grid grid-cols-1 gap-3">
             <!-- Banner Image Upload -->
             <div class="space-y-1.5">
               <span class="text-[11px] text-slate-600 dark:text-slate-400 font-medium block">Header Banner Photo:</span>
@@ -6090,19 +5850,6 @@ Student Outcomes: SO-A, SO-K" class="w-full px-3 py-2 bg-slate-50 border border-
                 <button type="button" onclick="clearAddSchoolImage('banner')" class="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 dark:bg-red-950/60 dark:hover:bg-red-900 border border-rose-300 dark:border-red-700/60 text-rose-700 dark:text-red-300 text-xs font-semibold transition cursor-pointer" title="Reset to geometric vector pattern">Reset</button>
               </div>
               <div id="newSchoolBannerPreview" class="text-[11px] text-slate-500 dark:text-slate-400 italic truncate max-w-[220px]">Geometric vector pattern</div>
-            </div>
-
-            <!-- Circular Logo Image Upload -->
-            <div class="space-y-1.5">
-              <span class="text-[11px] text-slate-600 dark:text-slate-400 font-medium block">Center Emblem / Seal:</span>
-              <div class="flex items-center gap-2">
-                <input type="file" id="newSchoolLogoFile" accept="image/*" class="hidden" onchange="handleAddSchoolImageUpload(event, 'logo')" />
-                <button type="button" onclick="document.getElementById('newSchoolLogoFile').click()" class="px-3 py-1.5 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-200 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-2xs">
-                  Upload Emblem
-                </button>
-                <button type="button" onclick="clearAddSchoolImage('logo')" class="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 dark:bg-red-950/60 dark:hover:bg-red-900 border border-rose-300 dark:border-red-700/60 text-rose-700 dark:text-red-300 text-xs font-semibold transition cursor-pointer" title="Reset to APC vector badge">Reset</button>
-              </div>
-              <div id="newSchoolLogoPreview" class="text-[11px] text-slate-500 dark:text-slate-400 italic truncate max-w-[220px]">APC circular vector seal</div>
             </div>
           </div>
         </div>
@@ -6192,19 +5939,6 @@ Student Outcomes: SO-A, SO-K" class="w-full px-3 py-2 bg-slate-50 border border-
                 <button type="button" onclick="clearModalImage('banner')" class="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 dark:bg-red-950/60 dark:hover:bg-red-900 border border-rose-300 dark:border-red-700/60 text-rose-700 dark:text-red-300 text-xs font-semibold transition cursor-pointer" title="Reset to geometric vector pattern">Reset</button>
               </div>
               <div id="editSchoolBannerPreview" class="text-[11px] text-slate-500 dark:text-slate-400 italic truncate max-w-[220px]">Geometric vector pattern</div>
-            </div>
-
-            <!-- Circular Logo Image Upload -->
-            <div class="space-y-1.5">
-              <span class="text-[11px] text-slate-600 dark:text-slate-400 font-medium block">Center Emblem / Seal:</span>
-              <div class="flex items-center gap-2">
-                <input type="file" id="editSchoolLogoFile" accept="image/*" class="hidden" onchange="handleModalImageUpload(event, 'logo')" />
-                <button type="button" onclick="document.getElementById('editSchoolLogoFile').click()" class="px-3 py-1.5 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-200 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-2xs">
-                  Upload Emblem
-                </button>
-                <button type="button" onclick="clearModalImage('logo')" class="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 dark:bg-red-950/60 dark:hover:bg-red-900 border border-rose-300 dark:border-red-700/60 text-rose-700 dark:text-red-300 text-xs font-semibold transition cursor-pointer" title="Reset to APC vector badge">Reset</button>
-              </div>
-              <div id="editSchoolLogoPreview" class="text-[11px] text-slate-500 dark:text-slate-400 italic truncate max-w-[220px]">APC circular vector seal</div>
             </div>
           </div>
         </div>

@@ -1253,6 +1253,11 @@
       if (main) main.scrollTop = 0;
 
       const school = ACADEMIC_SCHOOLS_DATA.find(s => s.id.toLowerCase() === normKey) || ACADEMIC_SCHOOLS_DATA[0];
+      if (!school) {
+        const grid = document.getElementById('exdDegreeProgramsGrid');
+        if (grid) grid.innerHTML = '<div class="col-span-full p-6 text-center text-xs text-slate-500 border border-dashed border-slate-300 dark:border-slate-700">No academic school data loaded (database disconnected).</div>';
+        return;
+      }
       const schoolName = `${school.bannerTitle || 'SCHOOL OF'} ${school.name}`;
       const schoolColor = school.color || '#FF6B00';
 
@@ -1267,29 +1272,6 @@
         schoolId: normKey,
         pathText: `Schools > ${school.name} > EXD`
       });
-
-      // Left Box Emblem
-      const leftEmblem = document.getElementById('exdLeftEmblemBox');
-      if (leftEmblem) {
-        if (normKey === 'soe') {
-          leftEmblem.innerHTML = `<img src="assets/exd_soe_logo_crop.png" class="max-h-32 max-w-full object-contain" alt="APC School of Engineering" onerror="this.onerror=null; this.src='assets/apc_seal.png';" />`;
-        } else {
-          leftEmblem.innerHTML = `
-            <div class="relative flex flex-col items-center justify-center p-2">
-              <div class="w-14 h-14 rounded-full bg-white p-1 shadow-md border-2" style="border-color: ${schoolColor};">
-                <div class="w-full h-full rounded-full flex items-center justify-center text-white text-xl font-bold shadow-inner" style="background: ${schoolColor};">
-                  ${school.bannerIcon || ''}
-                </div>
-              </div>
-              <div class="bg-[#10151E] text-white px-3 py-1 mt-2 text-center border" style="border-color: ${schoolColor};">
-                <div class="text-[11px] font-black leading-tight tracking-wider uppercase text-slate-300">ASIA PACIFIC COLLEGE</div>
-              </div>
-              <div class="text-[10px] font-black tracking-wider uppercase mt-1 text-slate-900">
-                ${school.bannerTitle || 'SCHOOL OF'} <span style="color: ${schoolColor};">${school.name}</span>
-              </div>
-            </div>`;
-        }
-      }
 
       // Panoramic Banner: Clean Geometric SVG Vector Theme (Zero Photo Banners)
       // ── "All Academic Schools"button: only rendered for admin (Tier 4) ──────
@@ -1416,8 +1398,8 @@
 
               <div class="p-4 pt-0 space-y-3">
                 <div class="pt-2 border-t border-slate-200 dark:border-slate-700/60 flex items-center justify-end">
-                  <button type="button" onclick="event.stopPropagation(); (typeof openEditProgramModal === 'function' ? openEditProgramModal('${prog.code}') : showToast('Edit ${prog.code} Program Director'))" class="w-8 h-8 bg-slate-100 dark:bg-[#10151E] hover:bg-amber-100 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700/70 text-slate-700 dark:text-amber-400 hover:text-amber-600 dark:hover:text-white flex items-center justify-center text-xs transition cursor-pointer shadow-xs" title="Edit ${prog.code} Program &amp; Director">
-                    
+                  <button type="button" onclick="event.stopPropagation(); (typeof openEditProgramModal === 'function' ? openEditProgramModal('${prog.code}') : showToast('Edit ${prog.code} Program Director'))" class="w-8 h-8 bg-slate-100 dark:bg-[#10151E] hover:bg-amber-100 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700/70 text-slate-700 dark:text-amber-400 hover:text-amber-600 dark:hover:text-white flex items-center justify-center text-xs transition cursor-pointer shadow-xs" title="Edit ${prog.code} Program &amp; Director" aria-label="Edit ${prog.code}">
+                    <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
                   </button>
                 </div>
                 <div class="h-2 w-full -mb-4 -mx-4" style="background-color: ${banner.accentColor};"></div>
@@ -1819,13 +1801,14 @@
         ? rawDirector.trim()
         : 'Program Director';
 
+      const activeUser = (typeof window.currentUserName === 'string' && window.currentUserName.trim()) ? window.currentUserName.trim() : 'Faculty Member';
       const pdRoleTitle = document.getElementById('pdHeaderRoleTitle');
       const pdDirName = document.getElementById('pdHeaderDirectorName');
       if (pdRoleTitle) pdRoleTitle.innerText = isStudent ? 'STUDENT VIEWER' : (isFaculty ? 'FACULTY MEMBER' : 'PROGRAM DIRECTOR');
-      if (pdDirName) pdDirName.innerText = isStudent ? 'Student (Read-Only)' : (isFaculty ? 'Faculty Member 1' : cleanDirector);
+      if (pdDirName) pdDirName.innerText = isStudent ? 'Student (Read-Only)' : (isFaculty ? activeUser : cleanDirector);
 
       const cDirName = document.getElementById('curricHomeDirectorName');
-      if (cDirName) cDirName.innerText = isStudent ? 'Student (Read-Only)' : (isFaculty ? 'Faculty Member 1' : cleanDirector);
+      if (cDirName) cDirName.innerText = isStudent ? 'Student (Read-Only)' : (isFaculty ? activeUser : cleanDirector);
 
       const pdSchoolName = document.getElementById('pdHeaderSchoolName');
       if (pdSchoolName) pdSchoolName.innerText = (progInfo.schoolName || 'SCHOOL OF ENGINEERING').toUpperCase();
@@ -2695,7 +2678,10 @@
       if (!grid) return;
       const users = ((window.__APC_DB__ && Array.isArray(window.__APC_DB__.users)) ? window.__APC_DB__.users : [])
         .filter(u => u.roleId !== 'system' && u.isActive !== false);
-      if (users.length === 0) return;
+      if (users.length === 0) {
+        grid.innerHTML = '<div class="p-4 text-center text-xs text-slate-500 dark:text-slate-400 border border-dashed border-slate-300 dark:border-slate-700">Database disconnected — no user accounts loaded.</div>';
+        return;
+      }
 
       const roleStyle = (roleId) => {
         switch (roleId) {
@@ -4073,10 +4059,15 @@ CYBSEC1\tApplied Industrial Cybersecurity\t4\t1\t3\t0\t3.0\tTechnical Electives\
     function renderDashboardComparativeSummary(courses, edCode) {
       const tbody = document.getElementById('dashCompSummaryTbody');
       if (!tbody) return;
-      const benchmarks = (window.__APC_DB__ && Array.isArray(window.__APC_DB__.chedBenchmarks)) ? window.__APC_DB__.chedBenchmarks : [];
-      const chedLec = benchmarks.reduce((s, b) => s + (parseFloat(b.minLecHours) || 0), 0) || 142;
-      const chedLab = benchmarks.reduce((s, b) => s + (parseFloat(b.minLabHours) || 0), 0) || 312;
-      const chedUnits = benchmarks.reduce((s, b) => s + (parseFloat(b.minCreditUnits) || 0), 0) || 166;
+      const editions = (window.__APC_DB__ && Array.isArray(window.__APC_DB__.curriculumEditions)) ? window.__APC_DB__.curriculumEditions : [];
+      const edMeta = editions.find(e => e.code === edCode) || null;
+      const progCode = (edMeta && (edMeta.programCode || edMeta.program_code)) || null;
+      const allBenchmarks = (window.__APC_DB__ && Array.isArray(window.__APC_DB__.chedBenchmarks)) ? window.__APC_DB__.chedBenchmarks : [];
+      const benchmarks = progCode ? allBenchmarks.filter(b => b.programCode === progCode) : allBenchmarks;
+      const hasBenchmarks = benchmarks.length > 0;
+      const chedLec = benchmarks.reduce((s, b) => s + (parseFloat(b.minLecHours) || 0), 0);
+      const chedLab = benchmarks.reduce((s, b) => s + (parseFloat(b.minLabHours) || 0), 0);
+      const chedUnits = benchmarks.reduce((s, b) => s + (parseFloat(b.minCreditUnits) || 0), 0);
 
       const histCourses = (window.__APC_DB__ && window.__APC_DB__.pastEditionsData && window.__APC_DB__.pastEditionsData['BSCpE-2018']) || [];
       const sumCols = (list) => list.reduce((acc, c) => {
@@ -4093,29 +4084,29 @@ CYBSEC1\tApplied Industrial Cybersecurity\t4\t1\t3\t0\t3.0\tTechnical Electives\
 
       tbody.innerHTML = `
         <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/60">
-          <td class="p-2 text-left font-sans font-bold">CHED CMO No. 87 / 92 Standard</td>
-          <td class="p-2">${fmt(chedLec)}</td>
-          <td class="p-2">${fmt(chedLab)}</td>
-          <td class="p-2 font-black text-blue-700 dark:text-blue-400 text-sm">${chedUnits.toFixed(1)}</td>
+          <td class="p-2 text-left font-sans font-bold">${hasBenchmarks ? (benchmarks[0].cmoReference || 'CHED CMO Standard') : 'No CHED CMO configured'}</td>
+          <td class="p-2">${hasBenchmarks ? fmt(chedLec) : '—'}</td>
+          <td class="p-2">${hasBenchmarks ? fmt(chedLab) : '—'}</td>
+          <td class="p-2 font-black text-blue-700 dark:text-blue-400 text-sm">${hasBenchmarks ? chedUnits.toFixed(1) : '—'}</td>
         </tr>
         ${histCourses.length > 0 ? `
         <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/60">
-          <td class="p-2 text-left font-sans font-bold">Historical BSCpE Baseline (2018)</td>
+          <td class="p-2 text-left font-sans font-bold">Historical Baseline (2018)</td>
           <td class="p-2">${fmt(histSum.lec)}</td>
           <td class="p-2">${fmt(histSum.lab)}</td>
           <td class="p-2 font-black text-slate-600 dark:text-slate-400 text-sm">${histSum.units.toFixed(1)}</td>
         </tr>` : ''}
         <tr class="bg-amber-50/80 dark:bg-amber-950/30 hover:bg-amber-100/80">
-          <td class="p-2 text-left font-sans font-black text-slate-900 dark:text-white">Active APC BSCpE (${edCode})</td>
+          <td class="p-2 text-left font-sans font-black text-slate-900 dark:text-white">Active Curriculum (${edCode || '—'})</td>
           <td class="p-2 font-bold text-slate-900 dark:text-white">${fmt(actSum.lec)}</td>
           <td class="p-2 font-bold text-slate-900 dark:text-white">${fmt(actSum.lab)}</td>
           <td class="p-2 font-black text-[#002855] dark:text-amber-400 text-base">${actSum.units.toFixed(1)}</td>
         </tr>
         <tr class="bg-emerald-50/70 dark:bg-emerald-950/30">
           <td class="p-2 text-left font-sans font-bold text-emerald-800 dark:text-emerald-300">Institutional Net Variance vs. CHED</td>
-          <td class="p-2 font-bold text-emerald-700 dark:text-emerald-400">${delta(actSum.lec - chedLec)}</td>
-          <td class="p-2 font-bold text-emerald-700 dark:text-emerald-400">${delta(actSum.lab - chedLab)}</td>
-          <td class="p-2 font-black text-emerald-700 dark:text-emerald-400 text-sm">${delta(actSum.units - chedUnits)}</td>
+          <td class="p-2 font-bold text-emerald-700 dark:text-emerald-400">${hasBenchmarks ? delta(actSum.lec - chedLec) : '—'}</td>
+          <td class="p-2 font-bold text-emerald-700 dark:text-emerald-400">${hasBenchmarks ? delta(actSum.lab - chedLab) : '—'}</td>
+          <td class="p-2 font-black text-emerald-700 dark:text-emerald-400 text-sm">${hasBenchmarks ? delta(actSum.units - chedUnits) : '—'}</td>
         </tr>
       `;
     }
@@ -4144,15 +4135,28 @@ CYBSEC1\tApplied Industrial Cybersecurity\t4\t1\t3\t0\t3.0\tTechnical Electives\
       const fmt = (v) => Number.isInteger(v) ? String(v) : v.toFixed(1);
       const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
 
-      // CHED Benchmark total min
-      const benchmarks = (window.__APC_DB__ && Array.isArray(window.__APC_DB__.chedBenchmarks)) ? window.__APC_DB__.chedBenchmarks : [];
-      const totalChedMin = benchmarks.reduce((s, b) => s + (parseFloat(b.minCreditUnits) || 0), 0) || 166;
-      setTxt('dashCurricUnitsMinSub', `Min ${totalChedMin.toFixed(1)} (CHED) • ${grandTotal >= totalChedMin ? 'Passed' : 'Below Min'}`);
-      setTxt('dashMinTotalUnits', `/ ${totalChedMin.toFixed(1)} Min CHED`);
-      const badgeTotEl = document.getElementById('dashBadgeTotalUnits');
-      if (badgeTotEl) {
-        badgeTotEl.textContent = grandTotal >= totalChedMin ? 'Passed' : 'Below Min';
-        badgeTotEl.className = grandTotal >= totalChedMin ? 'text-emerald-400 font-bold text-[11px]' : 'text-amber-400 font-bold text-[11px]';
+      // CHED Benchmark total min (per-program; no hardcoded BSCpE 166 fallback)
+      const progCode = (edMeta && (edMeta.programCode || edMeta.program_code)) || null;
+      const allBenchmarks = (window.__APC_DB__ && Array.isArray(window.__APC_DB__.chedBenchmarks)) ? window.__APC_DB__.chedBenchmarks : [];
+      const benchmarks = progCode ? allBenchmarks.filter(b => b.programCode === progCode) : allBenchmarks;
+      const hasChedBenchmarks = benchmarks.length > 0;
+      const totalChedMin = benchmarks.reduce((s, b) => s + (parseFloat(b.minCreditUnits) || 0), 0);
+      if (hasChedBenchmarks) {
+        setTxt('dashCurricUnitsMinSub', `Min ${totalChedMin.toFixed(1)} (CHED) • ${grandTotal >= totalChedMin ? 'Passed' : 'Below Min'}`);
+        setTxt('dashMinTotalUnits', `/ ${totalChedMin.toFixed(1)} Min CHED`);
+        const badgeTotEl = document.getElementById('dashBadgeTotalUnits');
+        if (badgeTotEl) {
+          badgeTotEl.textContent = grandTotal >= totalChedMin ? 'Passed' : 'Below Min';
+          badgeTotEl.className = grandTotal >= totalChedMin ? 'text-emerald-400 font-bold text-[11px]' : 'text-amber-400 font-bold text-[11px]';
+        }
+      } else {
+        setTxt('dashCurricUnitsMinSub', 'No CHED CMO configured');
+        setTxt('dashMinTotalUnits', '/ — Min CHED');
+        const badgeTotEl = document.getElementById('dashBadgeTotalUnits');
+        if (badgeTotEl) {
+          badgeTotEl.textContent = 'No CMO';
+          badgeTotEl.className = 'text-slate-300 font-bold text-[11px]';
+        }
       }
 
       // Live SO Coverage KPI
@@ -4186,49 +4190,64 @@ CYBSEC1\tApplied Industrial Cybersecurity\t4\t1\t3\t0\t3.0\tTechnical Electives\
           : 'text-xs text-amber-600 dark:text-amber-400 font-bold mt-1';
       }
 
-      // Category unit sums + DB minUnits
-      if (singleCohortCourses.length > 0) {
-        const catsDb = (window.__APC_DB__ && Array.isArray(window.__APC_DB__.categories)) ? window.__APC_DB__.categories : [];
-        const minFor = (catId, fallback) => {
-          const found = catsDb.find(ct => ct.id === catId);
-          return (found && found.minUnits !== undefined && found.minUnits !== null) ? parseFloat(found.minUnits) : fallback;
-        };
-        const sumBy = (pred) => singleCohortCourses.filter(pred).reduce((acc, c) => acc + (parseFloat(c.units) || 0), 0);
-        const catOf = (c) => String(c.category || c.group || '').toLowerCase();
-        const ge = sumBy(c => catOf(c).includes('general ed') || catOf(c).includes('gen ed'));
-        const basic = sumBy(c => catOf(c).includes('basic eng'));
-        const allied = sumBy(c => catOf(c).includes('allied'));
-        const core = sumBy(c => catOf(c).includes('professional'));
-        const elec = sumBy(c => catOf(c).includes('elective') || catOf(c).includes('cognate'));
-        const inst = sumBy(c => catOf(c).includes('institutional'));
+      // Category unit sums + CHED CMO per-program minimums (no hardcoded BSCpE fallbacks)
+      const chedMinsMap = (window.__APC_DB__ && window.__APC_DB__.chedCategoryMinimums && progCode && window.__APC_DB__.chedCategoryMinimums[progCode]) || null;
+      const minFor = (catId) => {
+        if (chedMinsMap && chedMinsMap[catId] !== undefined && chedMinsMap[catId] !== null) {
+          return parseFloat(chedMinsMap[catId]);
+        }
+        return null;
+      };
+      const sumBy = (pred) => singleCohortCourses.filter(pred).reduce((acc, c) => acc + (parseFloat(c.units) || 0), 0);
+      const catOf = (c) => String(c.category || c.group || '').toLowerCase();
+      const ge = sumBy(c => catOf(c).includes('general ed') || catOf(c).includes('gen ed'));
+      const basic = sumBy(c => catOf(c).includes('basic eng'));
+      const allied = sumBy(c => catOf(c).includes('allied'));
+      const core = sumBy(c => catOf(c).includes('professional'));
+      const elec = sumBy(c => catOf(c).includes('elective') || catOf(c).includes('cognate'));
+      const inst = sumBy(c => catOf(c).includes('institutional'));
 
-        const updateGauge = (key, val, minReq, label) => {
-          setTxt(`dashGauge${key}`, fmt(val));
-          setTxt(`dashMin${key}`, `/ ${fmt(minReq)} Min Units Required`);
+      const updateGauge = (key, val, minReq, label) => {
+        setTxt(`dashGauge${key}`, fmt(val));
+        if (minReq === null) {
+          setTxt(`dashMin${key}`, '/ — Min Units (No CMO)');
           setTxt(`dashHint${key}`, `View ${fmt(val)} ${label} units in spreadsheet \u2192`);
-          const pct = minReq > 0 ? Math.min(100, Math.round((val / minReq) * 100)) : 100;
-          const ok = val >= minReq;
           const badge = document.getElementById(`dashBadge${key}`);
           if (badge) {
-            badge.textContent = ok ? 'Compliant' : `Below Min (-${fmt(minReq - val)})`;
-            badge.className = ok
-              ? 'text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50/70 dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-800/60 px-2 py-0.5'
-              : 'text-[11px] font-semibold text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-700 px-2 py-0.5';
+            badge.textContent = 'No CMO';
+            badge.className = 'text-[11px] font-semibold text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-2 py-0.5';
           }
           const bar = document.getElementById(`dashBar${key}`);
           if (bar) {
-            bar.style.width = `${pct}%`;
-            bar.className = ok ? 'bg-emerald-500 h-2 transition-all' : 'bg-amber-500 h-2 transition-all';
+            bar.style.width = '0%';
+            bar.className = 'bg-slate-400 h-2 transition-all';
           }
-        };
+          return;
+        }
+        setTxt(`dashMin${key}`, `/ ${fmt(minReq)} Min Units Required`);
+        setTxt(`dashHint${key}`, `View ${fmt(val)} ${label} units in spreadsheet \u2192`);
+        const pct = minReq > 0 ? Math.min(100, Math.round((val / minReq) * 100)) : 100;
+        const ok = val >= minReq;
+        const badge = document.getElementById(`dashBadge${key}`);
+        if (badge) {
+          badge.textContent = ok ? 'Compliant' : `Below Min (-${fmt(minReq - val)})`;
+          badge.className = ok
+            ? 'text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50/70 dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-800/60 px-2 py-0.5'
+            : 'text-[11px] font-semibold text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-700 px-2 py-0.5';
+        }
+        const bar = document.getElementById(`dashBar${key}`);
+        if (bar) {
+          bar.style.width = `${pct}%`;
+          bar.className = ok ? 'bg-emerald-500 h-2 transition-all' : 'bg-amber-500 h-2 transition-all';
+        }
+      };
 
-        updateGauge('GE', ge, minFor('cat-gened', 36), 'GE');
-        updateGauge('Basic', basic, minFor('cat-eng', 27), 'Basic Eng');
-        updateGauge('Allied', allied, minFor('cat-allied', 8), 'Allied');
-        updateGauge('Core', core, minFor('cat-core', 72), 'Core');
-        updateGauge('Elective', elec, minFor('cat-elec', 9), 'Elective');
-        setTxt('dashTotalCreditsSub', `Includes ${fmt(inst)} Institutional units`);
-      }
+      updateGauge('GE', ge, minFor('cat-gened'), 'GE');
+      updateGauge('Basic', basic, minFor('cat-eng'), 'Basic Eng');
+      updateGauge('Allied', allied, minFor('cat-allied'), 'Allied');
+      updateGauge('Core', core, minFor('cat-core'), 'Core');
+      updateGauge('Elective', elec, minFor('cat-elec'), 'Elective');
+      setTxt('dashTotalCreditsSub', `Includes ${fmt(inst)} Institutional units`);
 
       if (elName) elName.innerText = edName;
       if (elStatus) elStatus.innerHTML = statusBadge;
@@ -4406,7 +4425,7 @@ CYBSEC1\tApplied Industrial Cybersecurity\t4\t1\t3\t0\t3.0\tTechnical Electives\
       if (topPill) {
         if (viewId === 'home') topPill.innerText = 'Schools';
         else if (viewId === 'curriculum-home') topPill.innerText = 'Schools > SoE > BSCpE > Curriculum Management';
-        else if (viewId === 'versioning-history') topPill.innerText = 'Schools > SoE > BSCpE > Versioning History';
+        else if (viewId === 'versioning-history') topPill.innerText = 'Schools > SoE > BSCpE > Curriculum Map Versions';
         else if (viewId === 'past-curriculums') topPill.innerText = 'Schools > SoE > BSCpE > Historical Editions Archive';
         else if (viewId === 'past-flowchart') topPill.innerText = 'Schools > SoE > BSCpE > Historical Flowchart';
         else if (viewId === 'flowchart') topPill.innerText = 'Schools > SoE > BSCpE > Flowchart';
@@ -9978,13 +9997,18 @@ ${worksheetsXml}
 
     window.savePeoSoLinks = function(links) {
       const { soVersionId, peoVersionId } = window.getActiveObeMapVersions();
+      const activeMap = (window.CURRICULUM_MAPS || []).find(m => m.id === window.currentActiveCurriculumMap)
+        || (window.CURRICULUM_MAPS || []).find(m => m.soVersionId === soVersionId && m.peoVersionId === peoVersionId)
+        || null;
+      const curriculumMapId = activeMap ? activeMap.id : null;
       if (window.__APC_DB__) {
         const existing = Array.isArray(window.__APC_DB__.soPeoMappings) ? window.__APC_DB__.soPeoMappings : [];
-        const kept = existing.filter(m => !(m.soVersionId === soVersionId && m.peoVersionId === peoVersionId));
+        const kept = existing.filter(m => curriculumMapId ? m.curriculumMapId !== curriculumMapId : !(m.soVersionId === soVersionId && m.peoVersionId === peoVersionId));
         Object.entries(links || {}).forEach(([sk, peoKeys]) => {
           if (!Array.isArray(peoKeys)) return;
           peoKeys.forEach(pk => {
             kept.push({
+              curriculumMapId,
               soId: `${soVersionId}:${sk}`,
               soVersionId,
               soKey: sk,
@@ -9998,7 +10022,7 @@ ${worksheetsXml}
         window.__APC_DB__.soPeoMappings = kept;
       }
       if (window.APC_DB && typeof window.APC_DB.saveObeLinks === 'function') {
-        window.APC_DB.saveObeLinks({ soVersionId, peoVersionId, soPeoLinks: links });
+        window.APC_DB.saveObeLinks({ curriculumMapId, soVersionId, peoVersionId, soPeoLinks: links });
       }
     };
 
@@ -10019,13 +10043,18 @@ ${worksheetsXml}
 
     window.savePeoGaLinks = function(links) {
       const { peoVersionId, gaVersionId } = window.getActiveObeMapVersions();
+      const activeMap = (window.CURRICULUM_MAPS || []).find(m => m.id === window.currentActiveCurriculumMap)
+        || (window.CURRICULUM_MAPS || []).find(m => m.peoVersionId === peoVersionId && m.gaVersionId === gaVersionId)
+        || null;
+      const curriculumMapId = activeMap ? activeMap.id : null;
       if (window.__APC_DB__) {
         const existing = Array.isArray(window.__APC_DB__.peoGaMappings) ? window.__APC_DB__.peoGaMappings : [];
-        const kept = existing.filter(m => !(m.peoVersionId === peoVersionId && m.gaVersionId === gaVersionId));
+        const kept = existing.filter(m => curriculumMapId ? m.curriculumMapId !== curriculumMapId : !(m.peoVersionId === peoVersionId && m.gaVersionId === gaVersionId));
         Object.entries(links || {}).forEach(([pk, gaKeys]) => {
           if (!Array.isArray(gaKeys)) return;
           gaKeys.forEach(gk => {
             kept.push({
+              curriculumMapId,
               peoId: `${peoVersionId}:${pk}`,
               peoVersionId,
               peoKey: Number.isInteger(Number(pk)) ? Number(pk) : pk,
@@ -10039,48 +10068,7 @@ ${worksheetsXml}
         window.__APC_DB__.peoGaMappings = kept;
       }
       if (window.APC_DB && typeof window.APC_DB.saveObeLinks === 'function') {
-        window.APC_DB.saveObeLinks({ peoVersionId, gaVersionId, peoGaLinks: links });
-      }
-    };
-
-    window.getGaMvvLinks = function() {
-      const { gaVersionId, mvvVersionId } = window.getActiveObeMapVersions();
-      const rows = (window.__APC_DB__ && Array.isArray(window.__APC_DB__.gaMvvMappings)) ? window.__APC_DB__.gaMvvMappings : [];
-      const out = {};
-      rows.forEach(m => {
-        if (m.gaVersionId === gaVersionId && m.mvvVersionId === mvvVersionId) {
-          const gk = String(m.gaKey);
-          if (!out[gk]) out[gk] = [];
-          const sk = String(m.statementKey);
-          if (!out[gk].includes(sk)) out[gk].push(sk);
-        }
-      });
-      return out;
-    };
-
-    window.saveGaMvvLinks = function(links) {
-      const { gaVersionId, mvvVersionId } = window.getActiveObeMapVersions();
-      if (window.__APC_DB__) {
-        const existing = Array.isArray(window.__APC_DB__.gaMvvMappings) ? window.__APC_DB__.gaMvvMappings : [];
-        const kept = existing.filter(m => !(m.gaVersionId === gaVersionId && m.mvvVersionId === mvvVersionId));
-        Object.entries(links || {}).forEach(([gk, stmtKeys]) => {
-          if (!Array.isArray(stmtKeys)) return;
-          stmtKeys.forEach(sk => {
-            kept.push({
-              gaId: `${gaVersionId}:${gk}`,
-              gaVersionId,
-              gaKey: Number.isInteger(Number(gk)) ? Number(gk) : gk,
-              statementId: `${mvvVersionId}:${sk}`,
-              mvvVersionId,
-              statementKey: sk,
-              alignmentNotes: 'UI matrix mapping'
-            });
-          });
-        });
-        window.__APC_DB__.gaMvvMappings = kept;
-      }
-      if (window.APC_DB && typeof window.APC_DB.saveObeLinks === 'function') {
-        window.APC_DB.saveObeLinks({ gaVersionId, mvvVersionId, gaMvvLinks: links });
+        window.APC_DB.saveObeLinks({ curriculumMapId, peoVersionId, gaVersionId, peoGaLinks: links });
       }
     };
 
@@ -10256,94 +10244,6 @@ ${worksheetsXml}
       }
     };
 
-    window.renderGaMvvAlignmentTable = function() {
-      const thead = document.getElementById('gaMvvAlignmentTableHeader');
-      const tbody = document.getElementById('gaMvvAlignmentTableBody');
-      if (!tbody) return;
-
-      const { mvvVersionId } = window.getActiveObeMapVersions();
-      const badgeEl = document.getElementById('obe-badge-ga-mvv-matrix');
-      if (badgeEl) badgeEl.textContent = mvvVersionId.replace('-', ' ');
-
-      const gas = (typeof window.getObeGaDefs === 'function') ? window.getObeGaDefs() : (FLOW_GA_DEFS || []);
-      const allStmts = (window.__APC_DB__ && Array.isArray(window.__APC_DB__.mvvStatements)) ? window.__APC_DB__.mvvStatements : [];
-      const stmts = allStmts.filter(s => s.versionId === mvvVersionId);
-      const links = window.getGaMvvLinks ? (window.getGaMvvLinks() || {}) : {};
-
-      if (thead) {
-        thead.innerHTML = `
-          <tr>
-            <th class="py-2.5 px-3 border-r border-slate-200 dark:border-slate-800 min-w-[240px]">Graduate Attribute (GA)</th>
-            ${stmts.map(st => `
-              <th class="py-2.5 px-2 border-r border-slate-200 dark:border-slate-800 text-center w-20" title="${String(st.title || '')}: ${String(st.statementText || '').replace(/"/g, '&quot;')}">
-                <span class="font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-400">${st.code}</span><br>
-                <span class="font-normal text-[9.5px] text-slate-500 dark:text-slate-400 truncate block max-w-[74px] mx-auto">${st.title}</span>
-              </th>
-            `).join('')}
-          </tr>
-        `;
-      }
-
-      if (stmts.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="py-4 text-center text-slate-400 italic">No MVV statements defined for ${mvvVersionId}.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = gas.map(ga => {
-        const linkedStmts = links[String(ga.id)] || [];
-        const cells = stmts.map(st => {
-          const isLinked = linkedStmts.includes(st.itemKey);
-          return `
-            <td class="py-2 px-2 text-center border-r border-slate-100 dark:border-slate-800">
-              <button type="button" onclick="toggleGaMvvCheck('${ga.id}', '${st.itemKey}')"
-                class="inline-flex items-center justify-center w-7 h-7 text-xs font-black transition cursor-pointer ${
-                  isLinked
-                    ? 'bg-emerald-500 hover:bg-emerald-600 text-white shadow-xs'
-                    : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-400 hover:text-slate-600'
-                }"
-                title="Click to toggle alignment: ${ga.code} ↔ ${st.code} (${st.title})">
-                ${isLinked ? '✔' : '−'}
-              </button>
-            </td>
-          `;
-        }).join('');
-
-        return `
-          <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/40 transition border-b border-slate-100 dark:border-slate-800">
-            <td class="py-2.5 px-3 border-r border-slate-200 dark:border-slate-800 min-w-[240px]">
-              <div class="flex items-start gap-2">
-                <span class="font-mono font-black text-amber-600 dark:text-amber-400 text-xs shrink-0">${ga.code}:</span>
-                <div>
-                  <div class="font-bold text-slate-800 dark:text-slate-100 text-xs">${ga.title}</div>
-                  <div class="text-[10px] text-slate-500 line-clamp-1 mt-0.5">${ga.coreValueFocus ? 'Focus: ' + ga.coreValueFocus + ' • ' : ''}${ga.domain || 'Institutional'}</div>
-                </div>
-              </div>
-            </td>
-            ${cells}
-          </tr>
-        `;
-      }).join('');
-    };
-
-    window.toggleGaMvvCheck = function(gaId, stmtKey) {
-      const links = window.getGaMvvLinks ? (window.getGaMvvLinks() || {}) : {};
-      const gKey = String(gaId);
-      if (!links[gKey]) links[gKey] = [];
-      const idx = links[gKey].indexOf(stmtKey);
-      if (idx >= 0) {
-        links[gKey].splice(idx, 1);
-      } else {
-        links[gKey].push(stmtKey);
-      }
-      if (typeof window.saveGaMvvLinks === 'function') window.saveGaMvvLinks(links);
-      window.renderGaMvvAlignmentTable();
-      if (typeof renderGaCards === 'function') renderGaCards();
-      if (typeof showToast === 'function') {
-        const action = idx >= 0 ? 'Removed alignment' : 'Aligned';
-        showToast(`${action}: GA ${gKey} ↔ ${stmtKey}`);
-      }
-    };
-
     // =========================================================================
     // DYNAMIC CARD RENDERERS (GA, PEO, SO) WITH INLINE EDIT FACILITIES
     // =========================================================================
@@ -10488,14 +10388,12 @@ ${worksheetsXml}
       if (countBadge) countBadge.textContent = `${gas.length} Institutional GAs`;
 
       const peoGaLinks = (typeof window.getPeoGaLinks === 'function') ? window.getPeoGaLinks() : {};
-      const gaMvvLinks = (typeof window.getGaMvvLinks === 'function') ? window.getGaMvvLinks() : {};
       const activeYr = (typeof getActiveObeYear === 'function') ? getActiveObeYear() : '2026';
       const activeMap = (window.CURRICULUM_MAPS || []).find(m => m.id === window.currentActiveCurriculumMap) || (window.CURRICULUM_MAPS ? window.CURRICULUM_MAPS[0] : null);
       const isDraftMap = (activeYr !== '2026') && (activeYr === '2027' || (activeMap && (activeMap.status === 'Draft' || activeMap.status === 'UNLOCKED DRAFT' || (activeMap.id && activeMap.id.includes('2027')))));
 
       container.innerHTML = gas.map(ga => {
         const linkedPeos = Object.keys(peoGaLinks).filter(p => (peoGaLinks[p] || []).includes(ga.id)).map(p => `PEO ${p}`);
-        const linkedMvv = gaMvvLinks[String(ga.id)] || [];
         const isGaUnmapped = isDraftMap && (linkedPeos.length === 0);
 
         return `
@@ -10521,10 +10419,6 @@ ${worksheetsXml}
               <div class="flex items-center justify-between">
                 <span class="text-slate-500">Supporting PEOs:</span>
                 <span class="font-bold ${linkedPeos.length ? 'text-purple-700 dark:text-purple-400' : (isDraftMap ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400')}">${linkedPeos.length ? linkedPeos.join(', ') : (isDraftMap ? 'None' : '<span class="italic text-slate-400">None</span>')}</span>
-              </div>
-              <div class="flex items-center justify-between">
-                <span class="text-slate-500">MVV Alignment:</span>
-                <span class="font-bold text-emerald-700 dark:text-emerald-400">${linkedMvv.length} Statements</span>
               </div>
             </div>
           </div>
@@ -11433,15 +11327,68 @@ ${worksheetsXml}
         }
       }
 
-      // Populate Inspector Subtab 1: Course I-E-D Matrix (74 Courses)
+      // Resolve inspected map's own courses, SOs, PEOs, and per-map links from DB
+      const db = window.__APC_DB__ || {};
+      const rawEdCode = (targetMap && (targetMap.editionCode || targetMap.curriculumVersion)) || 'CPE2026';
+      const resolvedEdCode = (rawEdCode === 'CPE2021') ? 'BSCpE-2021' : rawEdCode;
+      const coursesByEd = db.coursesByEdition || {};
+      const mapCourses = (Array.isArray(coursesByEd[resolvedEdCode]) && coursesByEd[resolvedEdCode].length)
+        ? coursesByEd[resolvedEdCode]
+        : (window.OFFICIAL_BASELINE_74_COURSES || []);
+
+      const mapSoPeoRows = (Array.isArray(db.soPeoMappings) && targetMap)
+        ? db.soPeoMappings.filter(m => m.curriculumMapId === targetMap.id)
+        : [];
+      const mapPeoSoLinks = {};
+      if (mapSoPeoRows.length) {
+        mapSoPeoRows.forEach(m => {
+          const k = String(m.soKey || '').toLowerCase();
+          if (!mapPeoSoLinks[k]) mapPeoSoLinks[k] = [];
+          if (!mapPeoSoLinks[k].includes(m.peoKey)) mapPeoSoLinks[k].push(m.peoKey);
+        });
+      }
+      const peoSoLinks = Object.keys(mapPeoSoLinks).length ? mapPeoSoLinks : (window.getPeoSoLinks() || {});
+
+      const mapPeoGaRows = (Array.isArray(db.peoGaMappings) && targetMap)
+        ? db.peoGaMappings.filter(m => m.curriculumMapId === targetMap.id)
+        : [];
+      const mapPeoGaLinks = {};
+      if (mapPeoGaRows.length) {
+        mapPeoGaRows.forEach(m => {
+          if (!mapPeoGaLinks[m.peoKey]) mapPeoGaLinks[m.peoKey] = [];
+          if (!mapPeoGaLinks[m.peoKey].includes(m.gaKey)) mapPeoGaLinks[m.peoKey].push(m.gaKey);
+        });
+      }
+      const peoGaLinks = Object.keys(mapPeoGaLinks).length ? mapPeoGaLinks : (window.getPeoGaLinks() || {});
+
+      const soVerObj = (window.SO_VERSION_REGISTRY || []).find(v => targetMap && v.id === targetMap.soVersionId);
+      const peoVerObj = (window.PEO_VERSION_REGISTRY || []).find(v => targetMap && v.id === targetMap.peoVersionId);
+      const mapSos = (soVerObj && Array.isArray(soVerObj.items) && soVerObj.items.length) ? soVerObj.items : (FLOW_SO_DEFS || []);
+      const mapPeos = (peoVerObj && Array.isArray(peoVerObj.items) && peoVerObj.items.length) ? peoVerObj.items : (FLOW_PEO_DEFS || []);
+      const itemVerMap = db.outcomeItemVersions || {};
+      const peoLetters = ['a', 'b', 'c', 'd', 'e'];
+      const gaLetters = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i'];
+
+      // Update SO-a..SO-m column tooltips with inspected map's SO titles + version labels
+      const soHeaderRow = document.getElementById('vh-matrix-so-headers');
+      if (soHeaderRow) {
+        const SO_KEYS_HDR = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm'];
+        const ths = soHeaderRow.querySelectorAll('th');
+        SO_KEYS_HDR.forEach((key, idx) => {
+          if (!ths[idx]) return;
+          const soItem = mapSos.find(s => String(s.id || s.letterCode || '').toLowerCase() === key);
+          const vLabel = (soItem && soItem.itemVersionLabel) ? soItem.itemVersionLabel : `SO-${key}`;
+          ths[idx].textContent = `SO-${key}`;
+          ths[idx].title = soItem ? `${vLabel}: ${soItem.title}` : `SO-${key} (not in this version)`;
+        });
+      }
+
+      // Populate Inspector Subtab 1: Course I-E-D Matrix
       const matrixTbody = document.getElementById('vh-matrix-table-body');
       if (matrixTbody) {
-        const courses = window.OFFICIAL_BASELINE_74_COURSES || [];
         const SO_KEYS = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm'];
-        const peoSoLinks = window.getPeoSoLinks() || {};
-        const peoGaLinks = window.getPeoGaLinks() || {};
 
-        matrixTbody.innerHTML = courses.map(c => {
+        matrixTbody.innerHTML = mapCourses.map(c => {
           const coursePeos = new Set();
           const courseGas = new Set();
           const soCells = SO_KEYS.map((key, idx) => {
@@ -11464,9 +11411,8 @@ ${worksheetsXml}
             return `<td class="py-2 px-1 text-center border-r border-slate-200 dark:border-slate-800 ${color} font-mono">${val}</td>`;
           }).join('');
 
-          const peoStr = Array.from(coursePeos).sort((a,b)=>a-b).map(p => `PEO ${p}`).join(', ') || '—';
-          const gaLetters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'];
-          const gaStr = Array.from(courseGas).sort((a,b)=>a-b).map(g => `GA ${gaLetters[g-1] || g}`).join(', ') || '—';
+          const peoStr = Array.from(coursePeos).sort((a,b)=>a-b).map(p => `PEO-${peoLetters[p-1] || p}`).join(', ') || '—';
+          const gaStr = Array.from(courseGas).sort((a,b)=>a-b).map(g => `GA-${gaLetters[g-1] || g}`).join(', ') || '—';
 
           return `
             <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/40 border-b border-slate-100 dark:border-slate-800">
@@ -11485,10 +11431,8 @@ ${worksheetsXml}
       // Populate Inspector Subtab 2: PEO-to-SO Schedule
       const peoSoTbody = document.getElementById('vh-peo-so-table-body');
       if (peoSoTbody) {
-        const links = window.getPeoSoLinks() || {};
-        const soList = FLOW_SO_DEFS || [];
-        peoSoTbody.innerHTML = soList.map(so => {
-          const linkedPeos = links[so.id] || [];
+        peoSoTbody.innerHTML = mapSos.map(so => {
+          const linkedPeos = peoSoLinks[so.id] || [];
           const peoCols = [1, 2, 3, 4, 5].map(pNum => {
             const hasLink = linkedPeos.includes(pNum);
             return `
@@ -11500,7 +11444,7 @@ ${worksheetsXml}
 
           return `
             <tr class="border-b border-slate-100 dark:border-slate-800">
-              <td class="py-2 px-3 border-r border-slate-200 dark:border-slate-800 font-mono font-bold text-xs text-indigo-700 dark:text-indigo-400 text-center">${so.code}</td>
+              <td class="py-2 px-3 border-r border-slate-200 dark:border-slate-800 font-mono font-bold text-xs text-indigo-700 dark:text-indigo-400 text-center">${so.itemVersionLabel || so.code}</td>
               <td class="py-2 px-3 border-r border-slate-200 dark:border-slate-800 text-xs">
                 <div class="font-bold text-slate-800 dark:text-slate-200">${so.title}</div>
                 <div class="text-[10px] text-slate-500">${so.desc}</div>
@@ -11514,11 +11458,9 @@ ${worksheetsXml}
       // Populate Inspector Subtab 3: PEO-to-GA Alignment
       const peoGaTbody = document.getElementById('vh-peo-ga-table-body');
       if (peoGaTbody) {
-        const links = window.getPeoGaLinks() || {};
-        const peoList = FLOW_PEO_DEFS || [];
         const gaCols = [1, 2, 3, 4, 5, 6, 7, 8, 9];
-        peoGaTbody.innerHTML = peoList.map(peo => {
-          const linkedGas = links[peo.id] || [];
+        peoGaTbody.innerHTML = mapPeos.map(peo => {
+          const linkedGas = peoGaLinks[peo.id] || [];
           const cells = gaCols.map(gNum => {
             const hasLink = linkedGas.includes(gNum);
             return `
@@ -11531,7 +11473,7 @@ ${worksheetsXml}
           return `
             <tr class="border-b border-slate-100 dark:border-slate-800">
               <td class="py-2 px-3 border-r border-slate-200 dark:border-slate-800 text-xs">
-                <div class="font-bold font-mono text-[#002855] dark:text-amber-400">${peo.code}: ${peo.title}</div>
+                <div class="font-bold font-mono text-[#002855] dark:text-amber-400">${peo.itemVersionLabel || peo.code}: ${peo.title}</div>
                 <div class="text-[10px] text-slate-500">${peo.desc}</div>
               </td>
               ${cells}
@@ -11540,27 +11482,43 @@ ${worksheetsXml}
         }).join('');
       }
 
-      // Populate Inspector Subtab 4: SO and PEO Definitions
+      // Populate Inspector Subtab 4: SO and PEO Definitions (with per-item version badges)
       const soListEl = document.getElementById('vh-def-sos-list');
       if (soListEl) {
-        soListEl.innerHTML = (FLOW_SO_DEFS || []).map(so => `
-          <div class="p-2 bg-white dark:bg-[#111722] border border-slate-200 dark:border-slate-800">
-            <span class="font-mono font-bold text-indigo-700 dark:text-indigo-400">${so.code}:</span>
-            <span class="font-bold text-slate-800 dark:text-slate-200 ml-1">${so.title}</span>
-            <p class="text-[11px] text-slate-500 mt-0.5">${so.desc}</p>
-          </div>
-        `).join('');
+        soListEl.innerHTML = mapSos.map(so => {
+          const varCount = (so.definitionId && itemVerMap[so.definitionId]) ? itemVerMap[so.definitionId].length : 1;
+          return `
+            <div class="p-2 bg-white dark:bg-[#111722] border border-slate-200 dark:border-slate-800">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <span class="font-mono font-bold text-indigo-700 dark:text-indigo-400">${so.code}:</span>
+                  <span class="font-bold text-slate-800 dark:text-slate-200 ml-1">${so.title}</span>
+                </div>
+                <span class="shrink-0 px-1.5 py-0.5 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 font-mono text-[10px] font-bold">${so.itemVersionLabel || so.code} &bull; ${varCount} ver</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-0.5">${so.desc}</p>
+            </div>
+          `;
+        }).join('');
       }
 
       const peoListEl = document.getElementById('vh-def-peos-list');
       if (peoListEl) {
-        peoListEl.innerHTML = (FLOW_PEO_DEFS || []).map(peo => `
-          <div class="p-2 bg-white dark:bg-[#111722] border border-slate-200 dark:border-slate-800">
-            <span class="font-mono font-bold text-amber-600 dark:text-amber-400">${peo.code}:</span>
-            <span class="font-bold text-slate-800 dark:text-slate-200 ml-1">${peo.title}</span>
-            <p class="text-[11px] text-slate-500 mt-0.5">${peo.desc}</p>
-          </div>
-        `).join('');
+        peoListEl.innerHTML = mapPeos.map(peo => {
+          const varCount = (peo.definitionId && itemVerMap[peo.definitionId]) ? itemVerMap[peo.definitionId].length : 1;
+          return `
+            <div class="p-2 bg-white dark:bg-[#111722] border border-slate-200 dark:border-slate-800">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <span class="font-mono font-bold text-amber-600 dark:text-amber-400">${peo.code}:</span>
+                  <span class="font-bold text-slate-800 dark:text-slate-200 ml-1">${peo.title}</span>
+                </div>
+                <span class="shrink-0 px-1.5 py-0.5 bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 font-mono text-[10px] font-bold">${peo.itemVersionLabel || peo.code} &bull; ${varCount} ver</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-0.5">${peo.desc}</p>
+            </div>
+          `;
+        }).join('');
       }
 
       // Populate Inspector Subtab 5: Institutional MVV from obe_mvv_statements

@@ -159,6 +159,7 @@ function formatSanitizedUserRow(r) {
     schoolName: r.school_name,
     programCode: r.program_code,
     programName: r.program_name,
+    department: r.department || '',
     isActive: Number(r.is_active) === 1,
   };
 }
@@ -167,7 +168,7 @@ async function fetchSanitizedUsers(db) {
   const rows = await queryAll(
     db,
     `SELECT u.id, u.email, u.first_name, u.last_name, u.avatar_initials,
-            u.role_id, u.school_id, u.program_code, u.is_active, u.created_at, u.updated_at,
+            u.role_id, u.school_id, u.program_code, u.department, u.is_active, u.created_at, u.updated_at,
             r.name AS role_name, r.clearance_level, r.access_scope, r.default_home,
             s.short_code AS school_short_code, s.name AS school_name,
             p.name AS program_name
@@ -298,13 +299,21 @@ async function buildObeVersionsPayload(db) {
   const verRows = await queryAll(db, 'SELECT * FROM obe_versions ORDER BY sort_order ASC');
   const itemsByVer = { ga: {}, peo: {}, so: {} };
 
-  for (const it of await queryAll(db, 'SELECT * FROM obe_graduate_attributes ORDER BY sort_order ASC')) {
+  for (const it of await queryAll(db, 'SELECT * FROM obe_graduate_attributes ORDER BY sort_order ASC, item_version_number ASC')) {
+    if (!it.version_id) continue;
     const k = String(it.item_key);
     if (!itemsByVer.ga[it.version_id]) itemsByVer.ga[it.version_id] = [];
     itemsByVer.ga[it.version_id].push({
       id: /^\d+$/.test(k) ? Number(k) : k,
       dbId: it.id,
+      definitionId: it.ga_definition_id,
+      letterCode: it.letter_code,
       code: it.code,
+      itemVersionNumber: Number(it.item_version_number ?? 1),
+      itemVersionLabel: it.item_version_label || `${it.code} v1`,
+      versionYear: it.version_year !== null && it.version_year !== undefined ? Number(it.version_year) : null,
+      parentItemId: it.parent_item_id ?? null,
+      isLocked: Number(it.is_locked ?? 0) === 1,
       domain: it.domain || '',
       title: it.title,
       desc: it.description || '',
@@ -314,26 +323,44 @@ async function buildObeVersionsPayload(db) {
     });
   }
 
-  for (const it of await queryAll(db, 'SELECT * FROM obe_peos ORDER BY sort_order ASC')) {
+  for (const it of await queryAll(db, 'SELECT * FROM obe_peos ORDER BY sort_order ASC, item_version_number ASC')) {
+    if (!it.version_id) continue;
     const k = String(it.item_key);
     if (!itemsByVer.peo[it.version_id]) itemsByVer.peo[it.version_id] = [];
     itemsByVer.peo[it.version_id].push({
       id: /^\d+$/.test(k) ? Number(k) : k,
       dbId: it.id,
+      definitionId: it.peo_definition_id,
+      letterCode: it.letter_code,
       code: it.code,
+      itemVersionNumber: Number(it.item_version_number ?? 1),
+      itemVersionLabel: it.item_version_label || `${it.code} v1`,
+      versionYear: it.version_year !== null && it.version_year !== undefined ? Number(it.version_year) : null,
+      parentItemId: it.parent_item_id ?? null,
+      isLocked: Number(it.is_locked ?? 0) === 1,
+      status: it.status || 'Active',
       domain: it.domain || '',
       title: it.title,
       desc: it.description || '',
     });
   }
 
-  for (const it of await queryAll(db, 'SELECT * FROM obe_student_outcomes ORDER BY sort_order ASC')) {
+  for (const it of await queryAll(db, 'SELECT * FROM obe_student_outcomes ORDER BY sort_order ASC, item_version_number ASC')) {
+    if (!it.version_id) continue;
     const k = String(it.item_key);
     if (!itemsByVer.so[it.version_id]) itemsByVer.so[it.version_id] = [];
     itemsByVer.so[it.version_id].push({
       id: /^\d+$/.test(k) ? Number(k) : k,
       dbId: it.id,
+      definitionId: it.so_definition_id,
+      letterCode: it.letter_code,
       code: it.code,
+      itemVersionNumber: Number(it.item_version_number ?? 1),
+      itemVersionLabel: it.item_version_label || `${it.code} v1`,
+      versionYear: it.version_year !== null && it.version_year !== undefined ? Number(it.version_year) : null,
+      parentItemId: it.parent_item_id ?? null,
+      isLocked: Number(it.is_locked ?? 0) === 1,
+      status: it.status || 'Active',
       domain: it.domain || '',
       title: it.title,
       desc: it.description || '',
@@ -367,8 +394,11 @@ async function buildObeVersionsPayload(db) {
     const entry = {
       id: v.id,
       programCode: v.program_code ?? null,
+      versionYear: v.version_year !== null && v.version_year !== undefined ? Number(v.version_year) : null,
       name: v.name,
       status: v.status,
+      isLocked: Number(v.is_locked || 0) === 1,
+      lockedAt: v.locked_at ?? null,
       statusClass: statusBadgeClass(v.status),
       effective: v.effective || '',
       notes: v.notes || '',
@@ -407,6 +437,96 @@ async function buildObeVersionsPayload(db) {
   }
 
   return [versions, itemsByVer, mvvStatements];
+}
+
+async function fetchOutcomeItemVersionsPayload(db) {
+  const outcomeDefinitions = {
+    ga: (await queryAll(db, 'SELECT * FROM ga_definitions ORDER BY sort_order ASC')).map((r) => ({
+      id: r.id,
+      letterCode: r.letter_code,
+      code: r.code,
+      governingLevel: r.governing_level,
+      sortOrder: Number(r.sort_order),
+    })),
+    peo: (await queryAll(db, 'SELECT * FROM peo_definitions ORDER BY sort_order ASC')).map((r) => ({
+      id: r.id,
+      programCode: r.program_code,
+      letterCode: r.letter_code,
+      code: r.code,
+      sortOrder: Number(r.sort_order),
+    })),
+    so: (await queryAll(db, 'SELECT * FROM so_definitions ORDER BY sort_order ASC')).map((r) => ({
+      id: r.id,
+      programCode: r.program_code,
+      letterCode: r.letter_code,
+      code: r.code,
+      sortOrder: Number(r.sort_order),
+    })),
+    clo: (await queryAll(db, 'SELECT * FROM clo_definitions ORDER BY course_id ASC, sort_order ASC')).map((r) => ({
+      id: r.id,
+      courseId: Number(r.course_id),
+      letterCode: r.letter_code,
+      code: r.code,
+      sortOrder: Number(r.sort_order),
+    })),
+  };
+
+  const outcomeItemVersions = {};
+  for (const r of await queryAll(db, 'SELECT * FROM v_outcome_item_versions ORDER BY domain ASC, definition_id ASC, item_version_number ASC')) {
+    if (!outcomeItemVersions[r.definition_id]) outcomeItemVersions[r.definition_id] = [];
+    outcomeItemVersions[r.definition_id].push({
+      domain: r.domain,
+      definitionId: r.definition_id,
+      letterCode: r.letter_code,
+      code: r.code,
+      itemId: r.item_id,
+      itemVersionNumber: Number(r.item_version_number),
+      itemVersionLabel: r.item_version_label,
+      versionId: r.version_id,
+      versionYear: r.version_year !== null && r.version_year !== undefined ? Number(r.version_year) : null,
+      parentItemId: r.parent_item_id,
+      isLocked: Number(r.is_locked ?? 0) === 1,
+      status: r.status,
+      titleOrStatement: r.title_or_statement,
+    });
+  }
+
+  const cloVersions = (await queryAll(db, 'SELECT * FROM clo_versions ORDER BY course_id ASC, version_year ASC')).map((r) => ({
+    id: r.id,
+    courseId: Number(r.course_id),
+    versionYear: Number(r.version_year),
+    status: r.status,
+    isLocked: Number(r.is_locked ?? 0) === 1,
+    lockedAt: r.locked_at,
+    notes: r.notes || '',
+  }));
+
+  const clos = (await queryAll(db, 'SELECT * FROM course_learning_outcomes ORDER BY course_id ASC, sort_order ASC, item_version_number ASC')).map((r) => ({
+    id: r.id,
+    definitionId: r.clo_definition_id,
+    cloVersionId: r.clo_version_id,
+    courseId: Number(r.course_id),
+    itemKey: r.item_key,
+    letterCode: r.letter_code,
+    code: r.code,
+    itemVersionNumber: Number(r.item_version_number),
+    itemVersionLabel: r.item_version_label,
+    versionYear: r.version_year !== null && r.version_year !== undefined ? Number(r.version_year) : null,
+    parentItemId: r.parent_item_id,
+    statement: r.statement,
+    cognitiveLevel: r.cognitive_level || '',
+    status: r.status,
+    isLocked: Number(r.is_locked ?? 0) === 1,
+  }));
+
+  const cloSoMappings = (await queryAll(db, 'SELECT * FROM clo_so_mappings')).map((r) => ({
+    cloId: r.clo_id,
+    soId: r.so_id,
+    level: r.level,
+    alignmentNotes: r.alignment_notes || '',
+  }));
+
+  return { outcomeDefinitions, outcomeItemVersions, cloVersions, clos, cloSoMappings };
 }
 
 async function buildPillarsFromMvv(db) {
@@ -478,16 +598,20 @@ async function buildPillarsFromMvv(db) {
 }
 
 async function fetchCurriculumMaps(db) {
-  const rows = await queryAll(db, 'SELECT * FROM v_curriculum_maps_full ORDER BY sort_order ASC');
+  const rows = await queryAll(db, 'SELECT * FROM v_curriculum_maps_full ORDER BY sort_order ASC, map_year DESC');
   return rows.map((r) => {
     const edCode = String(r.edition_code || '');
-    const curricVer = edCode.replace(/^(CPE)(\d{4})$/, '$1 $2');
+    const curricVer = edCode !== '' ? edCode.replace(/^(CPE)(\d{4})$/, '$1 $2') : '';
     return {
       id: r.id,
       name: r.name,
+      programCode: r.program_code,
+      programName: r.program_name || r.program_code,
+      mapYear: Number(r.map_year || 0),
       editionCode: edCode,
+      linkedEditionCount: Number(r.linked_edition_count || 0),
       curriculumVersion: curricVer,
-      curriculumLabel: `${String(r.curriculum_title || '')} (${String(r.academic_years || '')})`.trim(),
+      curriculumLabel: `${String(r.program_name || r.program_code || '')} (${String(r.map_year || '')})`.trim(),
       courseCount: Number(r.course_count || 0),
       totalUnits: Number(r.total_units || 0),
       soVersionId: r.so_version_id,
@@ -507,6 +631,8 @@ async function fetchCurriculumMaps(db) {
       mvvVersionName: r.mvv_version_name,
       mapRevision: r.map_revision || '',
       status: r.status,
+      isLocked: Number(r.is_locked || 0) === 1,
+      lockedAt: r.locked_at ?? null,
       statusClass: statusBadgeClass(r.status),
       createdAt: r.created_at || '',
       program: r.program_code,
@@ -572,6 +698,8 @@ async function fetchFacultyFull(db) {
       assignments,
       assignedCourseCount: Number(r.assigned_course_count || 0),
       activeDelegationCount: Number(r.active_delegation_count || 0),
+      activeWindowCount: Number(r.active_window_count || 0),
+      delegationEndsAt: r.delegation_ends_at ?? null,
     };
   });
 }
@@ -607,14 +735,17 @@ async function fetchAuditLogsFull(db) {
     const lid = Number(r.id);
     const userName = `${String(r.first_name || '')} ${String(r.last_name || '')}`.trim();
     const diffs = diffsByLog[lid] || [];
+    const snapRole = r.user_role_snapshot || r.role_name || 'System';
     return {
       id: lid,
       hash: r.record_hash || '',
       ts: r.ts,
-      role: r.role_name || 'System',
+      role: snapRole,
+      userRoleSnapshot: snapRole,
       roleId: r.role_id || 'system',
+      schoolId: r.school_id ?? null,
       userId: r.user_id,
-      userName: userName !== '' ? userName : (r.role_name || 'AMS System'),
+      userName: userName !== '' ? userName : snapRole,
       systemTypeId: r.system_type_id || 'sys-cms',
       systemTypeCode: r.system_type_code || 'CMS',
       systemTypeName: r.system_type_name || 'Curriculum Management',
@@ -629,7 +760,7 @@ async function fetchAuditLogsFull(db) {
   });
 }
 
-async function fetchObeMappings(db, includeStatementMeta = false) {
+async function fetchObeMappings(db) {
   const soPeoRows = await queryAll(
     db,
     `SELECT m.*, so.version_id AS so_version_id, so.item_key AS so_item_key,
@@ -637,11 +768,12 @@ async function fetchObeMappings(db, includeStatementMeta = false) {
      FROM so_peo_mappings m
      JOIN obe_student_outcomes so ON so.id = m.so_id
      JOIN obe_peos p ON p.id = m.peo_id
-     ORDER BY so.sort_order ASC, p.sort_order ASC`
+     ORDER BY m.curriculum_map_id ASC, so.sort_order ASC, p.sort_order ASC`
   );
   const soPeoMappings = soPeoRows.map((r) => {
     const pk = String(r.peo_item_key);
     return {
+      curriculumMapId: r.curriculum_map_id,
       soId: r.so_id,
       soVersionId: r.so_version_id,
       soKey: r.so_item_key,
@@ -659,12 +791,13 @@ async function fetchObeMappings(db, includeStatementMeta = false) {
      FROM peo_ga_mappings m
      JOIN obe_peos p ON p.id = m.peo_id
      JOIN obe_graduate_attributes ga ON ga.id = m.ga_id
-     ORDER BY p.sort_order ASC, ga.sort_order ASC`
+     ORDER BY m.curriculum_map_id ASC, p.sort_order ASC, ga.sort_order ASC`
   );
   const peoGaMappings = peoGaRows.map((r) => {
     const pk = String(r.peo_item_key);
     const gk = String(r.ga_item_key);
     return {
+      curriculumMapId: r.curriculum_map_id,
       peoId: r.peo_id,
       peoVersionId: r.peo_version_id,
       peoKey: /^\d+$/.test(pk) ? Number(pk) : pk,
@@ -675,35 +808,136 @@ async function fetchObeMappings(db, includeStatementMeta = false) {
     };
   });
 
-  const gaMvvRows = await queryAll(
-    db,
-    `SELECT m.*, ga.version_id AS ga_version_id, ga.item_key AS ga_item_key,
-            ms.version_id AS mvv_version_id, ms.item_key AS mvv_item_key,
-            ms.code AS mvv_code, ms.statement_type
-     FROM ga_mvv_mappings m
-     JOIN obe_graduate_attributes ga ON ga.id = m.ga_id
-     JOIN obe_mvv_statements ms ON ms.id = m.statement_id
-     ORDER BY ga.sort_order ASC, ms.sort_order ASC`
-  );
-  const gaMvvMappings = gaMvvRows.map((r) => {
-    const gk = String(r.ga_item_key);
-    const base = {
-      gaId: r.ga_id,
-      gaVersionId: r.ga_version_id,
-      gaKey: /^\d+$/.test(gk) ? Number(gk) : gk,
-      statementId: r.statement_id,
-      mvvVersionId: r.mvv_version_id,
-      statementKey: r.mvv_item_key,
-    };
-    if (includeStatementMeta) {
-      base.statementCode = r.mvv_code;
-      base.statementType = r.statement_type;
-    }
-    base.alignmentNotes = r.alignment_notes || '';
-    return base;
-  });
+  return { soPeoMappings, peoGaMappings };
+}
 
-  return { soPeoMappings, peoGaMappings, gaMvvMappings };
+async function fetchPermissionsPayload(db) {
+  const permissions = (await queryAll(db, 'SELECT * FROM permissions ORDER BY sort_order ASC, id ASC')).map((r) => ({
+    id: r.id,
+    code: r.code,
+    category: r.category,
+    name: r.name,
+    description: r.description || '',
+    minClearanceLevel: Number(r.min_clearance_level || 0),
+  }));
+  const rolePermissions = {};
+  for (const rp of await queryAll(
+    db,
+    `SELECT rp.role_id, p.code FROM role_permissions rp
+     JOIN permissions p ON p.id = rp.permission_id ORDER BY p.sort_order ASC`
+  )) {
+    if (!rolePermissions[rp.role_id]) rolePermissions[rp.role_id] = [];
+    rolePermissions[rp.role_id].push(rp.code);
+  }
+  return { permissions, rolePermissions };
+}
+
+async function fetchProgramSystemTypes(db) {
+  return (await queryAll(
+    db,
+    `SELECT pst.*, st.code, st.name, st.description, st.route_view
+     FROM program_system_types pst
+     JOIN system_types st ON st.id = pst.system_type_id
+     ORDER BY pst.program_code ASC, st.sort_order ASC`
+  )).map((r) => ({
+    programCode: r.program_code,
+    systemTypeId: r.system_type_id,
+    code: r.code,
+    name: r.name,
+    description: r.description || '',
+    routeView: r.route_view,
+    isEnabled: Number(r.is_enabled) === 1,
+    status: r.status,
+  }));
+}
+
+async function fetchApprovalRequests(db) {
+  return (await queryAll(
+    db,
+    `SELECT ar.*, su.first_name AS sub_first, su.last_name AS sub_last,
+            ru.first_name AS rev_first, ru.last_name AS rev_last
+     FROM approval_requests ar
+     LEFT JOIN users su ON su.id = ar.submitted_by_user_id
+     LEFT JOIN users ru ON ru.id = ar.reviewed_by_user_id
+     ORDER BY ar.submitted_at DESC, ar.id DESC`
+  )).map((r) => ({
+    id: r.id,
+    targetType: r.target_type,
+    editionCode: r.edition_code,
+    curriculumMapId: r.curriculum_map_id,
+    schoolId: r.school_id,
+    submittedByUserId: r.submitted_by_user_id,
+    submittedByName: `${String(r.sub_first || '')} ${String(r.sub_last || '')}`.trim(),
+    submittedAt: r.submitted_at,
+    status: r.status,
+    reviewedByUserId: r.reviewed_by_user_id,
+    reviewedByName: `${String(r.rev_first || '')} ${String(r.rev_last || '')}`.trim(),
+    reviewedAt: r.reviewed_at,
+    submissionNotes: r.submission_notes || '',
+    reviewRemarks: r.review_remarks || '',
+  }));
+}
+
+async function fetchCurriculumDelegations(db) {
+  return (await queryAll(
+    db,
+    `SELECT cd.*, fm.user_id AS faculty_user_id, u.first_name AS fac_first, u.last_name AS fac_last
+     FROM curriculum_delegations cd
+     JOIN faculty_members fm ON fm.id = cd.faculty_id
+     JOIN users u ON u.id = fm.user_id
+     ORDER BY cd.created_at DESC, cd.id DESC`
+  )).map((r) => ({
+    id: r.id,
+    editionCode: r.edition_code,
+    programCode: r.program_code,
+    facultyId: r.faculty_id,
+    facultyUserId: r.faculty_user_id,
+    facultyName: `${String(r.fac_first || '')} ${String(r.fac_last || '')}`.trim(),
+    grantedByUserId: r.granted_by_user_id,
+    startsAt: r.starts_at,
+    endsAt: r.ends_at,
+    canSubmitApproval: false,
+    status: r.status,
+    notes: r.notes || '',
+    createdAt: r.created_at,
+    updatedAt: r.updated_at,
+  }));
+}
+
+async function fetchChedCmoRegistry(db) {
+  return (await queryAll(db, 'SELECT * FROM ched_cmo_registry ORDER BY effective_year DESC, id ASC')).map((r) => ({
+    id: r.id,
+    cmoReference: r.cmo_reference,
+    programCode: r.program_code,
+    title: r.title,
+    effectiveYear: Number(r.effective_year),
+    sourceUrl: r.source_url || '',
+    importSource: r.import_source,
+    status: r.status,
+    importedByUserId: r.imported_by_user_id,
+    importedAt: r.imported_at,
+  }));
+}
+
+async function assertEditionUnlocked(db, editionCode) {
+  const row = await queryFirst(db, 'SELECT is_locked, status FROM curriculum_editions WHERE code = ? LIMIT 1', [editionCode]);
+  if (row && Number(row.is_locked) === 1) {
+    throw new HttpError(`Curriculum edition '${editionCode}' is locked (${row.status}) and immutable.`, 409);
+  }
+}
+
+async function assertObeVersionUnlocked(db, versionId) {
+  const row = await queryFirst(db, 'SELECT is_locked, status FROM obe_versions WHERE id = ? LIMIT 1', [versionId]);
+  if (row && Number(row.is_locked) === 1) {
+    throw new HttpError(`OBE version '${versionId}' is locked (${row.status}) and immutable.`, 409);
+  }
+}
+
+async function assertCurriculumMapUnlocked(db, mapId) {
+  const row = await queryFirst(db, 'SELECT is_locked, status FROM curriculum_maps WHERE id = ? LIMIT 1', [mapId]);
+  if (row && Number(row.is_locked) === 1) {
+    throw new HttpError(`Curriculum Map '${mapId}' is locked (${row.status}) and immutable.`, 409);
+  }
 }
 
 function formatBenchmarkRow(r) {
@@ -835,7 +1069,6 @@ async function handleBootstrap(db) {
     badgeBg: r.badge_bg_class || '',
     dot: r.dot_class || '',
     hex: r.hex_color || '#64748b',
-    minUnits: Number(r.min_units || 0),
   }));
 
   const cohorts = (await queryAll(db, 'SELECT * FROM cohorts ORDER BY sort_order ASC, cohort_num ASC')).map((r) => ({
@@ -866,12 +1099,18 @@ async function handleBootstrap(db) {
       schoolId: r.school_id,
       systemTypeId: r.system_type_id,
       systemTypeCode: r.system_type_code,
+      curriculumMapId: r.curriculum_map_id ?? null,
+      curriculumMapName: r.curriculum_map_name ?? null,
+      mapRevision: r.map_revision ?? null,
+      versionYear: r.version_year !== null && r.version_year !== undefined ? Number(r.version_year) : null,
       title: r.title,
       academic_years: r.academic_years,
       academicYears: r.academic_years,
+      revisionDescription: r.revision_description || '',
       status: r.status,
       is_locked: Number(r.is_locked),
       isLocked: Number(r.is_locked) === 1,
+      lockedAt: r.locked_at ?? null,
       clonedFromCode: r.cloned_from_code,
       description: r.description || '',
       effectiveDate: r.effective_date || '',
@@ -977,28 +1216,45 @@ async function handleBootstrap(db) {
   const flowPeos = (itemsByVer.peo && itemsByVer.peo[activePeoId]) || [];
   const flowSos = (itemsByVer.so && itemsByVer.so[activeSoId]) || [];
 
-  const { soPeoMappings, peoGaMappings, gaMvvMappings } = await fetchObeMappings(db, true);
+  const { soPeoMappings, peoGaMappings } = await fetchObeMappings(db);
 
-  const chedBenchmarks = (await queryAll(db, 'SELECT * FROM ched_benchmarks ORDER BY sort_order ASC, id ASC')).map(
-    formatBenchmarkRow
-  );
+  const chedCmoRegistry = await fetchChedCmoRegistry(db);
+  const chedBenchmarks = [];
+  const chedCategoryMinimums = {};
+  for (const r of await queryAll(db, 'SELECT * FROM ched_benchmarks ORDER BY sort_order ASC, id ASC')) {
+    const pCode = r.program_code;
+    const catId = r.category_id;
+    const minU = Number(r.min_credit_units || 0);
+    if (!chedCategoryMinimums[pCode]) chedCategoryMinimums[pCode] = {};
+    chedCategoryMinimums[pCode][catId] = (chedCategoryMinimums[pCode][catId] || 0) + minU;
+    const bm = formatBenchmarkRow(r);
+    bm.cmoRegistryId = r.cmo_registry_id ?? null;
+    chedBenchmarks.push(bm);
+  }
 
   const registrarDocsMeta = (
     await queryAll(
       db,
-      'SELECT sheet_index, edition_code, doc_type, title, updated_at FROM registrar_documents ORDER BY sheet_index ASC'
+      'SELECT sheet_index, edition_code, doc_type, title, ched_validation_status, is_custom_edited, updated_at FROM registrar_documents ORDER BY edition_code ASC, sheet_index ASC'
     )
   ).map((r) => ({
     sheetIndex: Number(r.sheet_index),
     editionCode: r.edition_code,
     docType: r.doc_type,
     title: r.title,
+    chedValidationStatus: r.ched_validation_status || 'Pending',
+    isCustomEdited: Number(r.is_custom_edited || 0) === 1,
     updatedAt: r.updated_at,
   }));
 
   const curriculumMaps = await fetchCurriculumMaps(db);
   const faculty = await fetchFacultyFull(db);
   const auditLogs = await fetchAuditLogsFull(db);
+  const { permissions, rolePermissions } = await fetchPermissionsPayload(db);
+  const programSystemTypes = await fetchProgramSystemTypes(db);
+  const approvalRequests = await fetchApprovalRequests(db);
+  const curriculumDelegations = await fetchCurriculumDelegations(db);
+  const { outcomeDefinitions, outcomeItemVersions, cloVersions, clos, cloSoMappings } = await fetchOutcomeItemVersionsPayload(db);
 
   const settings = {};
   for (const r of await queryAll(db, 'SELECT setting_key, setting_value FROM app_settings')) {
@@ -1010,8 +1266,11 @@ async function handleBootstrap(db) {
 
   return jsonOk({
     roles,
+    permissions,
+    rolePermissions,
     users,
     systemTypes,
+    programSystemTypes,
     schools: activeSchools,
     archivedSchools,
     pillars,
@@ -1023,7 +1282,9 @@ async function handleBootstrap(db) {
     pastEditionsData,
     curriculumEditions,
     pastEditionsMeta,
+    chedCmoRegistry,
     chedBenchmarks,
+    chedCategoryMinimums,
     termUnitLoads,
     registrarDocsMeta,
     flowGas,
@@ -1032,10 +1293,16 @@ async function handleBootstrap(db) {
     mvvStatements,
     soPeoMappings,
     peoGaMappings,
-    gaMvvMappings,
     versions,
+    outcomeDefinitions,
+    outcomeItemVersions,
+    cloVersions,
+    clos,
+    cloSoMappings,
     curriculumMaps,
     faculty,
+    curriculumDelegations,
+    approvalRequests,
     auditLogs,
     settings,
   });
@@ -1046,7 +1313,8 @@ async function handleAuth(db, request) {
   if (method === 'GET') {
     const roles = await fetchRolesList(db);
     const users = await fetchSanitizedUsers(db);
-    return jsonOk({ users, roles });
+    const { permissions, rolePermissions } = await fetchPermissionsPayload(db);
+    return jsonOk({ users, roles, permissions, rolePermissions });
   }
 
   if (method === 'POST') {
@@ -1080,6 +1348,18 @@ async function handleAuth(db, request) {
     }
 
     const user = formatSanitizedUserRow(row);
+    user.permissions = (await queryAll(
+      db,
+      'SELECT p.code FROM role_permissions rp JOIN permissions p ON p.id = rp.permission_id WHERE rp.role_id = ? ORDER BY p.sort_order ASC',
+      [row.role_id]
+    )).map((r) => r.code);
+    user.activeDelegations = await queryAll(
+      db,
+      `SELECT cd.* FROM curriculum_delegations cd
+       JOIN faculty_members fm ON fm.id = cd.faculty_id
+       WHERE fm.user_id = ? AND cd.status = 'Active'`,
+      [row.id]
+    );
     user.isActive = true;
     return jsonOk({
       authenticated: true,
@@ -1092,11 +1372,108 @@ async function handleAuth(db, request) {
 }
 
 async function handleBenchmarks(db, request, url) {
+  if (request.method === 'POST' || request.method === 'PUT') {
+    const body = await readJsonBody(request);
+    const action = String(body.action || 'import_cmo').trim().toLowerCase();
+
+    if (action === 'parse_cmo_text') {
+      const rawText = String(body.rawText || '');
+      const programCode = String(body.programCode || 'BSCpE').trim();
+      const parsed = [];
+      rawText.split(/\r?\n/).forEach((rawLine, idx) => {
+        const line = rawLine.trim();
+        if (!line || line.startsWith('#')) return;
+        const parts = line.split(/\t|\s*\|\s*|,\s*/);
+        if (parts.length < 3) return;
+        const title = parts[0].trim();
+        const classification = parts.length >= 5 ? parts[1].trim() : 'Professional Core';
+        const lec = Number(parts[parts.length - 3]) || 0;
+        const lab = Number(parts[parts.length - 2]) || 0;
+        const units = Number(parts[parts.length - 1]) || 0;
+        if (!title || units <= 0) return;
+        const lowerCls = classification.toLowerCase();
+        const catId = lowerCls.includes('general')
+          ? 'cat-gened'
+          : lowerCls.includes('basic') || lowerCls.includes('math')
+            ? 'cat-eng'
+            : lowerCls.includes('allied')
+              ? 'cat-allied'
+              : lowerCls.includes('elective')
+                ? 'cat-elec'
+                : 'cat-core';
+        parsed.push({
+          courseTitle: title,
+          courseClassification: classification,
+          categoryId: catId,
+          sectionGroup: catId === 'cat-gened' ? 'Non-Technical' : 'Technical',
+          minLecHours: lec,
+          minLabHours: lab,
+          minCreditUnits: units,
+          programCode,
+          sortOrder: idx,
+        });
+      });
+      return jsonOk({ items: parsed, count: parsed.length });
+    }
+
+    const cmoRef = String(body.cmoReference || '').trim();
+    const programCode = String(body.programCode || '').trim();
+    const title = String(body.title || cmoRef).trim();
+    const effectiveYear = Number(body.effectiveYear || new Date().getFullYear());
+    const items = Array.isArray(body.items) ? body.items : null;
+    if (!cmoRef || !programCode || !items) {
+      return jsonError('cmoReference, programCode, and items array are required', 400);
+    }
+
+    const regId = String(body.id || `cmo-${`${cmoRef}-${programCode}`.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`);
+    const importSource = ['manual', 'ched_catalog', 'pdf_extract', 'api_sync'].includes(String(body.importSource || 'manual'))
+      ? String(body.importSource)
+      : 'manual';
+    const actorId = String(body.userId || 'usr-pd-bscpe').trim();
+
+    await execRun(
+      db,
+      `INSERT INTO ched_cmo_registry (id, cmo_reference, program_code, title, effective_year, source_url, import_source, status, imported_by_user_id, imported_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, 'Active', ?, datetime('now'))
+       ON CONFLICT(cmo_reference) DO UPDATE SET
+         title = excluded.title, effective_year = excluded.effective_year, source_url = excluded.source_url,
+         import_source = excluded.import_source, status = 'Active', imported_by_user_id = excluded.imported_by_user_id, imported_at = datetime('now')`,
+      [regId, cmoRef, programCode, title, effectiveYear, String(body.sourceUrl || ''), importSource, actorId]
+    );
+
+    const bmSql = `INSERT INTO ched_benchmarks (id, cmo_registry_id, cmo_reference, program_code, category_id, section_group, course_classification, course_title, min_lec_hours, min_lab_hours, min_credit_units, notes, sort_order)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(cmo_reference, program_code, course_classification, course_title) DO UPDATE SET
+         cmo_registry_id = excluded.cmo_registry_id, category_id = excluded.category_id, section_group = excluded.section_group,
+         min_lec_hours = excluded.min_lec_hours, min_lab_hours = excluded.min_lab_hours, min_credit_units = excluded.min_credit_units,
+         notes = excluded.notes, sort_order = excluded.sort_order`;
+    const stmts = items.map((it, idx) =>
+      db.prepare(bmSql).bind(
+        String(it.id || `${regId}-${idx + 1}`),
+        regId,
+        cmoRef,
+        programCode,
+        String(it.categoryId || 'cat-core'),
+        ['Technical', 'Non-Technical'].includes(String(it.sectionGroup || 'Technical')) ? String(it.sectionGroup || 'Technical') : 'Technical',
+        String(it.courseClassification || 'Professional Core'),
+        String(it.courseTitle || `Item ${idx}`),
+        Number(it.minLecHours || 0),
+        Number(it.minLabHours || 0),
+        Number(it.minCreditUnits || 0),
+        String(it.notes || ''),
+        Number(it.sortOrder ?? idx)
+      )
+    );
+    await runBatchChunked(db, stmts, 50);
+    return jsonOk({ cmoRegistryId: regId, cmoReference: cmoRef, importedCount: items.length });
+  }
+
   if (request.method !== 'GET') {
     return jsonError('Method not allowed', 405);
   }
 
   const edition = (url.searchParams.get('edition') || 'CPE2026').trim();
+  const cmoRegistry = await fetchChedCmoRegistry(db);
   const benchmarks = (await queryAll(db, 'SELECT * FROM ched_benchmarks ORDER BY sort_order ASC, id ASC')).map(
     formatBenchmarkRow
   );
@@ -1168,6 +1545,7 @@ async function handleBenchmarks(db, request, url) {
 
   return jsonOk({
     edition,
+    cmoRegistry,
     benchmarks,
     complianceSummary,
     totalBenchmarkUnits: totalMinUnits,
@@ -1255,6 +1633,7 @@ async function handleCourses(db, request, url) {
     const body = await readJsonBody(request);
     const action = body.action || 'upsert';
     const edition = String(body.edition || 'CPE2026');
+    await assertEditionUnlocked(db, edition);
 
     const catLookup = {};
     for (const r of await queryAll(db, 'SELECT id, name FROM curriculum_categories')) {
@@ -1401,6 +1780,7 @@ async function handleCourses(db, request, url) {
     const edition = url.searchParams.get('edition') || 'CPE2026';
     const code = url.searchParams.get('code') || '';
     if (!code) return jsonError('code query parameter required', 400);
+    await assertEditionUnlocked(db, edition);
     const res = await execRun(db, 'DELETE FROM courses WHERE edition_code = ? AND code = ?', [edition, code]);
     return jsonOk({ deleted: (res.meta && res.meta.changes) || 0 });
   }
@@ -1608,11 +1988,43 @@ async function handleSchools(db, request) {
 async function handleFaculty(db, request) {
   const method = request.method;
   if (method === 'GET') {
-    return jsonOk({ faculty: await fetchFacultyFull(db) });
+    return jsonOk({
+      faculty: await fetchFacultyFull(db),
+      delegations: await fetchCurriculumDelegations(db),
+    });
   }
 
   if (method === 'POST' || method === 'PUT') {
     const body = await readJsonBody(request);
+    const action = String(body.action || '').trim().toLowerCase();
+
+    if (action === 'delegate') {
+      const edCode = String(body.editionCode || '').trim();
+      const progCode = String(body.programCode || 'BSCpE').trim();
+      const facId = String(body.facultyId || '').trim();
+      const grantedBy = String(body.grantedByUserId || 'usr-pd-bscpe').trim();
+      const startsAt = String(body.startsAt || new Date().toISOString().slice(0, 19).replace('T', ' '));
+      const endsAt = String(body.endsAt || new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 19).replace('T', ' '));
+      if (!edCode || !facId) return jsonError('editionCode and facultyId are required', 400);
+      const delId = String(body.id || `DEL-${Date.now().toString(36).toUpperCase()}`);
+      await execRun(
+        db,
+        `INSERT INTO curriculum_delegations (id, edition_code, program_code, faculty_id, granted_by_user_id, starts_at, ends_at, can_submit_approval, status, notes, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, 0, 'Active', ?, datetime('now'), datetime('now'))
+         ON CONFLICT(id) DO UPDATE SET
+           starts_at = excluded.starts_at, ends_at = excluded.ends_at, status = 'Active', notes = excluded.notes, updated_at = datetime('now')`,
+        [delId, edCode, progCode, facId, grantedBy, startsAt, endsAt, String(body.notes || '')]
+      );
+      return jsonOk({ id: delId, canSubmitApproval: false, delegations: await fetchCurriculumDelegations(db) });
+    }
+
+    if (action === 'revoke_delegation') {
+      const delId = String(body.id || '').trim();
+      if (!delId) return jsonError('Delegation id is required', 400);
+      await execRun(db, "UPDATE curriculum_delegations SET status = 'Revoked', updated_at = datetime('now') WHERE id = ?", [delId]);
+      return jsonOk({ id: delId, status: 'Revoked', delegations: await fetchCurriculumDelegations(db) });
+    }
+
     const faculty = body.faculty;
     if (!Array.isArray(faculty)) return jsonError('faculty array required', 400);
 
@@ -1857,15 +2269,29 @@ async function handleAudit(db, request) {
         ? 'Unverified'
         : 'Verified';
 
+    const snapRow = await queryFirst(
+      db,
+      `SELECT r.name AS role_name, COALESCE(u.school_id, p.school_id) AS school_id
+       FROM users u
+       JOIN roles r ON r.id = u.role_id
+       LEFT JOIN programs p ON p.code = u.program_code
+       WHERE u.id = ? LIMIT 1`,
+      [userId]
+    );
+    const userRoleSnapshot = String((snapRow && snapRow.role_name) || entry.role || 'System');
+    const schoolId = (snapRow && snapRow.school_id) || entry.schoolId || null;
+
     const insertLogStmt = db
       .prepare(
-        `INSERT INTO audit_logs (record_hash, ts, user_id, system_type_id, action, entity, target_type, record_id, summary, verification_status)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        `INSERT INTO audit_logs (record_hash, ts, user_id, user_role_snapshot, school_id, system_type_id, action, entity, target_type, record_id, summary, verification_status)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
       )
       .bind(
         hash,
         ts,
         userId,
+        userRoleSnapshot,
+        schoolId,
         sysTypeId,
         String(entry.action),
         String(entry.entity),
@@ -1956,6 +2382,34 @@ async function handleAudit(db, request) {
   return jsonError('Method not allowed', 405);
 }
 
+function resolveLetterCode(k) {
+  const letters = 'abcdefghijklmnopqrstuvwxyz';
+  const trim = String(k || '').trim().toLowerCase();
+  if (/^\d+$/.test(trim)) {
+    const idx = Number(trim) - 1;
+    if (idx >= 0 && idx < 26) return letters[idx];
+  }
+  return trim.replace(/[^a-z0-9]+/g, '') || 'a';
+}
+
+async function ensureOutcomeDefinition(db, table, versionId, letterCode, idx) {
+  if (table === 'obe_graduate_attributes') {
+    const defId = `GA-${letterCode}`;
+    await execRun(db, 'INSERT OR IGNORE INTO ga_definitions (id, letter_code, code, governing_level, sort_order) VALUES (?, ?, ?, ?, ?)', [defId, letterCode, defId, 'Institutional', idx]);
+    return defId;
+  }
+  const vRow = await queryOne(db, 'SELECT COALESCE(program_code, ?) AS pc FROM obe_versions WHERE id = ? LIMIT 1', ['BSCpE', versionId]);
+  const prog = (vRow && vRow.pc) || 'BSCpE';
+  if (table === 'obe_peos') {
+    const defId = `${prog}:PEO-${letterCode}`;
+    await execRun(db, 'INSERT OR IGNORE INTO peo_definitions (id, program_code, letter_code, code, sort_order) VALUES (?, ?, ?, ?, ?)', [defId, prog, letterCode, `PEO-${letterCode}`, idx]);
+    return defId;
+  }
+  const defId = `${prog}:SO-${letterCode}`;
+  await execRun(db, 'INSERT OR IGNORE INTO so_definitions (id, program_code, letter_code, code, sort_order) VALUES (?, ?, ?, ?, ?)', [defId, prog, letterCode, `SO-${letterCode}`, idx]);
+  return defId;
+}
+
 async function syncObeItemsTable(db, table, versionId, items) {
   const incomingKeys = new Set(items.map((it, idx) => String((it && it.id) ?? idx + 1)));
   if (!incomingKeys.size) {
@@ -1969,83 +2423,79 @@ async function syncObeItemsTable(db, table, versionId, items) {
     }
   }
 
-  let stmts;
+  const vMeta = (await queryOne(db, 'SELECT version_year, is_locked FROM obe_versions WHERE id = ? LIMIT 1', [versionId])) || {};
+  const verYear = Number(vMeta.version_year || new Date().getFullYear());
+  const isLocked = Number(vMeta.is_locked || 0);
+  const defCol = table === 'obe_graduate_attributes' ? 'ga_definition_id' : (table === 'obe_peos' ? 'peo_definition_id' : 'so_definition_id');
+
+  const getVerNum = async (defId, itemId) => {
+    const cur = await queryOne(db, `SELECT item_version_number FROM ${table} WHERE id = ? LIMIT 1`, [itemId]);
+    if (cur && cur.item_version_number !== null && cur.item_version_number !== undefined) return Number(cur.item_version_number);
+    const mx = await queryOne(db, `SELECT COALESCE(MAX(item_version_number), 0) AS m FROM ${table} WHERE ${defCol} = ?`, [defId]);
+    return Number((mx && mx.m) || 0) + 1;
+  };
+
+  const stmts = [];
   if (table === 'obe_graduate_attributes') {
-    const upsertSql = `INSERT INTO obe_graduate_attributes (id, version_id, item_key, code, domain, title, description, governing_level, core_value_focus, status, sort_order)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    const upsertSql = `INSERT INTO obe_graduate_attributes (id, ga_definition_id, version_id, item_key, letter_code, code, item_version_number, item_version_label, version_year, domain, title, description, governing_level, core_value_focus, status, is_locked, sort_order)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
        ON CONFLICT(id) DO UPDATE SET
-         code = excluded.code,
-         domain = excluded.domain,
-         title = excluded.title,
-         description = excluded.description,
-         governing_level = excluded.governing_level,
-         core_value_focus = excluded.core_value_focus,
-         status = excluded.status,
-         sort_order = excluded.sort_order`;
-    stmts = items.map((it, idx) => {
+         letter_code = excluded.letter_code, code = excluded.code, domain = excluded.domain, title = excluded.title, description = excluded.description,
+         governing_level = excluded.governing_level, core_value_focus = excluded.core_value_focus, status = excluded.status, sort_order = excluded.sort_order`;
+    for (let idx = 0; idx < items.length; idx++) {
+      const it = items[idx];
       const k = String((it && it.id) ?? idx + 1);
-      return db.prepare(upsertSql).bind(
-        `${versionId}:${k}`,
-        versionId,
-        k,
-        String((it && it.code) || ''),
-        String((it && (it.domain ?? it.category)) || ''),
-        String((it && it.title) || ''),
-        String((it && (it.desc ?? it.description)) || ''),
-        String((it && it.governingLevel) || 'Institutional'),
-        String((it && it.coreValueFocus) || ''),
-        String((it && it.status) || 'Active'),
-        idx
-      );
-    });
+      const letCode = resolveLetterCode(k);
+      const defId = await ensureOutcomeDefinition(db, table, versionId, letCode, idx);
+      const itemId = `${versionId}:${k}`;
+      const vNum = await getVerNum(defId, itemId);
+      const codeStr = String((it && it.code) || `GA-${letCode}`);
+      stmts.push(db.prepare(upsertSql).bind(
+        itemId, defId, versionId, k, letCode, codeStr, vNum, `${codeStr} v${vNum}`, verYear,
+        String((it && (it.domain ?? it.category)) || ''), String((it && it.title) || ''), String((it && (it.desc ?? it.description)) || ''),
+        String((it && it.governingLevel) || 'Institutional'), String((it && it.coreValueFocus) || ''), String((it && it.status) || 'Active'), isLocked, idx
+      ));
+    }
   } else if (table === 'obe_student_outcomes') {
-    const upsertSql = `INSERT INTO obe_student_outcomes (id, version_id, item_key, code, domain, title, description, target_horizon, statutory_basis, sort_order)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    const upsertSql = `INSERT INTO obe_student_outcomes (id, so_definition_id, version_id, item_key, letter_code, code, item_version_number, item_version_label, version_year, domain, title, description, target_horizon, statutory_basis, status, is_locked, sort_order)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
        ON CONFLICT(id) DO UPDATE SET
-         code = excluded.code,
-         domain = excluded.domain,
-         title = excluded.title,
-         description = excluded.description,
-         target_horizon = excluded.target_horizon,
-         statutory_basis = excluded.statutory_basis,
-         sort_order = excluded.sort_order`;
-    stmts = items.map((it, idx) => {
+         letter_code = excluded.letter_code, code = excluded.code, domain = excluded.domain, title = excluded.title, description = excluded.description,
+         target_horizon = excluded.target_horizon, statutory_basis = excluded.statutory_basis, status = excluded.status, sort_order = excluded.sort_order`;
+    for (let idx = 0; idx < items.length; idx++) {
+      const it = items[idx];
       const k = String((it && it.id) ?? idx + 1);
-      return db.prepare(upsertSql).bind(
-        `${versionId}:${k}`,
-        versionId,
-        k,
-        String((it && it.code) || ''),
-        String((it && it.domain) || ''),
-        String((it && it.title) || ''),
-        String((it && (it.desc ?? it.description)) || ''),
-        String((it && it.targetHorizon) || 'By Graduation'),
-        String((it && it.statutoryBasis) || 'CHED CMO No. 92, s. 2017 § 6.2'),
-        idx
-      );
-    });
+      const letCode = resolveLetterCode(k);
+      const defId = await ensureOutcomeDefinition(db, table, versionId, letCode, idx);
+      const itemId = `${versionId}:${k}`;
+      const vNum = await getVerNum(defId, itemId);
+      const codeStr = String((it && it.code) || `SO-${letCode}`);
+      stmts.push(db.prepare(upsertSql).bind(
+        itemId, defId, versionId, k, letCode, codeStr, vNum, `${codeStr} v${vNum}`, verYear,
+        String((it && it.domain) || ''), String((it && it.title) || ''), String((it && (it.desc ?? it.description)) || ''),
+        String((it && it.targetHorizon) || 'By Graduation'), String((it && it.statutoryBasis) || 'CHED CMO No. 92, s. 2017 § 6.2'),
+        String((it && it.status) || 'Active'), isLocked, idx
+      ));
+    }
   } else {
-    const upsertSql = `INSERT INTO ${table} (id, version_id, item_key, code, domain, title, description, sort_order)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    const upsertSql = `INSERT INTO ${table} (id, peo_definition_id, version_id, item_key, letter_code, code, item_version_number, item_version_label, version_year, domain, title, description, status, is_locked, sort_order)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
        ON CONFLICT(id) DO UPDATE SET
-         code = excluded.code,
-         domain = excluded.domain,
-         title = excluded.title,
-         description = excluded.description,
-         sort_order = excluded.sort_order`;
-    stmts = items.map((it, idx) => {
+         letter_code = excluded.letter_code, code = excluded.code, domain = excluded.domain, title = excluded.title, description = excluded.description, status = excluded.status, sort_order = excluded.sort_order`;
+    for (let idx = 0; idx < items.length; idx++) {
+      const it = items[idx];
       const k = String((it && it.id) ?? idx + 1);
-      return db.prepare(upsertSql).bind(
-        `${versionId}:${k}`,
-        versionId,
-        k,
-        String((it && it.code) || ''),
-        String((it && it.domain) || ''),
-        String((it && it.title) || ''),
-        String((it && (it.desc ?? it.description)) || ''),
-        idx
-      );
-    });
+      const letCode = resolveLetterCode(k);
+      const defId = await ensureOutcomeDefinition(db, table, versionId, letCode, idx);
+      const itemId = `${versionId}:${k}`;
+      const vNum = await getVerNum(defId, itemId);
+      const codeStr = String((it && it.code) || `PEO-${letCode}`);
+      stmts.push(db.prepare(upsertSql).bind(
+        itemId, defId, versionId, k, letCode, codeStr, vNum, `${codeStr} v${vNum}`, verYear,
+        String((it && it.domain) || ''), String((it && it.title) || ''), String((it && (it.desc ?? it.description)) || ''),
+        String((it && it.status) || 'Active'), isLocked, idx
+      ));
+    }
   }
 
   await runBatchChunked(db, stmts, 50);
@@ -2059,7 +2509,7 @@ async function handleObe(db, request, url) {
     const activeSoId = url.searchParams.get('soVersionId') || (await resolveObeActiveVersion(db, 'so', 'SO-2026'));
 
     const [, itemsByVer, mvvStatements] = await buildObeVersionsPayload(db);
-    const { soPeoMappings, peoGaMappings, gaMvvMappings } = await fetchObeMappings(db, false);
+    const { soPeoMappings, peoGaMappings } = await fetchObeMappings(db);
 
     return jsonOk({
       gas: (itemsByVer.ga && itemsByVer.ga[activeGaId]) || [],
@@ -2068,27 +2518,87 @@ async function handleObe(db, request, url) {
       mvvStatements,
       soPeoMappings,
       peoGaMappings,
-      gaMvvMappings,
     });
   }
 
   if (method === 'POST' || method === 'PUT') {
     const body = await readJsonBody(request);
+    if (body && body.action === 'create_item_version') {
+      const domain = String(body.domain || '').trim().toLowerCase();
+      const defId = String(body.definitionId || '').trim();
+      const cfgMap = {
+        ga:  { def: 'ga_definitions',  tbl: 'obe_graduate_attributes', col: 'ga_definition_id' },
+        peo: { def: 'peo_definitions', tbl: 'obe_peos',                col: 'peo_definition_id' },
+        so:  { def: 'so_definitions',  tbl: 'obe_student_outcomes',    col: 'so_definition_id' },
+        clo: { def: 'clo_definitions', tbl: 'course_learning_outcomes',col: 'clo_definition_id' },
+      };
+      const cfg = cfgMap[domain];
+      if (!cfg || !defId) return jsonError('Valid domain (ga, peo, so, clo) and definitionId are required', 400);
+      const defRow = await queryOne(db, `SELECT * FROM ${cfg.def} WHERE id = ? LIMIT 1`, [defId]);
+      if (!defRow) return jsonError(`Definition '${defId}' not found`, 404);
+      const mxRow = await queryOne(db, `SELECT COALESCE(MAX(item_version_number), 0) AS m FROM ${cfg.tbl} WHERE ${cfg.col} = ?`, [defId]);
+      const nextNum = Number((mxRow && mxRow.m) || 0) + 1;
+      const code = String(defRow.code);
+      const letCode = String(defRow.letter_code);
+      const newLabel = `${code} v${nextNum}`;
+      const newId = `${defId}:v${nextNum}`;
+      const verYear = Number.isFinite(Number(body.versionYear)) ? Number(body.versionYear) : new Date().getFullYear();
+      const parentItemId = body.parentItemId ? String(body.parentItemId) : null;
+
+      if (domain === 'clo') {
+        await execRun(db,
+          `INSERT INTO course_learning_outcomes
+           (id, clo_definition_id, clo_version_id, course_id, item_key, letter_code, code,
+            item_version_number, item_version_label, version_year, parent_item_id, statement, cognitive_level, status, is_locked, sort_order)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?)`,
+          [newId, defId, body.versionId ? String(body.versionId) : null, Number(defRow.course_id), letCode, letCode, code, nextNum, newLabel, verYear, parentItemId, String(body.statement ?? body.title ?? ''), String(body.cognitiveLevel ?? 'Apply'), String(body.status ?? 'Draft Variant'), Number(defRow.sort_order || 0)]
+        );
+      } else if (domain === 'ga') {
+        await execRun(db,
+          `INSERT INTO obe_graduate_attributes
+           (id, ga_definition_id, version_id, item_key, letter_code, code,
+            item_version_number, item_version_label, version_year, parent_item_id, domain, title, description, governing_level, core_value_focus, status, is_locked, sort_order)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?)`,
+          [newId, defId, body.versionId ? String(body.versionId) : null, String(Number(defRow.sort_order || 0) + 1), letCode, code, nextNum, newLabel, verYear, parentItemId, String(body.itemDomain ?? ''), String(body.title ?? ''), String(body.description ?? body.desc ?? ''), String(defRow.governing_level || 'Institutional'), String(body.coreValueFocus ?? ''), String(body.status ?? 'Draft Variant'), Number(defRow.sort_order || 0)]
+        );
+      } else if (domain === 'peo') {
+        await execRun(db,
+          `INSERT INTO obe_peos
+           (id, peo_definition_id, version_id, item_key, letter_code, code,
+            item_version_number, item_version_label, version_year, parent_item_id, domain, title, description, status, is_locked, sort_order)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?)`,
+          [newId, defId, body.versionId ? String(body.versionId) : null, String(Number(defRow.sort_order || 0) + 1), letCode, code, nextNum, newLabel, verYear, parentItemId, String(body.itemDomain ?? ''), String(body.title ?? ''), String(body.description ?? body.desc ?? ''), String(body.status ?? 'Draft Variant'), Number(defRow.sort_order || 0)]
+        );
+      } else {
+        await execRun(db,
+          `INSERT INTO obe_student_outcomes
+           (id, so_definition_id, version_id, item_key, letter_code, code,
+            item_version_number, item_version_label, version_year, parent_item_id, domain, title, description, target_horizon, statutory_basis, status, is_locked, sort_order)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?)`,
+          [newId, defId, body.versionId ? String(body.versionId) : null, letCode, letCode, code, nextNum, newLabel, verYear, parentItemId, String(body.itemDomain ?? ''), String(body.title ?? ''), String(body.description ?? body.desc ?? ''), String(body.targetHorizon ?? 'By Graduation'), String(body.statutoryBasis ?? 'CHED CMO No. 92, s. 2017 § 6.2'), String(body.status ?? 'Draft Variant'), Number(defRow.sort_order || 0)]
+        );
+      }
+      return jsonOk({ created: true, itemId: newId, itemVersionNumber: nextNum, itemVersionLabel: newLabel });
+    }
     if (Array.isArray(body.gas)) {
       const verId = String(body.gaVersionId ?? (await resolveObeActiveVersion(db, 'ga', 'GA-2024')));
+      await assertObeVersionUnlocked(db, verId);
       await syncObeItemsTable(db, 'obe_graduate_attributes', verId, body.gas);
     }
     if (Array.isArray(body.peos)) {
       const verId = String(body.peoVersionId ?? (await resolveObeActiveVersion(db, 'peo', 'PEO-2026')));
+      await assertObeVersionUnlocked(db, verId);
       await syncObeItemsTable(db, 'obe_peos', verId, body.peos);
     }
     if (Array.isArray(body.sos)) {
       const verId = String(body.soVersionId ?? (await resolveObeActiveVersion(db, 'so', 'SO-2026')));
+      await assertObeVersionUnlocked(db, verId);
       await syncObeItemsTable(db, 'obe_student_outcomes', verId, body.sos);
     }
 
     if (Array.isArray(body.mvvStatements)) {
       const mvvVerId = String(body.mvvVersionId ?? (await resolveObeActiveVersion(db, 'mvv', 'MVV-2025')));
+      await assertObeVersionUnlocked(db, mvvVerId);
       const mvvSql = `INSERT INTO obe_mvv_statements (id, version_id, item_key, code, statement_type, title, statement_text, status, sort_order)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
          ON CONFLICT(id) DO UPDATE SET
@@ -2120,6 +2630,12 @@ async function handleObe(db, request, url) {
     if (body.soPeoLinks && typeof body.soPeoLinks === 'object' && !Array.isArray(body.soPeoLinks)) {
       const soVer = String(body.soVersionId ?? (await resolveObeActiveVersion(db, 'so', 'SO-2026')));
       const peoVer = String(body.peoVersionId ?? (await resolveObeActiveVersion(db, 'peo', 'PEO-2026')));
+      let mapId = String(body.curriculumMapId || '').trim();
+      if (!mapId) {
+        const mr = await queryFirst(db, 'SELECT id FROM curriculum_maps WHERE so_version_id = ? AND peo_version_id = ? ORDER BY map_year DESC LIMIT 1', [soVer, peoVer]);
+        mapId = (mr && mr.id) || 'CM-BSCpE-2026';
+      }
+      await assertCurriculumMapUnlocked(db, mapId);
 
       const soMap = {};
       for (const r of await queryAll(db, 'SELECT id, item_key FROM obe_student_outcomes WHERE version_id = ?', [soVer])) {
@@ -2130,25 +2646,18 @@ async function handleObe(db, request, url) {
         peoMap[String(r.item_key)] = r.id;
       }
 
-      const soIds = Object.values(soMap);
-      const peoIds = Object.values(peoMap);
-      if (soIds.length && peoIds.length) {
-        const sp = soIds.map(() => '?').join(',');
-        const pp = peoIds.map(() => '?').join(',');
-        await execRun(db, `DELETE FROM so_peo_mappings WHERE so_id IN (${sp}) AND peo_id IN (${pp})`, [
-          ...soIds,
-          ...peoIds,
-        ]);
+      if (Object.keys(soMap).length && Object.keys(peoMap).length) {
+        await execRun(db, 'DELETE FROM so_peo_mappings WHERE curriculum_map_id = ?', [mapId]);
 
-        const insSql = `INSERT INTO so_peo_mappings (so_id, peo_id, alignment_notes) VALUES (?, ?, ?)
-           ON CONFLICT(so_id, peo_id) DO UPDATE SET alignment_notes = excluded.alignment_notes`;
+        const insSql = `INSERT INTO so_peo_mappings (curriculum_map_id, so_id, peo_id, alignment_notes) VALUES (?, ?, ?, ?)
+           ON CONFLICT(curriculum_map_id, so_id, peo_id) DO UPDATE SET alignment_notes = excluded.alignment_notes`;
         const stmts = [];
         for (const [soKey, peoKeys] of Object.entries(body.soPeoLinks)) {
           const soId = soMap[String(soKey).toLowerCase()] ?? soMap[soKey] ?? null;
           if (!soId || !Array.isArray(peoKeys)) continue;
           for (const pk of peoKeys) {
             const peoId = peoMap[String(pk)] ?? null;
-            if (peoId) stmts.push(db.prepare(insSql).bind(soId, peoId, 'UI matrix mapping'));
+            if (peoId) stmts.push(db.prepare(insSql).bind(mapId, soId, peoId, 'UI matrix mapping'));
           }
         }
         await runBatchChunked(db, stmts, 50);
@@ -2158,6 +2667,12 @@ async function handleObe(db, request, url) {
     if (body.peoGaLinks && typeof body.peoGaLinks === 'object' && !Array.isArray(body.peoGaLinks)) {
       const peoVer = String(body.peoVersionId ?? (await resolveObeActiveVersion(db, 'peo', 'PEO-2026')));
       const gaVer = String(body.gaVersionId ?? (await resolveObeActiveVersion(db, 'ga', 'GA-2024')));
+      let mapId = String(body.curriculumMapId || '').trim();
+      if (!mapId) {
+        const mr = await queryFirst(db, 'SELECT id FROM curriculum_maps WHERE peo_version_id = ? AND ga_version_id = ? ORDER BY map_year DESC LIMIT 1', [peoVer, gaVer]);
+        mapId = (mr && mr.id) || 'CM-BSCpE-2026';
+      }
+      await assertCurriculumMapUnlocked(db, mapId);
 
       const peoMap = {};
       for (const r of await queryAll(db, 'SELECT id, item_key FROM obe_peos WHERE version_id = ?', [peoVer])) {
@@ -2168,64 +2683,18 @@ async function handleObe(db, request, url) {
         gaMap[String(r.item_key)] = r.id;
       }
 
-      const peoIds = Object.values(peoMap);
-      const gaIds = Object.values(gaMap);
-      if (peoIds.length && gaIds.length) {
-        const pp = peoIds.map(() => '?').join(',');
-        const gp = gaIds.map(() => '?').join(',');
-        await execRun(db, `DELETE FROM peo_ga_mappings WHERE peo_id IN (${pp}) AND ga_id IN (${gp})`, [
-          ...peoIds,
-          ...gaIds,
-        ]);
+      if (Object.keys(peoMap).length && Object.keys(gaMap).length) {
+        await execRun(db, 'DELETE FROM peo_ga_mappings WHERE curriculum_map_id = ?', [mapId]);
 
-        const insSql = `INSERT INTO peo_ga_mappings (peo_id, ga_id, alignment_notes) VALUES (?, ?, ?)
-           ON CONFLICT(peo_id, ga_id) DO UPDATE SET alignment_notes = excluded.alignment_notes`;
+        const insSql = `INSERT INTO peo_ga_mappings (curriculum_map_id, peo_id, ga_id, alignment_notes) VALUES (?, ?, ?, ?)
+           ON CONFLICT(curriculum_map_id, peo_id, ga_id) DO UPDATE SET alignment_notes = excluded.alignment_notes`;
         const stmts = [];
         for (const [peoKey, gaKeys] of Object.entries(body.peoGaLinks)) {
           const peoId = peoMap[String(peoKey)] ?? null;
           if (!peoId || !Array.isArray(gaKeys)) continue;
           for (const gk of gaKeys) {
             const gaId = gaMap[String(gk)] ?? null;
-            if (gaId) stmts.push(db.prepare(insSql).bind(peoId, gaId, 'UI matrix mapping'));
-          }
-        }
-        await runBatchChunked(db, stmts, 50);
-      }
-    }
-
-    if (body.gaMvvLinks && typeof body.gaMvvLinks === 'object' && !Array.isArray(body.gaMvvLinks)) {
-      const gaVer = String(body.gaVersionId ?? (await resolveObeActiveVersion(db, 'ga', 'GA-2024')));
-      const mvvVer = String(body.mvvVersionId ?? (await resolveObeActiveVersion(db, 'mvv', 'MVV-2025')));
-
-      const gaMap = {};
-      for (const r of await queryAll(db, 'SELECT id, item_key FROM obe_graduate_attributes WHERE version_id = ?', [gaVer])) {
-        gaMap[String(r.item_key)] = r.id;
-      }
-      const mvvMap = {};
-      for (const r of await queryAll(db, 'SELECT id, item_key FROM obe_mvv_statements WHERE version_id = ?', [mvvVer])) {
-        mvvMap[r.id] = r.id;
-        mvvMap[r.item_key] = r.id;
-      }
-
-      const gaIds = Object.values(gaMap);
-      const msIds = Array.from(new Set(Object.values(mvvMap)));
-      if (gaIds.length && msIds.length) {
-        const gp = gaIds.map(() => '?').join(',');
-        const mp = msIds.map(() => '?').join(',');
-        await execRun(db, `DELETE FROM ga_mvv_mappings WHERE ga_id IN (${gp}) AND statement_id IN (${mp})`, [
-          ...gaIds,
-          ...msIds,
-        ]);
-
-        const insSql = `INSERT INTO ga_mvv_mappings (ga_id, statement_id, alignment_notes) VALUES (?, ?, ?)
-           ON CONFLICT(ga_id, statement_id) DO UPDATE SET alignment_notes = excluded.alignment_notes`;
-        const stmts = [];
-        for (const [gaKey, stmtKeys] of Object.entries(body.gaMvvLinks)) {
-          const gaId = gaMap[String(gaKey)] ?? null;
-          if (!gaId || !Array.isArray(stmtKeys)) continue;
-          for (const sk of stmtKeys) {
-            const stmtId = mvvMap[String(sk)] ?? null;
-            if (stmtId) stmts.push(db.prepare(insSql).bind(gaId, stmtId, 'UI matrix mapping'));
+            if (gaId) stmts.push(db.prepare(insSql).bind(mapId, peoId, gaId, 'UI matrix mapping'));
           }
         }
         await runBatchChunked(db, stmts, 50);
@@ -2256,17 +2725,38 @@ async function upsertCurriculumEdition(db, ed) {
   const sysId = sysTypes[sysRaw] || 'sys-cms';
   const clonedFrom = ed.clonedFromCode && edCodes.has(String(ed.clonedFromCode)) ? String(ed.clonedFromCode) : null;
 
+  const curRow = await queryFirst(db, 'SELECT is_locked, curriculum_map_id FROM curriculum_editions WHERE code = ? LIMIT 1', [code]);
+  if (curRow && Number(curRow.is_locked) === 1) {
+    throw new HttpError(`Curriculum edition '${code}' is locked and cannot be modified.`, 409);
+  }
+  let cmapId = ed.curriculumMapId ?? ed.curriculum_map_id ?? (curRow ? curRow.curriculum_map_id : null) ?? null;
+  if (cmapId) {
+    const chk = await queryFirst(db, 'SELECT id FROM curriculum_maps WHERE id = ? LIMIT 1', [String(cmapId)]);
+    if (!chk) cmapId = null;
+  } else {
+    cmapId = null;
+  }
+  const yrMatch = code.match(/(\d{4})/);
+  const verYear = Number.isFinite(Number(ed.versionYear)) ? Number(ed.versionYear) : yrMatch ? Number(yrMatch[1]) : null;
+  const revDesc = String(ed.revisionDescription ?? ed.revision_description ?? '').trim() || null;
+  const isLocked = ed.isLocked || ed.is_locked ? 1 : 0;
+  const lockedAt = isLocked ? new Date().toISOString().slice(0, 19).replace('T', ' ') : null;
+
   await execRun(
     db,
-    `INSERT INTO curriculum_editions (code, program_code, system_type_id, title, academic_years, status, is_locked, cloned_from_code, description, effective_date, created_at, updated_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))
+    `INSERT INTO curriculum_editions (code, program_code, system_type_id, curriculum_map_id, version_year, title, academic_years, revision_description, status, is_locked, locked_at, cloned_from_code, description, effective_date, created_at, updated_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))
      ON CONFLICT(code) DO UPDATE SET
        program_code = excluded.program_code,
        system_type_id = excluded.system_type_id,
+       curriculum_map_id = excluded.curriculum_map_id,
+       version_year = excluded.version_year,
        title = excluded.title,
        academic_years = excluded.academic_years,
+       revision_description = excluded.revision_description,
        status = excluded.status,
        is_locked = excluded.is_locked,
+       locked_at = excluded.locked_at,
        cloned_from_code = excluded.cloned_from_code,
        description = excluded.description,
        effective_date = excluded.effective_date,
@@ -2275,10 +2765,14 @@ async function upsertCurriculumEdition(db, ed) {
       code,
       prog,
       sysId,
+      cmapId,
+      verYear,
       String(ed.title ?? `${code} Curriculum`),
       String(ed.academicYears ?? ed.academic_years ?? 'AY 2026–2030'),
+      revDesc,
       String(ed.status ?? 'Draft'),
-      ed.isLocked || ed.is_locked ? 1 : 0,
+      isLocked,
+      lockedAt,
       clonedFrom,
       String(ed.description ?? ''),
       ed.effectiveDate ?? ed.effective_date ?? null,
@@ -2380,6 +2874,56 @@ async function handleVersions(db, request) {
 
   if (method === 'POST' || method === 'PUT') {
     const body = await readJsonBody(request);
+    const action = String(body.action || '').trim().toLowerCase();
+
+    if (['submit_approval', 'approve', 'return'].includes(action)) {
+      const targetType = String(body.targetType || 'curriculum_edition');
+      const editionCode = targetType === 'curriculum_edition' ? String(body.editionCode || '').trim() : null;
+      const cmapId = targetType === 'curriculum_map' ? String(body.curriculumMapId || '').trim() : null;
+      const actorId = String(body.userId || 'usr-pd-bscpe').trim();
+      const nowIso = new Date().toISOString().slice(0, 19).replace('T', ' ');
+
+      if (action === 'submit_approval') {
+        const schoolId = String(body.schoolId || 'soe').trim();
+        const reqId = `APR-${Date.now().toString(36).toUpperCase()}`;
+        await execRun(
+          db,
+          `INSERT INTO approval_requests (id, target_type, edition_code, curriculum_map_id, school_id, submitted_by_user_id, submitted_at, status, submission_notes)
+           VALUES (?, ?, ?, ?, ?, ?, datetime('now'), 'Pending', ?)`,
+          [reqId, targetType, editionCode, cmapId, schoolId, actorId, String(body.notes || '')]
+        );
+        if (targetType === 'curriculum_edition' && editionCode) {
+          await execRun(db, "UPDATE curriculum_editions SET status = 'Pending Approval', updated_at = datetime('now') WHERE code = ? AND is_locked = 0", [editionCode]);
+        } else if (targetType === 'curriculum_map' && cmapId) {
+          await execRun(db, "UPDATE curriculum_maps SET status = 'Pending Approval' WHERE id = ? AND is_locked = 0", [cmapId]);
+        }
+        return jsonOk({ id: reqId, status: 'Pending' });
+      }
+      if (action === 'approve') {
+        const reqId = String(body.requestId || '').trim();
+        const remarks = String(body.remarks || 'Approved and locked by Executive Director.');
+        if (reqId) {
+          await execRun(db, "UPDATE approval_requests SET status = 'Approved', reviewed_by_user_id = ?, reviewed_at = datetime('now'), review_remarks = ? WHERE id = ?", [actorId, remarks, reqId]);
+        }
+        if (targetType === 'curriculum_edition' && editionCode) {
+          await execRun(db, "UPDATE curriculum_editions SET status = 'Active', is_locked = 1, locked_at = datetime('now'), updated_at = datetime('now') WHERE code = ?", [editionCode]);
+        } else if (targetType === 'curriculum_map' && cmapId) {
+          await execRun(db, "UPDATE curriculum_maps SET status = 'ACTIVE', is_locked = 1, locked_at = datetime('now'), approved_by_user_id = ? WHERE id = ?", [actorId, cmapId]);
+        }
+        return jsonOk({ status: 'Approved', lockedAt: nowIso });
+      }
+      const reqId = String(body.requestId || '').trim();
+      const remarks = String(body.remarks || 'Returned for revision.');
+      if (reqId) {
+        await execRun(db, "UPDATE approval_requests SET status = 'Returned', reviewed_by_user_id = ?, reviewed_at = datetime('now'), review_remarks = ? WHERE id = ?", [actorId, remarks, reqId]);
+      }
+      if (targetType === 'curriculum_edition' && editionCode) {
+        await execRun(db, "UPDATE curriculum_editions SET status = 'Draft', updated_at = datetime('now') WHERE code = ? AND is_locked = 0", [editionCode]);
+      } else if (targetType === 'curriculum_map' && cmapId) {
+        await execRun(db, "UPDATE curriculum_maps SET status = 'Draft' WHERE id = ? AND is_locked = 0", [cmapId]);
+      }
+      return jsonOk({ status: 'Returned' });
+    }
 
     if (body.edition && typeof body.edition === 'object' && !Array.isArray(body.edition)) {
       await upsertCurriculumEdition(db, body.edition);
@@ -2393,8 +2937,9 @@ async function handleVersions(db, request) {
     }
 
     if (Array.isArray(body.curriculumMaps)) {
-      const edCodes = new Set((await queryAll(db, 'SELECT code FROM curriculum_editions')).map((r) => r.code));
+      const progCodes = new Set((await queryAll(db, 'SELECT code FROM programs')).map((r) => r.code));
       const verIds = new Set((await queryAll(db, 'SELECT id FROM obe_versions')).map((r) => r.id));
+      const lockedMapIds = new Set((await queryAll(db, 'SELECT id FROM curriculum_maps WHERE is_locked = 1')).map((r) => r.id));
       const userLookup = {};
       const userIds = new Set();
       for (const u of await queryAll(db, 'SELECT id, first_name, last_name FROM users')) {
@@ -2412,28 +2957,37 @@ async function handleVersions(db, request) {
         return fallback;
       };
 
-      const mapSql = `INSERT INTO curriculum_maps (id, name, edition_code, so_version_id, peo_version_id, ga_version_id, mvv_version_id, map_revision, status, created_at, notes, approved_by_user_id, sort_order)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      const mapSql = `INSERT INTO curriculum_maps (id, name, program_code, map_year, so_version_id, peo_version_id, ga_version_id, mvv_version_id, map_revision, status, is_locked, locked_at, created_at, notes, approved_by_user_id, sort_order)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
          ON CONFLICT(id) DO UPDATE SET
            name = excluded.name,
-           edition_code = excluded.edition_code,
+           program_code = excluded.program_code,
+           map_year = excluded.map_year,
            so_version_id = excluded.so_version_id,
            peo_version_id = excluded.peo_version_id,
            ga_version_id = excluded.ga_version_id,
            mvv_version_id = excluded.mvv_version_id,
            map_revision = excluded.map_revision,
            status = excluded.status,
+           is_locked = excluded.is_locked,
+           locked_at = excluded.locked_at,
            created_at = excluded.created_at,
            notes = excluded.notes,
            approved_by_user_id = excluded.approved_by_user_id,
            sort_order = excluded.sort_order`;
 
-      const incomingMapIds = new Set();
-      const mapStmts = body.curriculumMaps.map((cm, idx) => {
+      const mapStmts = [];
+      body.curriculumMaps.forEach((cm, idx) => {
         const id = String((cm && cm.id) || `cm_${idx}`);
-        incomingMapIds.add(id);
-        const edCand = String((cm && (cm.editionCode ?? cm.curriculumVersion)) || '').replace(/ /g, '');
-        const edCode = edCodes.has(edCand) ? edCand : 'CPE2026';
+        if (lockedMapIds.has(id)) return;
+        const progCand = String((cm && (cm.programCode ?? cm.program)) || 'BSCpE');
+        const progCode = progCodes.has(progCand) ? progCand : 'BSCpE';
+        const yrMatch = id.match(/(\d{4})/);
+        const mapYear = Number.isFinite(Number(cm && cm.mapYear))
+          ? Number(cm.mapYear)
+          : yrMatch
+            ? Number(yrMatch[1])
+            : new Date().getFullYear();
 
         let appUserId = null;
         if (cm && cm.approvedByUserId && userIds.has(String(cm.approvedByUserId))) {
@@ -2442,33 +2996,31 @@ async function handleVersions(db, request) {
           const k = String(cm.approvedBy).trim().toLowerCase();
           appUserId = userLookup[k] || 'usr-exd-soe';
         }
+        const isLocked = cm && (cm.isLocked || cm.is_locked) ? 1 : 0;
+        const lockedAt = isLocked ? (cm.lockedAt || new Date().toISOString().slice(0, 19).replace('T', ' ')) : null;
 
-        return db.prepare(mapSql).bind(
-          id,
-          String((cm && cm.name) || id),
-          edCode,
-          normVer(cm && cm.soVersionId, cm && cm.soVersion, 'SO-2026'),
-          normVer(cm && cm.peoVersionId, cm && cm.peoVersion, 'PEO-2026'),
-          normVer(cm && cm.gaVersionId, cm && cm.gaVersion, 'GA-2024'),
-          normVer(cm && cm.mvvVersionId, cm && cm.mvvVersion, 'MVV-2025'),
-          (cm && cm.mapRevision) ?? null,
-          String((cm && cm.status) ?? 'ACTIVE'),
-          (cm && cm.createdAt) ?? null,
-          (cm && cm.notes) ?? null,
-          appUserId,
-          idx
+        mapStmts.push(
+          db.prepare(mapSql).bind(
+            id,
+            String((cm && cm.name) || id),
+            progCode,
+            mapYear,
+            normVer(cm && cm.soVersionId, cm && cm.soVersion, 'SO-2026'),
+            normVer(cm && cm.peoVersionId, cm && cm.peoVersion, 'PEO-2026'),
+            normVer(cm && cm.gaVersionId, cm && cm.gaVersion, 'GA-2024'),
+            normVer(cm && cm.mvvVersionId, cm && cm.mvvVersion, 'MVV-2025'),
+            (cm && cm.mapRevision) ?? null,
+            String((cm && cm.status) ?? 'Draft'),
+            isLocked,
+            lockedAt,
+            (cm && cm.createdAt) ?? null,
+            (cm && cm.notes) ?? null,
+            appUserId,
+            idx
+          )
         );
       });
       await runBatchChunked(db, mapStmts, 50);
-
-      if (incomingMapIds.size) {
-        const existingMaps = await queryAll(db, 'SELECT id FROM curriculum_maps');
-        const toDel = existingMaps.map((r) => r.id).filter((id) => !incomingMapIds.has(id));
-        for (const chunk of chunkArray(toDel, 50)) {
-          const ph = chunk.map(() => '?').join(',');
-          await execRun(db, `DELETE FROM curriculum_maps WHERE id IN (${ph})`, chunk);
-        }
-      }
     }
 
     if (body.domain && Array.isArray(body.items)) {
@@ -2487,23 +3039,28 @@ async function handleVersions(db, request) {
       });
 
       if (!incomingVerIds.size) {
-        await execRun(db, 'DELETE FROM obe_versions WHERE domain = ?', [domain]);
+        await execRun(db, 'DELETE FROM obe_versions WHERE domain = ? AND is_locked = 0', [domain]);
       } else {
-        const existing = await queryAll(db, 'SELECT id FROM obe_versions WHERE domain = ?', [domain]);
+        const existing = await queryAll(db, 'SELECT id FROM obe_versions WHERE domain = ? AND is_locked = 0', [domain]);
         const toDel = existing.map((r) => r.id).filter((id) => !incomingVerIds.has(id));
         for (const chunk of chunkArray(toDel, 50)) {
           const ph = chunk.map(() => '?').join(',');
-          await execRun(db, `DELETE FROM obe_versions WHERE domain = ? AND id IN (${ph})`, [domain, ...chunk]);
+          await execRun(db, `DELETE FROM obe_versions WHERE domain = ? AND is_locked = 0 AND id IN (${ph})`, [domain, ...chunk]);
         }
       }
 
-      const upsertVerSql = `INSERT INTO obe_versions (id, domain, program_code, name, standard, status, effective, notes, parent_version_id, sort_order)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      const lockedVerIds = new Set((await queryAll(db, 'SELECT id FROM obe_versions WHERE is_locked = 1')).map((r) => r.id));
+
+      const upsertVerSql = `INSERT INTO obe_versions (id, domain, program_code, version_year, name, standard, status, is_locked, locked_at, effective, notes, parent_version_id, sort_order)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
          ON CONFLICT(id) DO UPDATE SET
            program_code = excluded.program_code,
+           version_year = excluded.version_year,
            name = excluded.name,
            standard = excluded.standard,
            status = excluded.status,
+           is_locked = excluded.is_locked,
+           locked_at = excluded.locked_at,
            effective = excluded.effective,
            notes = excluded.notes,
            parent_version_id = excluded.parent_version_id,
@@ -2518,9 +3075,11 @@ async function handleVersions(db, request) {
               ? 'obe_student_outcomes'
               : null;
 
-      const verStmts = body.items.map((itemRaw, idx) => {
+      const verStmts = [];
+      body.items.forEach((itemRaw, idx) => {
         const item = itemRaw || {};
         const id = String(item.id || `${domain}_${idx}`);
+        if (lockedVerIds.has(id)) return;
         let parent = item.parentMvvId ?? item.parentGaId ?? item.parentPeoId ?? item.parentVersionId ?? null;
         if (parent && !verIds.has(parent)) parent = null;
         const prog =
@@ -2529,18 +3088,31 @@ async function handleVersions(db, request) {
             : ['peo', 'so'].includes(domain)
               ? 'BSCpE'
               : null;
+        const yrMatch = id.match(/(\d{4})/);
+        const verYear = Number.isFinite(Number(item.versionYear))
+          ? Number(item.versionYear)
+          : yrMatch
+            ? Number(yrMatch[1])
+            : new Date().getFullYear();
+        const isLocked = item.isLocked || item.is_locked ? 1 : 0;
+        const lockedAt = isLocked ? (item.lockedAt || new Date().toISOString().slice(0, 19).replace('T', ' ')) : null;
 
-        return db.prepare(upsertVerSql).bind(
-          id,
-          domain,
-          prog,
-          String(item.name || id),
-          item.standard ?? null,
-          String(item.status || 'ACTIVE'),
-          item.effective ?? null,
-          item.notes ?? null,
-          parent,
-          idx
+        verStmts.push(
+          db.prepare(upsertVerSql).bind(
+            id,
+            domain,
+            prog,
+            verYear,
+            String(item.name || id),
+            item.standard ?? null,
+            String(item.status || 'ACTIVE'),
+            isLocked,
+            lockedAt,
+            item.effective ?? null,
+            item.notes ?? null,
+            parent,
+            idx
+          )
         );
       });
       await runBatchChunked(db, verStmts, 50);
@@ -2858,6 +3430,7 @@ async function handleKv(db, request, url) {
 async function handleRegistrar(db, request, url) {
   const method = request.method;
   if (method === 'GET') {
+    const edition = (url.searchParams.get('edition') || 'CPE2026').trim();
     const sheetParam = url.searchParams.get('sheet');
     if (sheetParam !== null) {
       const sheet = Number(sheetParam);
@@ -2867,8 +3440,8 @@ async function handleRegistrar(db, request, url) {
           `SELECT rd.*, ce.title AS edition_title, ce.academic_years
            FROM registrar_documents rd
            JOIN curriculum_editions ce ON ce.code = rd.edition_code
-           WHERE rd.sheet_index = ?`,
-          [sheet]
+           WHERE rd.edition_code = ? AND rd.sheet_index = ?`,
+          [edition, sheet]
         );
         if (!row) return jsonError('Sheet not found', 404);
         return jsonOk({
@@ -2880,6 +3453,8 @@ async function handleRegistrar(db, request, url) {
           title: row.title,
           docHtml: row.doc_html,
           excelSheet: tryJsonParse(row.excel_sheet_json),
+          chedValidationStatus: row.ched_validation_status || 'Pending',
+          isCustomEdited: Number(row.is_custom_edited || 0) === 1,
           updatedAt: row.updated_at,
         });
       }
@@ -2892,7 +3467,9 @@ async function handleRegistrar(db, request, url) {
       `SELECT rd.*, ce.title AS edition_title, ce.academic_years
        FROM registrar_documents rd
        JOIN curriculum_editions ce ON ce.code = rd.edition_code
-       ORDER BY rd.sheet_index ASC`
+       WHERE rd.edition_code = ?
+       ORDER BY rd.sheet_index ASC`,
+      [edition]
     );
     for (const r of rows) {
       const idx = String(r.sheet_index);
@@ -2905,30 +3482,46 @@ async function handleRegistrar(db, request, url) {
         editionTitle: r.edition_title,
         academicYears: r.academic_years,
         title: r.title,
+        chedValidationStatus: r.ched_validation_status || 'Pending',
+        isCustomEdited: Number(r.is_custom_edited || 0) === 1,
         updatedAt: r.updated_at,
       });
     }
-    return jsonOk({ registrarDocs: docs, officialExcelSheets: excelSheets, registrarDocsMeta: meta });
+    return jsonOk({ edition, registrarDocs: docs, officialExcelSheets: excelSheets, registrarDocsMeta: meta });
   }
 
   if (method === 'PUT' || method === 'POST') {
     const body = await readJsonBody(request);
+    const edition = String(body.editionCode || body.edition || 'CPE2026').trim();
     const sheet = Number(body.sheet || 0);
     if (sheet < 1 || sheet > 7) return jsonError('Valid sheet index (1..7) required', 400);
+    const docTypes = { 1: 'flowchart', 2: 'prospectus', 3: 'prerequisites', 4: 'syllabi', 5: 'obe_matrix', 6: 'ched_comparison', 7: 'unit_summary' };
+    const docType = String(body.docType || docTypes[sheet] || `sheet_${sheet}`);
+    const title = String(body.title || `Sheet ${sheet}`);
+    const chedVal = String(body.chedValidationStatus || 'Pending');
+    const isCustom = body.isCustomEdited ? 1 : 0;
     await execRun(
       db,
-      `UPDATE registrar_documents
-       SET doc_html = COALESCE(?, doc_html),
-           excel_sheet_json = COALESCE(?, excel_sheet_json),
-           updated_at = datetime('now')
-       WHERE sheet_index = ?`,
+      `INSERT INTO registrar_documents (edition_code, sheet_index, doc_type, title, doc_html, excel_sheet_json, ched_validation_status, is_custom_edited, generated_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))
+       ON CONFLICT(edition_code, sheet_index) DO UPDATE SET
+         doc_html = COALESCE(excluded.doc_html, doc_html),
+         excel_sheet_json = COALESCE(excluded.excel_sheet_json, excel_sheet_json),
+         ched_validation_status = excluded.ched_validation_status,
+         is_custom_edited = excluded.is_custom_edited,
+         updated_at = datetime('now')`,
       [
-        body.docHtml !== undefined ? String(body.docHtml) : null,
-        body.excelSheet !== undefined ? JSON.stringify(body.excelSheet) : null,
+        edition,
         sheet,
+        docType,
+        title,
+        body.docHtml !== undefined ? String(body.docHtml) : '',
+        body.excelSheet !== undefined ? JSON.stringify(body.excelSheet) : '{}',
+        chedVal,
+        isCustom,
       ]
     );
-    return jsonOk({ sheet, updated: true });
+    return jsonOk({ editionCode: edition, sheet, updated: true });
   }
 
   return jsonError('Method not allowed', 405);

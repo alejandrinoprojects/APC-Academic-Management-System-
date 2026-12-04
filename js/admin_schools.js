@@ -203,18 +203,6 @@
         const bannerStyle = s.bannerImage 
           ? `style="background-image: url('${s.bannerImage}'); background-size: cover; background-position: center;"` 
           : '';
-        const effectiveLogo = s.logoImage || (s.id === 'soe' ? 'assets/exd_soe_logo_crop.png' : null);
-        const logoImg = effectiveLogo 
-          ? `<img src="${effectiveLogo}" class="w-full h-full object-contain p-1" alt="${s.name} Emblem" onerror="this.onerror=null; this.src='assets/card_emblem_ref.png';" />` 
-          : null;
-        const defaultTorchSvg = `<svg class="w-8 h-8 text-white" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <!-- Vector APC Torch & Signal Waves -->
-                  <circle cx="18" cy="18" r="15" stroke="white" stroke-width="1.2" stroke-dasharray="3 1.5"/>
-                  <path d="M12 14C14 11 18 10 24 12" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-                  <path d="M10 18C13 14 19 13 26 16" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-                  <path d="M14 26C14 22 17 20 22 20" stroke="white" stroke-width="2" stroke-linecap="round"/>
-                  <circle cx="18" cy="18" r="2.5" fill="#FFFFFF"/>
-                </svg>`;
         const programsHtml = getSchoolProgramsHtml(s.programs);
 
         return `
@@ -232,17 +220,8 @@
           <!-- Color-coded Horizontal Separator -->
           <div class="h-0.5 w-full" style="background-color: ${s.color};"></div>
 
-          <!-- Overlapping Circular Vector Emblem with School Color Disc -->
-          <div class="flex justify-center -mt-7 relative z-10">
-            <div class="apc-circle-badge w-14 h-14 rounded-full bg-white p-1 shadow-lg border-2 ${s.badgeBorder} flex items-center justify-center overflow-hidden">
-              <div class="w-full h-full rounded-full ${effectiveLogo ? 'bg-white' : `bg-gradient-to-br ${s.badgeBg}`} flex items-center justify-center shadow-inner overflow-hidden">
-                ${logoImg || defaultTorchSvg}
-              </div>
-            </div>
-          </div>
-
           <!-- Card Body -->
-          <div class="p-4 pt-2 text-slate-800 dark:text-slate-200 space-y-3 flex-1 flex flex-col justify-between">
+          <div class="p-4 pt-4 text-slate-800 dark:text-slate-200 space-y-3 flex-1 flex flex-col justify-between">
             <div class="space-y-3">
               <div>
                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Executive Director:</label>
@@ -1954,7 +1933,7 @@
                 <!-- Versioning History Button (Under Management Homepage) -->
                 <button type="button" id="nav-versioning-history" onclick="navigateView('versioning-history')"
                   class="w-full flex items-center space-x-2 px-2 py-1 text-slate-400 hover:text-white hover:bg-slate-800/40 transition cursor-pointer text-left text-[11px] group">
-                  <span class="font-semibold text-slate-300 group-hover:text-amber-300">Versioning History</span>
+                  <span class="font-semibold text-slate-300 group-hover:text-amber-300">Curriculum Map Versions</span>
                 </button>
 
                 <!-- By Year Section Header -->
@@ -2595,34 +2574,6 @@
         }
       } catch (err) {
         console.warn('Failed to parse saved custom schools:', err);
-      }
-
-      // Safeguard: Ensure School of Engineering always has BSCpE active and official SOE logo
-      const soeSchool = ACADEMIC_SCHOOLS_DATA.find(s => s.id === 'soe');
-      if (soeSchool) {
-        if (!soeSchool.logoImage || soeSchool.logoImage.includes('card_emblem_ref')) {
-          soeSchool.logoImage = 'assets/exd_soe_logo_crop.png';
-        }
-        if (!Array.isArray(soeSchool.programs) || !soeSchool.programs.length || !soeSchool.programs.some(p => (typeof p === 'object' ? p.code : p) === 'BSCpE')) {
-          soeSchool.programs = [{ code: 'BSCpE', name: 'Bachelor of Science in Computer Engineering', archived: false }];
-        }
-      } else {
-        ACADEMIC_SCHOOLS_DATA.unshift({
-          id: 'soe',
-          name: 'ENGINEERING',
-          bannerTitle: 'SCHOOL OF',
-          color: '#FF6B00',
-          badgeBorder: 'border-[#FF6B00]',
-          badgeBg: 'from-[#FF6B00] to-[#E55A00]',
-          bannerGrad: 'from-[#16120e] via-[#2a1a12] to-[#0f0b08]',
-          bannerIcon: '',
-          logoImage: 'assets/exd_soe_logo_crop.png',
-          director: 'SOE Executive Director',
-          archived: false,
-          programs: [
-            { code: 'BSCpE', name: 'Bachelor of Science in Computer Engineering', archived: false }
-          ]
-        });
       }
 
       renderSchoolCards();

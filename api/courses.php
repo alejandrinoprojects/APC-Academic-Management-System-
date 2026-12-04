@@ -79,6 +79,7 @@ try {
         $body = read_json_body();
         $action = $body['action'] ?? 'upsert';
         $edition = (string)($body['edition'] ?? 'CPE2026');
+        assert_edition_unlocked($pdo, $edition);
 
         $catLookup = build_category_lookup($pdo);
         $bmSet = build_benchmark_set($pdo);
@@ -278,6 +279,7 @@ try {
         if ($code === '') {
             json_error('code query parameter required', 400);
         }
+        assert_edition_unlocked($pdo, (string)$edition);
         $pdo->beginTransaction();
         $stmt = $pdo->prepare('DELETE FROM courses WHERE edition_code = ? AND code = ?');
         $stmt->execute([$edition, $code]);

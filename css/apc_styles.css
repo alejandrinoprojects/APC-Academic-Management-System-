@@ -790,6 +790,10 @@
     }
 
     /* School Card Top Banners in Light Mode */
+    html:not(.dark) .school-card .h-28 {
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%) !important;
+      border-bottom: 1px solid #cbd5e1 !important;
+    }
     html:not(.dark) .school-card .h-28 svg polygon {
       display: none !important;
     }
@@ -806,16 +810,16 @@
     /* 1. SOE - Engineering (Orange) */
     html:not(.dark) #schoolCard_0 .h-28,
     html:not(.dark) [data-school="soe"] .h-28 {
-      background: #101826 !important;
-      border-bottom: 2px solid #FF6B00 !important;
+      background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 55%, #fed7aa 100%) !important;
+      border-bottom: 1px solid #fed7aa !important;
     }
     html:not(.dark) #schoolCard_0 .h-28 span:first-child,
     html:not(.dark) [data-school="soe"] .h-28 span:first-child {
-      color: #e2e8f0 !important;
+      color: #002855 !important;
     }
     html:not(.dark) #schoolCard_0 .h-28 span:last-child,
     html:not(.dark) [data-school="soe"] .h-28 span:last-child {
-      color: #FF6B00 !important;
+      color: #c2410c !important;
     }
 
     /* 2. SOCIT - Computing & IT (Blue) */
@@ -1585,42 +1589,78 @@
       border-color: #E5A823 !important;
       box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04) !important;
     }
-    /* Thematic Top Banner: Keep rich dark contrast, vibrant circuit traces and glowing badge in ALL themes */
-    .program-card .h-28 {
+    /* Thematic Top Banner: Light Mode vs Dark Mode */
+    html:not(.dark) .program-card .h-28 {
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 55%, #fff7ed 100%) !important;
+      border-bottom: 1px solid #fed7aa !important;
+    }
+    html:not(.dark) .program-card .h-28 svg polygon {
+      fill: #e2e8f0 !important;
+      fill-opacity: 0.45 !important;
+    }
+    html:not(.dark) .program-card .h-28 svg line {
+      stroke-opacity: 0.35 !important;
+    }
+    html:not(.dark) .program-card .h-28 .w-10,
+    html:not(.dark) .program-card .h-28 .w-9,
+    html:not(.dark) .program-card .h-28 .w-8 {
+      background-color: #f0f9ff !important;
+      border-color: #bae6fd !important;
+      color: #0369a1 !important;
+      box-shadow: none !important;
+    }
+    html:not(.dark) .program-card .h-28 .leading-tight span:first-child {
+      color: #475569 !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.12em !important;
+      font-size: 10px !important;
+      text-shadow: none !important;
+    }
+    html:not(.dark) .program-card .h-28 .leading-tight span:last-child {
+      color: #002855 !important;
+      font-weight: 900 !important;
+      letter-spacing: 0.04em !important;
+      text-shadow: none !important;
+    }
+    html:not(.dark) .program-card:hover .h-28 .leading-tight span:last-child {
+      color: #c2410c !important;
+    }
+
+    .dark .program-card .h-28 {
       background: linear-gradient(135deg, #0a111c 0%, #121f36 50%, #0c1626 100%) !important;
       border-bottom: 2px solid #FF6B00 !important;
     }
-    .program-card .h-28 svg polygon {
+    .dark .program-card .h-28 svg polygon {
       display: block !important;
       fill-opacity: 0.8 !important;
     }
-    .program-card .h-28 svg line {
+    .dark .program-card .h-28 svg line {
       stroke-opacity: 0.9 !important;
     }
-    .program-card .h-28 .w-10,
-    .program-card .h-28 .w-9,
-    .program-card .h-28 .w-8 {
+    .dark .program-card .h-28 .w-10,
+    .dark .program-card .h-28 .w-9,
+    .dark .program-card .h-28 .w-8 {
       background-color: #0b1728 !important;
       border-color: rgba(56, 189, 248, 0.6) !important;
       color: #38bdf8 !important;
       box-shadow: 0 2px 8px rgba(56, 189, 248, 0.25) !important;
     }
-    .program-card .h-28 span {
+    .dark .program-card .h-28 span {
       color: #f1f5f9 !important;
     }
-    .program-card .h-28 .leading-tight span:first-child {
+    .dark .program-card .h-28 .leading-tight span:first-child {
       color: #cbd5e1 !important;
       font-weight: 800 !important;
       letter-spacing: 0.12em !important;
       font-size: 10px !important;
     }
-    .program-card .h-28 .leading-tight span:last-child {
+    .dark .program-card .h-28 .leading-tight span:last-child {
       color: #FF6B00 !important;
       font-weight: 900 !important;
       letter-spacing: 0.04em !important;
       text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6) !important;
     }
-    .program-card:hover .h-28 .leading-tight span:last-child {
+    .dark .program-card:hover .h-28 .leading-tight span:last-child {
       color: #fcd34d !important;
     }
     html:not(.dark) .program-card .p-4 .text-white,

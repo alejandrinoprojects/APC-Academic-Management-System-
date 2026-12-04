@@ -17,9 +17,12 @@ try {
                 'description' => $r['description'] ?? '',
             ];
         }, $pdo->query('SELECT * FROM roles ORDER BY sort_order ASC, clearance_level DESC')->fetchAll());
+        [$permissions, $rolePermissions] = fetch_permissions_payload($pdo);
         json_ok([
             'users' => fetch_sanitized_users($pdo),
             'roles' => $roles,
+            'permissions' => $permissions,
+            'rolePermissions' => $rolePermissions,
         ]);
     }
 
@@ -55,6 +58,20 @@ try {
             }
         }
 
+        $permStmt = $pdo->prepare(
+            'SELECT p.code FROM role_permissions rp JOIN permissions p ON p.id = rp.permission_id WHERE rp.role_id = ? ORDER BY p.sort_order ASC'
+        );
+        $permStmt->execute([$row['role_id']]);
+        $perms = $permStmt->fetchAll(PDO::FETCH_COLUMN);
+
+        $delStmt = $pdo->prepare(
+            "SELECT cd.* FROM curriculum_delegations cd
+             JOIN faculty_members fm ON fm.id = cd.faculty_id
+             WHERE fm.user_id = ? AND cd.status = 'Active'"
+        );
+        $delStmt->execute([$row['id']]);
+        $activeDelegations = $delStmt->fetchAll();
+
         // Explicitly omit password_hash from response
         $fullName = trim((string)($row['first_name'] ?? '') . ' ' . (string)($row['last_name'] ?? ''));
         json_ok([
@@ -77,6 +94,9 @@ try {
                 'schoolName' => $row['school_name'],
                 'programCode' => $row['program_code'],
                 'programName' => $row['program_name'],
+                'department' => $row['department'] ?? '',
+                'permissions' => $perms,
+                'activeDelegations' => $activeDelegations,
                 'isActive' => true,
             ],
         ]);

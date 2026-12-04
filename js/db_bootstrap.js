@@ -3,8 +3,11 @@
 
   const DB = {
     roles: [],
+    permissions: [],
+    rolePermissions: {},
     users: [],
     systemTypes: [],
+    programSystemTypes: [],
     schools: [],
     archivedSchools: [],
     pillars: {},
@@ -16,7 +19,9 @@
     pastEditionsData: {},
     curriculumEditions: [],
     pastEditionsMeta: {},
+    chedCmoRegistry: [],
     chedBenchmarks: [],
+    chedCategoryMinimums: {},
     termUnitLoads: [],
     registrarDocsMeta: [],
     flowGas: [],
@@ -25,13 +30,16 @@
     mvvStatements: [],
     soPeoMappings: [],
     peoGaMappings: [],
-    gaMvvMappings: [],
     versions: { so: [], peo: [], ga: [], mvv: [] },
     curriculumMaps: [],
     faculty: [],
+    curriculumDelegations: [],
+    approvalRequests: [],
     auditLogs: [],
     settings: {},
   };
+
+  window.__APC_DB_CONNECTED__ = false;
 
   // Synchronous bootstrap from MariaDB/SQLite via PHP PDO so all synchronous scripts
   // hydrate cleanly from the live relational database on initial page load.
@@ -43,6 +51,7 @@
       const parsed = JSON.parse(xhr.responseText);
       if (parsed && parsed.ok && parsed.data) {
         Object.assign(DB, parsed.data);
+        window.__APC_DB_CONNECTED__ = true;
       }
     }
   } catch (err) {
@@ -65,7 +74,6 @@
     'apc_mvv_versions',
     'apc_obe_peo_so_links',
     'apc_obe_peo_ga_links',
-    'apc_obe_ga_mvv_links',
     'apc_curric_editions',
     'apc_curric_versions',
   ];
@@ -128,7 +136,7 @@
   try {
     Storage.prototype.setItem = function (key, value) {
       origSetItem.call(this, key, value);
-      if (this !== window.localStorage) return;
+      if (this !== window.localStorage || !window.__APC_DB_CONNECTED__) return;
       const k = String(key);
       if (!shouldMirrorKey(k)) return;
 
@@ -206,7 +214,7 @@
 
     Storage.prototype.removeItem = function (key) {
       origRemoveItem.call(this, key);
-      if (this === window.localStorage && shouldMirrorKey(String(key)) && !isDbBackedLsKey(String(key))) {
+      if (this === window.localStorage && window.__APC_DB_CONNECTED__ && shouldMirrorKey(String(key)) && !isDbBackedLsKey(String(key))) {
         fetch('api/kv.php?key=' + encodeURIComponent('ls_' + key), { method: 'DELETE', keepalive: true }).catch(() => {});
       }
     };
@@ -253,6 +261,24 @@
     saveEdition(editionPayload) {
       const payload = editionPayload && editionPayload.edition ? editionPayload : { edition: editionPayload };
       return postJson('api/versions.php', 'POST', payload);
+    },
+    submitApproval(payload) {
+      return postJson('api/versions.php', 'POST', { action: 'submit_approval', ...payload });
+    },
+    reviewApproval(action, payload) {
+      return postJson('api/versions.php', 'POST', { action, ...payload });
+    },
+    saveDelegation(payload) {
+      return postJson('api/faculty.php', 'POST', { action: 'delegate', ...payload });
+    },
+    revokeDelegation(id) {
+      return postJson('api/faculty.php', 'POST', { action: 'revoke_delegation', id });
+    },
+    importChedCmo(payload) {
+      return postJson('api/benchmarks.php', 'POST', { action: 'import_cmo', ...payload });
+    },
+    saveRegistrarDoc(editionCode, sheet, payload) {
+      return postJson('api/registrar.php', 'PUT', { editionCode, sheet, ...payload });
     },
     savePillars(pillars) {
       return postJson('api/pillars.php', 'PUT', { pillars });

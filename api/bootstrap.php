@@ -124,7 +124,7 @@ try {
     // Pillars derived dynamically from active OBE MVV & GA statements
     $pillars = build_pillars_from_mvv($pdo);
 
-    // Categories
+    // Categories (taxonomy & styling only; CHED minimums come from ched_benchmarks)
     $categories = array_map(function ($r) {
         return [
             'id' => $r['id'],
@@ -136,7 +136,6 @@ try {
             'badgeBg' => $r['badge_bg_class'] ?? '',
             'dot' => $r['dot_class'] ?? '',
             'hex' => $r['hex_color'] ?? '#64748b',
-            'minUnits' => (float)$r['min_units'],
         ];
     }, $pdo->query('SELECT * FROM curriculum_categories ORDER BY sort_order ASC')->fetchAll());
 
@@ -174,12 +173,18 @@ try {
             'schoolId' => $r['school_id'],
             'systemTypeId' => $r['system_type_id'],
             'systemTypeCode' => $r['system_type_code'],
+            'curriculumMapId' => $r['curriculum_map_id'] ?? null,
+            'curriculumMapName' => $r['curriculum_map_name'] ?? null,
+            'mapRevision' => $r['map_revision'] ?? null,
+            'versionYear' => isset($r['version_year']) ? (int)$r['version_year'] : null,
             'title' => $r['title'],
             'academic_years' => $r['academic_years'],
             'academicYears' => $r['academic_years'],
+            'revisionDescription' => $r['revision_description'] ?? '',
             'status' => $r['status'],
             'is_locked' => (int)$r['is_locked'],
             'isLocked' => (int)$r['is_locked'] === 1,
+            'lockedAt' => $r['locked_at'] ?? null,
             'clonedFromCode' => $r['cloned_from_code'],
             'description' => $r['description'] ?? '',
             'effectiveDate' => $r['effective_date'] ?? '',
@@ -272,8 +277,9 @@ try {
         ];
     }
 
-    // OBE Versions, Active Flow Lists & Mappings
+    // OBE Versions, Per-Item Definitions/Versions, Active Flow Lists & Mappings
     [$versions, $itemsByVer, $mvvStatements] = build_obe_versions_payload($pdo);
+    [$outcomeDefinitions, $outcomeItemVersions, $cloVersions, $clos, $cloSoMappings] = fetch_outcome_item_versions_payload($pdo);
     $activeGaId = resolve_obe_active_version($pdo, 'ga', 'GA-2024');
     $activePeoId = resolve_obe_active_version($pdo, 'peo', 'PEO-2026');
     $activeSoId = resolve_obe_active_version($pdo, 'so', 'SO-2026');
@@ -285,6 +291,7 @@ try {
     $soPeoMappings = array_map(function ($r) {
         $pk = $r['peo_item_key'];
         return [
+            'curriculumMapId' => $r['curriculum_map_id'],
             'soId' => $r['so_id'],
             'soVersionId' => $r['so_version_id'],
             'soKey' => $r['so_item_key'],
@@ -299,13 +306,14 @@ try {
          FROM so_peo_mappings m
          JOIN obe_student_outcomes so ON so.id = m.so_id
          JOIN obe_peos p ON p.id = m.peo_id
-         ORDER BY so.sort_order ASC, p.sort_order ASC'
+         ORDER BY m.curriculum_map_id ASC, so.sort_order ASC, p.sort_order ASC'
     )->fetchAll());
 
     $peoGaMappings = array_map(function ($r) {
         $pk = $r['peo_item_key'];
         $gk = $r['ga_item_key'];
         return [
+            'curriculumMapId' => $r['curriculum_map_id'],
             'peoId' => $r['peo_id'],
             'peoVersionId' => $r['peo_version_id'],
             'peoKey' => ctype_digit((string)$pk) ? (int)$pk : $pk,
@@ -320,49 +328,34 @@ try {
          FROM peo_ga_mappings m
          JOIN obe_peos p ON p.id = m.peo_id
          JOIN obe_graduate_attributes ga ON ga.id = m.ga_id
-         ORDER BY p.sort_order ASC, ga.sort_order ASC'
+         ORDER BY m.curriculum_map_id ASC, p.sort_order ASC, ga.sort_order ASC'
     )->fetchAll());
 
-    $gaMvvMappings = array_map(function ($r) {
-        $gk = $r['ga_item_key'];
-        return [
-            'gaId' => $r['ga_id'],
-            'gaVersionId' => $r['ga_version_id'],
-            'gaKey' => ctype_digit((string)$gk) ? (int)$gk : $gk,
-            'statementId' => $r['statement_id'],
-            'mvvVersionId' => $r['mvv_version_id'],
-            'statementKey' => $r['mvv_item_key'],
-            'statementCode' => $r['mvv_code'],
-            'statementType' => $r['statement_type'],
-            'alignmentNotes' => $r['alignment_notes'] ?? '',
-        ];
-    }, $pdo->query(
-        'SELECT m.*, ga.version_id AS ga_version_id, ga.item_key AS ga_item_key,
-                ms.version_id AS mvv_version_id, ms.item_key AS mvv_item_key,
-                ms.code AS mvv_code, ms.statement_type
-         FROM ga_mvv_mappings m
-         JOIN obe_graduate_attributes ga ON ga.id = m.ga_id
-         JOIN obe_mvv_statements ms ON ms.id = m.statement_id
-         ORDER BY ga.sort_order ASC, ms.sort_order ASC'
-    )->fetchAll());
-
-    // CHED Benchmarks
-    $chedBenchmarks = array_map(function ($r) {
-        return [
+    // CHED CMO Registry & Benchmarks
+    $chedCmoRegistry = fetch_ched_cmo_registry($pdo);
+    $chedBenchmarks = [];
+    $chedCategoryMinimums = [];
+    foreach ($pdo->query('SELECT * FROM ched_benchmarks ORDER BY sort_order ASC, id ASC')->fetchAll() as $r) {
+        $pCode = $r['program_code'];
+        $catId = $r['category_id'];
+        $minU = (float)$r['min_credit_units'];
+        $chedCategoryMinimums[$pCode][$catId] = ($chedCategoryMinimums[$pCode][$catId] ?? 0.0) + $minU;
+        $chedBenchmarks[] = [
             'id' => $r['id'],
+            'cmoRegistryId' => $r['cmo_registry_id'] ?? null,
             'cmoReference' => $r['cmo_reference'],
-            'programCode' => $r['program_code'],
-            'categoryId' => $r['category_id'],
+            'programCode' => $pCode,
+            'categoryId' => $catId,
             'sectionGroup' => $r['section_group'],
             'courseClassification' => $r['course_classification'],
             'courseTitle' => $r['course_title'],
             'minLecHours' => (float)$r['min_lec_hours'],
             'minLabHours' => (float)$r['min_lab_hours'],
-            'minCreditUnits' => (float)$r['min_credit_units'],
+            'minCreditUnits' => $minU,
             'notes' => $r['notes'] ?? '',
             'sortOrder' => (int)$r['sort_order'],
         ];
-    }, $pdo->query('SELECT * FROM ched_benchmarks ORDER BY sort_order ASC, id ASC')->fetchAll());
+    }
 
     // Registrar Document metadata (without bulky HTML/JSON payloads)
     $registrarDocsMeta = array_map(function ($r) {
@@ -371,14 +364,20 @@ try {
             'editionCode' => $r['edition_code'],
             'docType' => $r['doc_type'],
             'title' => $r['title'],
+            'chedValidationStatus' => $r['ched_validation_status'] ?? 'Pending',
+            'isCustomEdited' => (int)($r['is_custom_edited'] ?? 0) === 1,
             'updatedAt' => $r['updated_at'],
         ];
-    }, $pdo->query('SELECT sheet_index, edition_code, doc_type, title, updated_at FROM registrar_documents ORDER BY sheet_index ASC')->fetchAll());
+    }, $pdo->query('SELECT sheet_index, edition_code, doc_type, title, ched_validation_status, is_custom_edited, updated_at FROM registrar_documents ORDER BY edition_code ASC, sheet_index ASC')->fetchAll());
 
-    // Curriculum Maps, Faculty, Audit Logs
+    // Curriculum Maps, Faculty, Audit Logs, RBAC Permissions, Delegations, Approvals, Subsystems
     $curriculumMaps = fetch_curriculum_maps($pdo);
     $faculty = fetch_faculty_full($pdo);
     $auditLogs = fetch_audit_logs_full($pdo);
+    [$permissions, $rolePermissions] = fetch_permissions_payload($pdo);
+    $programSystemTypes = fetch_program_system_types($pdo);
+    $approvalRequests = fetch_approval_requests($pdo);
+    $curriculumDelegations = fetch_curriculum_delegations($pdo);
 
     // App Settings + computed academic structure maps
     $settings = [];
@@ -392,8 +391,11 @@ try {
 
     json_ok([
         'roles' => $roles,
+        'permissions' => $permissions,
+        'rolePermissions' => $rolePermissions,
         'users' => $users,
         'systemTypes' => $systemTypes,
+        'programSystemTypes' => $programSystemTypes,
         'schools' => $activeSchools,
         'archivedSchools' => $archivedSchools,
         'pillars' => $pillars,
@@ -405,7 +407,9 @@ try {
         'pastEditionsData' => $pastEditionsData,
         'curriculumEditions' => $curriculumEditions,
         'pastEditionsMeta' => $pastEditionsMeta,
+        'chedCmoRegistry' => $chedCmoRegistry,
         'chedBenchmarks' => $chedBenchmarks,
+        'chedCategoryMinimums' => $chedCategoryMinimums,
         'termUnitLoads' => $termUnitLoads,
         'registrarDocsMeta' => $registrarDocsMeta,
         'flowGas' => $flowGas,
@@ -414,10 +418,16 @@ try {
         'mvvStatements' => $mvvStatements,
         'soPeoMappings' => $soPeoMappings,
         'peoGaMappings' => $peoGaMappings,
-        'gaMvvMappings' => $gaMvvMappings,
         'versions' => $versions,
+        'outcomeDefinitions' => $outcomeDefinitions,
+        'outcomeItemVersions' => $outcomeItemVersions,
+        'cloVersions' => $cloVersions,
+        'clos' => $clos,
+        'cloSoMappings' => $cloSoMappings,
         'curriculumMaps' => $curriculumMaps,
         'faculty' => $faculty,
+        'curriculumDelegations' => $curriculumDelegations,
+        'approvalRequests' => $approvalRequests,
         'auditLogs' => $auditLogs,
         'settings' => $settings,
     ]);
