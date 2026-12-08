@@ -1,0 +1,225 @@
+{
+  "catalogVersion": "2026.1",
+  "updatedAt": "2026-12-08T00:00:00Z",
+  "sourceAuthority": "Commission on Higher Education (CHED) Philippines",
+  "programs": [
+    {
+      "programCode": "BSCpE",
+      "id": "cmo-87-2017-bscpe",
+      "cmoReference": "CHED CMO No. 87, s. 2017",
+      "title": "Policies, Standards and Guidelines for the Bachelor of Science in Computer Engineering (BSCpE)",
+      "effectiveYear": 2017,
+      "sourceUrl": "https://ched.gov.ph/wp-content/uploads/2017/10/CMO-87-s-2017.pdf",
+      "preserveDetailedBenchmarks": true,
+      "benchmarks": [
+        { "categoryId": "cat-gened", "sectionGroup": "Non-Technical", "courseClassification": "General Education", "courseTitle": "General Education Core & Electives (CMO 20, s. 2013)", "minLecHours": 36, "minLabHours": 0, "minCreditUnits": 36 },
+        { "categoryId": "cat-inst", "sectionGroup": "Non-Technical", "courseClassification": "Mandated Courses", "courseTitle": "PE (8u) & NSTP (6u)", "minLecHours": 14, "minLabHours": 0, "minCreditUnits": 14 },
+        { "categoryId": "cat-eng", "sectionGroup": "Technical", "courseClassification": "A. Mathematics & Sciences", "courseTitle": "Engineering Mathematics, Chemistry & Physics", "minLecHours": 20, "minLabHours": 6, "minCreditUnits": 22 },
+        { "categoryId": "cat-allied", "sectionGroup": "Technical", "courseClassification": "C. Basic Engineering & Allied", "courseTitle": "Basic Engineering Sciences & Allied Courses", "minLecHours": 19, "minLabHours": 9, "minCreditUnits": 22 },
+        { "categoryId": "cat-core", "sectionGroup": "Technical", "courseClassification": "D. Professional Courses", "courseTitle": "Computer Engineering Professional Core & Design", "minLecHours": 49, "minLabHours": 39, "minCreditUnits": 62 },
+        { "categoryId": "cat-elec", "sectionGroup": "Technical", "courseClassification": "E. Technical Electives", "courseTitle": "Computer Engineering Track Electives", "minLecHours": 9, "minLabHours": 3, "minCreditUnits": 10 }
+      ]
+    },
+    {
+      "programCode": "BSCE",
+      "id": "cmo-92-2017-bsce",
+      "cmoReference": "CHED CMO No. 92, s. 2017",
+      "title": "Policies, Standards and Guidelines for the Bachelor of Science in Civil Engineering (BSCE)",
+      "effectiveYear": 2017,
+      "sourceUrl": "https://ched.gov.ph/wp-content/uploads/2017/10/CMO-92-s-2017.pdf",
+      "benchmarks": [
+        { "categoryId": "cat-gened", "sectionGroup": "Non-Technical", "courseClassification": "General Education", "courseTitle": "General Education Core & Mandated Courses", "minLecHours": 36, "minLabHours": 0, "minCreditUnits": 36 },
+        { "categoryId": "cat-inst", "sectionGroup": "Non-Technical", "courseClassification": "PE & NSTP", "courseTitle": "Physical Education (8u) & NSTP (6u)", "minLecHours": 14, "minLabHours": 0, "minCreditUnits": 14 },
+        { "categoryId": "cat-eng", "sectionGroup": "Technical", "courseClassification": "A. Mathematics", "courseTitle": "Calculus 1, Calculus 2, Differential Equations & Eng Data Analysis", "minLecHours": 12, "minLabHours": 0, "minCreditUnits": 12 },
+        { "categoryId": "cat-eng", "sectionGroup": "Technical", "courseClassification": "B. Natural/Physical Sciences", "courseTitle": "Chemistry for Engineers, Physics for Engineers & Geology for CE", "minLecHours": 8, "minLabHours": 6, "minCreditUnits": 10 },
+        { "categoryId": "cat-allied", "sectionGroup": "Technical", "courseClassification": "C. Basic Engineering Sciences & Allied", "courseTitle": "CAD, Statics, Dynamics, Mechanics, Engineering Economy & Management", "minLecHours": 21, "minLabHours": 9, "minCreditUnits": 24 },
+        { "categoryId": "cat-core", "sectionGroup": "Technical", "courseClassification": "D. Professional Courses", "courseTitle": "Surveying, Structural, Geotechnical, Hydraulics, Highway & CE Project", "minLecHours": 48, "minLabHours": 27, "minCreditUnits": 57 },
+        { "categoryId": "cat-elec", "sectionGroup": "Technical", "courseClassification": "E. Professional Specialization", "courseTitle": "Civil Engineering Track Electives (Structural/Water/Geo/Transpo/CEM)", "minLecHours": 15, "minLabHours": 0, "minCreditUnits": 15 }
+      ]
+    },
+    {
+      "programCode": "BSECE",
+      "id": "cmo-101-2017-bsece",
+      "cmoReference": "CHED CMO No. 101, s. 2017",
+      "title": "Policies, Standards and Guidelines for the Bachelor of Science in Electronics Engineering (BSECE)",
+      "effectiveYear": 2017,
+      "sourceUrl": "https://ched.gov.ph/wp-content/uploads/2017/10/CMO-101-s-2017.pdf",
+      "benchmarks": [
+        { "categoryId": "cat-gened", "sectionGroup": "Non-Technical", "courseClassification": "General Education", "courseTitle": "General Education Core & Electives", "minLecHours": 36, "minLabHours": 0, "minCreditUnits": 36 },
+        { "categoryId": "cat-inst", "sectionGroup": "Non-Technical", "courseClassification": "PE & NSTP", "courseTitle": "Physical Education (8u) & NSTP (6u)", "minLecHours": 14, "minLabHours": 0, "minCreditUnits": 14 },
+        { "categoryId": "cat-eng", "sectionGroup": "Technical", "courseClassification": "A. Mathematics & Sciences", "courseTitle": "Calculus, Diff Eq, Eng Data Analysis, Chemistry & Physics", "minLecHours": 20, "minLabHours": 6, "minCreditUnits": 22 },
+        { "categoryId": "cat-allied", "sectionGroup": "Technical", "courseClassification": "C. Basic Engineering & Allied", "courseTitle": "Circuits 1 & 2, Electromagnetics, Materials, Eng Economy & Safety", "minLecHours": 20, "minLabHours": 12, "minCreditUnits": 24 },
+        { "categoryId": "cat-core", "sectionGroup": "Technical", "courseClassification": "D. Professional Courses", "courseTitle": "Electronics 1-3, Communications 1-4, Signals, Logic, Microprocessors & Design", "minLecHours": 49, "minLabHours": 36, "minCreditUnits": 61 },
+        { "categoryId": "cat-elec", "sectionGroup": "Technical", "courseClassification": "E. Technical Electives", "courseTitle": "ECE Specialization Track Electives", "minLecHours": 12, "minLabHours": 0, "minCreditUnits": 12 }
+      ]
+    },
+    {
+      "programCode": "BSCS",
+      "id": "cmo-25-2015-bscs",
+      "cmoReference": "CHED CMO No. 25, s. 2015 (BSCS)",
+      "title": "Revised Policies, Standards and Guidelines for Bachelor of Science in Computer Science (BSCS)",
+      "effectiveYear": 2015,
+      "sourceUrl": "https://ched.gov.ph/wp-content/uploads/2017/10/CMO-25-s-2015.pdf",
+      "benchmarks": [
+        { "categoryId": "cat-gened", "sectionGroup": "Non-Technical", "courseClassification": "General Education", "courseTitle": "General Education Core & Electives (36u)", "minLecHours": 36, "minLabHours": 0, "minCreditUnits": 36 },
+        { "categoryId": "cat-inst", "sectionGroup": "Non-Technical", "courseClassification": "PE & NSTP", "courseTitle": "Physical Education (8u) & NSTP (6u)", "minLecHours": 14, "minLabHours": 0, "minCreditUnits": 14 },
+        { "categoryId": "cat-eng", "sectionGroup": "Technical", "courseClassification": "Common Computing Core", "courseTitle": "Intro to Computing, Programming 1 & 2, Data Structures, Info Mgmt, App Dev", "minLecHours": 12, "minLabHours": 18, "minCreditUnits": 18 },
+        { "categoryId": "cat-allied", "sectionGroup": "Technical", "courseClassification": "Math & Science Foundations", "courseTitle": "Discrete Structures 1 & 2, Algorithms, Automata & Probability", "minLecHours": 15, "minLabHours": 0, "minCreditUnits": 15 },
+        { "categoryId": "cat-core", "sectionGroup": "Technical", "courseClassification": "CS Professional Core", "courseTitle": "Architecture, OS, Networks, Software Eng 1 & 2, Programming Languages, Info Assurance & Thesis", "minLecHours": 33, "minLabHours": 21, "minCreditUnits": 40 },
+        { "categoryId": "cat-elec", "sectionGroup": "Technical", "courseClassification": "CS Professional Electives", "courseTitle": "CS Domain Electives (AI, Graphics, Data Science, Systems)", "minLecHours": 12, "minLabHours": 6, "minCreditUnits": 14 }
+      ]
+    },
+    {
+      "programCode": "BSIT",
+      "id": "cmo-25-2015-bsit",
+      "cmoReference": "CHED CMO No. 25, s. 2015 (BSIT)",
+      "title": "Revised Policies, Standards and Guidelines for Bachelor of Science in Information Technology (BSIT)",
+      "effectiveYear": 2015,
+      "sourceUrl": "https://ched.gov.ph/wp-content/uploads/2017/10/CMO-25-s-2015.pdf",
+      "benchmarks": [
+        { "categoryId": "cat-gened", "sectionGroup": "Non-Technical", "courseClassification": "General Education", "courseTitle": "General Education Core & Electives (36u)", "minLecHours": 36, "minLabHours": 0, "minCreditUnits": 36 },
+        { "categoryId": "cat-inst", "sectionGroup": "Non-Technical", "courseClassification": "PE & NSTP", "courseTitle": "Physical Education (8u) & NSTP (6u)", "minLecHours": 14, "minLabHours": 0, "minCreditUnits": 14 },
+        { "categoryId": "cat-eng", "sectionGroup": "Technical", "courseClassification": "Common Computing Core", "courseTitle": "Intro to Computing, Programming 1 & 2, Data Structures, Info Mgmt, App Dev", "minLecHours": 12, "minLabHours": 18, "minCreditUnits": 18 },
+        { "categoryId": "cat-allied", "sectionGroup": "Technical", "courseClassification": "IT Math & Quantitative", "courseTitle": "Discrete Math & Quantitative Methods for IT", "minLecHours": 9, "minLabHours": 0, "minCreditUnits": 9 },
+        { "categoryId": "cat-core", "sectionGroup": "Technical", "courseClassification": "IT Professional Core", "courseTitle": "HCI, Integrative Programming, Networking 1-2, Info Assurance 1-2, Systems Admin, Capstone & Practicum", "minLecHours": 36, "minLabHours": 30, "minCreditUnits": 48 },
+        { "categoryId": "cat-elec", "sectionGroup": "Technical", "courseClassification": "IT Professional Electives", "courseTitle": "IT Specialization Electives (Cloud, Mobile, Cyber, Analytics)", "minLecHours": 12, "minLabHours": 6, "minCreditUnits": 14 }
+      ]
+    },
+    {
+      "programCode": "ACT",
+      "id": "cmo-25-2015-act",
+      "cmoReference": "CHED CMO No. 25, s. 2015 (ACT)",
+      "title": "CHED ITE Ladderized Framework for Associate in Computer Technology (ACT)",
+      "effectiveYear": 2015,
+      "sourceUrl": "https://ched.gov.ph/wp-content/uploads/2017/10/CMO-25-s-2015.pdf",
+      "benchmarks": [
+        { "categoryId": "cat-gened", "sectionGroup": "Non-Technical", "courseClassification": "General Education", "courseTitle": "Foundational General Education Courses", "minLecHours": 18, "minLabHours": 0, "minCreditUnits": 18 },
+        { "categoryId": "cat-inst", "sectionGroup": "Non-Technical", "courseClassification": "PE & NSTP", "courseTitle": "Physical Education (8u) & NSTP (6u)", "minLecHours": 14, "minLabHours": 0, "minCreditUnits": 14 },
+        { "categoryId": "cat-eng", "sectionGroup": "Technical", "courseClassification": "Common Computing Core", "courseTitle": "Intro to Computing, Programming 1 & 2, Data Structures & Info Mgmt", "minLecHours": 10, "minLabHours": 15, "minCreditUnits": 15 },
+        { "categoryId": "cat-core", "sectionGroup": "Technical", "courseClassification": "Applied IT Core", "courseTitle": "Web Development, Database Administration, Networking Basics & OJT", "minLecHours": 18, "minLabHours": 18, "minCreditUnits": 24 },
+        { "categoryId": "cat-elec", "sectionGroup": "Technical", "courseClassification": "Technical Electives", "courseTitle": "Applied Computing Electives", "minLecHours": 6, "minLabHours": 3, "minCreditUnits": 6 }
+      ]
+    },
+    {
+      "programCode": "BSBA",
+      "id": "cmo-17-2017-bsba",
+      "cmoReference": "CHED CMO No. 17, s. 2017",
+      "title": "Revised Policies, Standards and Guidelines for Bachelor of Science in Business Administration (BSBA)",
+      "effectiveYear": 2017,
+      "sourceUrl": "https://ched.gov.ph/wp-content/uploads/2017/10/CMO-17-s-2017.pdf",
+      "benchmarks": [
+        { "categoryId": "cat-gened", "sectionGroup": "Non-Technical", "courseClassification": "General Education", "courseTitle": "General Education Core & Electives (36u)", "minLecHours": 36, "minLabHours": 0, "minCreditUnits": 36 },
+        { "categoryId": "cat-inst", "sectionGroup": "Non-Technical", "courseClassification": "PE & NSTP", "courseTitle": "Physical Education (8u) & NSTP (6u)", "minLecHours": 14, "minLabHours": 0, "minCreditUnits": 14 },
+        { "categoryId": "cat-allied", "sectionGroup": "Technical", "courseClassification": "Common Business & Management Core", "courseTitle": "Operations Management (TQM) & Strategic Management", "minLecHours": 6, "minLabHours": 0, "minCreditUnits": 6 },
+        { "categoryId": "cat-core", "sectionGroup": "Technical", "courseClassification": "BSBA Core & Major Courses", "courseTitle": "Microeconomics, Business Law, Taxation, Good Governance, Major Core & Feasibility/Practicum", "minLecHours": 54, "minLabHours": 0, "minCreditUnits": 54 },
+        { "categoryId": "cat-elec", "sectionGroup": "Technical", "courseClassification": "Business Electives", "courseTitle": "Professional Business Electives", "minLecHours": 12, "minLabHours": 0, "minCreditUnits": 12 }
+      ]
+    },
+    {
+      "programCode": "BSA",
+      "id": "cmo-27-2017-bsa",
+      "cmoReference": "CHED CMO No. 27, s. 2017",
+      "title": "Revised Policies, Standards and Guidelines for Bachelor of Science in Accountancy (BSA)",
+      "effectiveYear": 2017,
+      "sourceUrl": "https://ched.gov.ph/wp-content/uploads/2017/10/CMO-27-s-2017.pdf",
+      "benchmarks": [
+        { "categoryId": "cat-gened", "sectionGroup": "Non-Technical", "courseClassification": "General Education", "courseTitle": "General Education Core & Electives (36u)", "minLecHours": 36, "minLabHours": 0, "minCreditUnits": 36 },
+        { "categoryId": "cat-inst", "sectionGroup": "Non-Technical", "courseClassification": "PE & NSTP", "courseTitle": "Physical Education (8u) & NSTP (6u)", "minLecHours": 14, "minLabHours": 0, "minCreditUnits": 14 },
+        { "categoryId": "cat-allied", "sectionGroup": "Technical", "courseClassification": "Business & Management Core", "courseTitle": "Operations Mgmt, Strategic Mgmt, Managerial Economics, Law & Taxation", "minLecHours": 27, "minLabHours": 0, "minCreditUnits": 27 },
+        { "categoryId": "cat-core", "sectionGroup": "Technical", "courseClassification": "Accountancy Core & Auditing", "courseTitle": "Financial Accounting 1-3, Cost, AFAR, Auditing & Assurance, MAS, Accounting Research & Internship", "minLecHours": 84, "minLabHours": 0, "minCreditUnits": 84 },
+        { "categoryId": "cat-elec", "sectionGroup": "Technical", "courseClassification": "Accounting Electives", "courseTitle": "Accounting & Analytics Electives", "minLecHours": 12, "minLabHours": 0, "minCreditUnits": 12 }
+      ]
+    },
+    {
+      "programCode": "BSFM",
+      "id": "cmo-17-2017-bsfm",
+      "cmoReference": "CHED CMO No. 17, s. 2017 (FM)",
+      "title": "Policies, Standards and Guidelines for BSBA Major in Financial Management (BSFM)",
+      "effectiveYear": 2017,
+      "sourceUrl": "https://ched.gov.ph/wp-content/uploads/2017/10/CMO-17-s-2017.pdf",
+      "benchmarks": [
+        { "categoryId": "cat-gened", "sectionGroup": "Non-Technical", "courseClassification": "General Education", "courseTitle": "General Education Core & Electives (36u)", "minLecHours": 36, "minLabHours": 0, "minCreditUnits": 36 },
+        { "categoryId": "cat-inst", "sectionGroup": "Non-Technical", "courseClassification": "PE & NSTP", "courseTitle": "Physical Education (8u) & NSTP (6u)", "minLecHours": 14, "minLabHours": 0, "minCreditUnits": 14 },
+        { "categoryId": "cat-allied", "sectionGroup": "Technical", "courseClassification": "Common Business Core", "courseTitle": "Operations Management, Strategic Management & Microeconomics", "minLecHours": 15, "minLabHours": 0, "minCreditUnits": 15 },
+        { "categoryId": "cat-core", "sectionGroup": "Technical", "courseClassification": "Financial Management Major Core", "courseTitle": "Financial Mgmt, Financial Markets, Banking, Investment & Portfolio Mgmt, Risk Mgmt & Practicum", "minLecHours": 48, "minLabHours": 0, "minCreditUnits": 48 },
+        { "categoryId": "cat-elec", "sectionGroup": "Technical", "courseClassification": "Finance Electives", "courseTitle": "Capital Markets, Treasury & FinTech Electives", "minLecHours": 12, "minLabHours": 0, "minCreditUnits": 12 }
+      ]
+    },
+    {
+      "programCode": "BSTM",
+      "id": "cmo-62-2017-bstm",
+      "cmoReference": "CHED CMO No. 62, s. 2017",
+      "title": "Policies, Standards and Guidelines for Bachelor of Science in Tourism Management (BSTM)",
+      "effectiveYear": 2017,
+      "sourceUrl": "https://ched.gov.ph/wp-content/uploads/2017/10/CMO-62-s-2017.pdf",
+      "benchmarks": [
+        { "categoryId": "cat-gened", "sectionGroup": "Non-Technical", "courseClassification": "General Education", "courseTitle": "General Education Core & Electives (36u)", "minLecHours": 36, "minLabHours": 0, "minCreditUnits": 36 },
+        { "categoryId": "cat-inst", "sectionGroup": "Non-Technical", "courseClassification": "PE & NSTP", "courseTitle": "Physical Education (8u) & NSTP (6u)", "minLecHours": 14, "minLabHours": 0, "minCreditUnits": 14 },
+        { "categoryId": "cat-allied", "sectionGroup": "Technical", "courseClassification": "Business & Tourism Core", "courseTitle": "Macro Perspective of Tourism, Risk Mgmt, Quality Service, Multicultural Diversity & Legal Aspects", "minLecHours": 27, "minLabHours": 0, "minCreditUnits": 27 },
+        { "categoryId": "cat-core", "sectionGroup": "Technical", "courseClassification": "Tourism Management Professional Core", "courseTitle": "Tour & Travel Mgmt, Sustainable Tourism, Tourism Planning & Policy, MICE, Research & Practicum", "minLecHours": 42, "minLabHours": 6, "minCreditUnits": 45 },
+        { "categoryId": "cat-elec", "sectionGroup": "Technical", "courseClassification": "Tourism Electives", "courseTitle": "Foreign Language, Airline Operations & Heritage Electives", "minLecHours": 12, "minLabHours": 0, "minCreditUnits": 12 }
+      ]
+    },
+    {
+      "programCode": "BSMA",
+      "id": "cmo-28-2017-bsma",
+      "cmoReference": "CHED CMO No. 28, s. 2017",
+      "title": "Policies, Standards and Guidelines for Bachelor of Science in Management Accounting (BSMA)",
+      "effectiveYear": 2017,
+      "sourceUrl": "https://ched.gov.ph/wp-content/uploads/2017/10/CMO-28-s-2017.pdf",
+      "benchmarks": [
+        { "categoryId": "cat-gened", "sectionGroup": "Non-Technical", "courseClassification": "General Education", "courseTitle": "General Education Core & Electives (36u)", "minLecHours": 36, "minLabHours": 0, "minCreditUnits": 36 },
+        { "categoryId": "cat-inst", "sectionGroup": "Non-Technical", "courseClassification": "PE & NSTP", "courseTitle": "Physical Education (8u) & NSTP (6u)", "minLecHours": 14, "minLabHours": 0, "minCreditUnits": 14 },
+        { "categoryId": "cat-allied", "sectionGroup": "Technical", "courseClassification": "Business & Management Core", "courseTitle": "Operations Mgmt, Strategic Mgmt, Law, Taxation & Economics", "minLecHours": 27, "minLabHours": 0, "minCreditUnits": 27 },
+        { "categoryId": "cat-core", "sectionGroup": "Technical", "courseClassification": "Management Accounting Core", "courseTitle": "Financial Accounting, Strategic Cost Mgmt, Performance Mgmt, Financial Modeling, Risk & Internship", "minLecHours": 75, "minLabHours": 0, "minCreditUnits": 75 },
+        { "categoryId": "cat-elec", "sectionGroup": "Technical", "courseClassification": "Management Accounting Electives", "courseTitle": "Business Analytics & Advisory Electives", "minLecHours": 12, "minLabHours": 0, "minCreditUnits": 12 }
+      ]
+    },
+    {
+      "programCode": "BMMA",
+      "id": "cmo-22-2018-bmma",
+      "cmoReference": "CHED CMO No. 22, s. 2018",
+      "title": "Policies, Standards and Guidelines for Bachelor of Multimedia Arts (BMMA)",
+      "effectiveYear": 2018,
+      "sourceUrl": "https://ched.gov.ph/wp-content/uploads/CMO-22-s.-2018.pdf",
+      "benchmarks": [
+        { "categoryId": "cat-gened", "sectionGroup": "Non-Technical", "courseClassification": "General Education", "courseTitle": "General Education Core & Electives (36u)", "minLecHours": 36, "minLabHours": 0, "minCreditUnits": 36 },
+        { "categoryId": "cat-inst", "sectionGroup": "Non-Technical", "courseClassification": "PE & NSTP", "courseTitle": "Physical Education (8u) & NSTP (6u)", "minLecHours": 14, "minLabHours": 0, "minCreditUnits": 14 },
+        { "categoryId": "cat-allied", "sectionGroup": "Technical", "courseClassification": "Arts & Design Foundations", "courseTitle": "Drawing 1-2, Color Theory, Elements of Design, History of Graphic Design & Media Law", "minLecHours": 12, "minLabHours": 18, "minCreditUnits": 18 },
+        { "categoryId": "cat-core", "sectionGroup": "Technical", "courseClassification": "Multimedia Production Core", "courseTitle": "Digital Photography, Typography, Sound Design, 2D/3D Animation, Film/Video, Interactive UI, Capstone & Internship", "minLecHours": 36, "minLabHours": 42, "minCreditUnits": 54 },
+        { "categoryId": "cat-elec", "sectionGroup": "Technical", "courseClassification": "Multimedia Electives", "courseTitle": "Game Art, VFX, Motion Graphics & Branding Electives", "minLecHours": 9, "minLabHours": 9, "minCreditUnits": 12 }
+      ]
+    },
+    {
+      "programCode": "BAPsych",
+      "id": "cmo-34-2017-bapsych",
+      "cmoReference": "CHED CMO No. 34, s. 2017",
+      "title": "Policies, Standards and Guidelines for Bachelor of Arts in Psychology (BAPsych)",
+      "effectiveYear": 2017,
+      "sourceUrl": "https://ched.gov.ph/wp-content/uploads/2017/10/CMO-34-s-2017.pdf",
+      "benchmarks": [
+        { "categoryId": "cat-gened", "sectionGroup": "Non-Technical", "courseClassification": "General Education", "courseTitle": "General Education Core & Electives (36u)", "minLecHours": 36, "minLabHours": 0, "minCreditUnits": 36 },
+        { "categoryId": "cat-inst", "sectionGroup": "Non-Technical", "courseClassification": "PE & NSTP", "courseTitle": "Physical Education (8u) & NSTP (6u)", "minLecHours": 14, "minLabHours": 0, "minCreditUnits": 14 },
+        { "categoryId": "cat-allied", "sectionGroup": "Technical", "courseClassification": "Basic & Natural Science Foundation", "courseTitle": "Psychological Statistics, Research Methods 1 & 2, Biological Psychology", "minLecHours": 14, "minLabHours": 9, "minCreditUnits": 17 },
+        { "categoryId": "cat-core", "sectionGroup": "Technical", "courseClassification": "Psychology Major Core", "courseTitle": "Developmental, Theories of Personality, Abnormal, Industrial/Org, Psychological Assessment, Field Methods & Practicum", "minLecHours": 39, "minLabHours": 12, "minCreditUnits": 45 },
+        { "categoryId": "cat-elec", "sectionGroup": "Technical", "courseClassification": "Psychology Electives", "courseTitle": "Clinical, Counseling, Social & Educational Psychology Electives", "minLecHours": 15, "minLabHours": 0, "minCreditUnits": 15 }
+      ]
+    },
+    {
+      "programCode": "BSArch",
+      "id": "cmo-61-2017-bsarch",
+      "cmoReference": "CHED CMO No. 61, s. 2017",
+      "title": "Policies, Standards and Guidelines for Bachelor of Science in Architecture (BSArch)",
+      "effectiveYear": 2017,
+      "sourceUrl": "https://ched.gov.ph/wp-content/uploads/2017/10/CMO-61-s-2017.pdf",
+      "benchmarks": [
+        { "categoryId": "cat-gened", "sectionGroup": "Non-Technical", "courseClassification": "General Education", "courseTitle": "General Education Core & Electives (36u)", "minLecHours": 36, "minLabHours": 0, "minCreditUnits": 36 },
+        { "categoryId": "cat-inst", "sectionGroup": "Non-Technical", "courseClassification": "PE & NSTP", "courseTitle": "Physical Education (8u) & NSTP (6u)", "minLecHours": 14, "minLabHours": 0, "minCreditUnits": 14 },
+        { "categoryId": "cat-eng", "sectionGroup": "Technical", "courseClassification": "Math, Science & Structural", "courseTitle": "Calculus, Statics, Strength of Materials, Theory of Structures, Steel & Timber, Reinforced Concrete", "minLecHours": 21, "minLabHours": 6, "minCreditUnits": 23 },
+        { "categoryId": "cat-allied", "sectionGroup": "Technical", "courseClassification": "Architectural Graphics & History", "courseTitle": "Visual Techniques 1-3, Architectural Graphics 1-2, History of Architecture 1-4, Theory 1-2", "minLecHours": 22, "minLabHours": 24, "minCreditUnits": 30 },
+        { "categoryId": "cat-core", "sectionGroup": "Technical", "courseClassification": "Architectural Design & Technology", "courseTitle": "Architectural Design 1-10, Building Tech 1-5, Utilities 1-3, Professional Practice 1-3, Planning 1-3 & Thesis", "minLecHours": 62, "minLabHours": 96, "minCreditUnits": 94 },
+        { "categoryId": "cat-elec", "sectionGroup": "Technical", "courseClassification": "Architecture Specialization", "courseTitle": "Urban Design, BIM, Heritage Conservation & Sustainable Architecture Electives", "minLecHours": 9, "minLabHours": 0, "minCreditUnits": 9 }
+      ]
+    }
+  ]
+}

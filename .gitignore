@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.wrangler/
+.local_php/
+.group_auth.php
+database/*.sqlite-journal
+database/*.sqlite-wal
+database/*.sqlite-shm
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

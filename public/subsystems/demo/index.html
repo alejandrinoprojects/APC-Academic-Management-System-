@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APC Subsystem Starter Template</title>
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --text: #0f172a; --muted: #475569; --accent: #002855; }
+    .dark { --bg: #0b111b; --card: #131923; --border: #2d3a4f; --text: #f1f5f9; --muted: #94a3b8; --accent: #E5A823; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+    .card { background: var(--card); border: 1px solid var(--border); padding: 20px; margin-bottom: 16px; }
+    h1 { margin: 0 0 8px; font-size: 20px; text-transform: uppercase; letter-spacing: 0.02em; }
+    p { margin: 0; font-size: 13px; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    th { font-size: 11px; text-transform: uppercase; color: var(--muted); }
+    .meta { font-family: ui-monospace, monospace; font-size: 12px; margin-top: 8px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 id="subTitle">Subsystem Starter Workspace</h1>
+    <p>Independent UI hosted inside the Main AMS Shell via <code>apc_subsystem_sdk.js</code> and <code>/ams_api/v1/</code>.</p>
+    <div id="ctxMeta" class="meta">Waiting for AMS context...</div>
+  </div>
+
+  <div class="card">
+    <h1 style="font-size:15px;">Canonical Courses from AMS (<code>GET /ams_api/v1/courses</code>)</h1>
+    <table>
+      <thead><tr><th>Code</th><th>Title</th><th>Year / Term</th><th>Units</th></tr></thead>
+      <tbody id="coursesBody"><tr><td colspan="4">Loading...</td></tr></tbody>
+    </table>
+  </div>
+
+  <script src="/js/apc_subsystem_sdk.js"></script>
+  <script>
+    async function loadCourses(editionCode) {
+      const tbody = document.getElementById('coursesBody');
+      try {
+        const data = await APCSubsystem.api('/courses?edition=' + encodeURIComponent(editionCode));
+        const list = (data.courses || []).slice(0, 12);
+        tbody.innerHTML = list.map((c) => `
+          <tr>
+            <td><strong>${c.code}</strong></td>
+            <td>${c.title}</td>
+            <td>Y${c.year} T${c.term}</td>
+            <td>${c.units}</td>
+          </tr>
+        `).join('') || '<tr><td colspan="4">No courses found for ' + editionCode + '</td></tr>';
+      } catch (err) {
+        tbody.innerHTML = '<tr><td colspan="4">Error: ' + err.message + '</td></tr>';
+      }
+    }
+
+    APCSubsystem.init({ apiKey: 'apc_sms_dev_2026_key' });
+    APCSubsystem.onContext((ctx) => {
+      document.documentElement.classList.toggle('dark', ctx.theme === 'dark');
+      document.getElementById('subTitle').textContent = `${ctx.programCode} — ${ctx.subsystem.name}`;
+      document.getElementById('ctxMeta').textContent = `School: ${ctx.schoolShort} | Edition: ${ctx.editionCode} | Role: ${ctx.role} | Prefix: ${ctx.subsystem.tablePrefix || 'core'}`;
+      APCSubsystem.setSidebarItems([
+        { id: 'overview', label: 'Course List' },
+        { id: 'clos', label: 'CLO Mapping' },
+      ]);
+      loadCourses(ctx.editionCode);
+    });
+    APCSubsystem.onSidebarAction((item) => {
+      APCSubsystem.toast('Opened ' + item.id);
+    });
+
+    // Standalone preview fallback if opened directly outside the AMS iframe
+    if (window.parent === window) {
+      document.getElementById('ctxMeta').textContent = 'Standalone preview mode (not inside AMS iframe) — querying CPE2026.';
+      loadCourses('CPE2026');
+    }
+  </script>
+</body>
+</html>

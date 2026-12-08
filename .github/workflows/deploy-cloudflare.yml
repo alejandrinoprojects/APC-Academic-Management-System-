@@ -1,0 +1,55 @@
+name: Deploy APC AMS React to Cloudflare Workers
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    name: Build Vite & Deploy Worker with D1
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install & Build Frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Ensure Cloudflare D1 Database & Seed
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -e
+          DB_ID=$(npx --yes wrangler d1 list --json | node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8')); const f=d.find(x=>x.name==='apc-ams-db'); if(f) console.log(f.uuid);")
+          if [ -z "$DB_ID" ]; then
+            echo "Creating D1 database apc-ams-db..."
+            npx --yes wrangler d1 create apc-ams-db
+            DB_ID=$(npx --yes wrangler d1 list --json | node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8')); const f=d.find(x=>x.name==='apc-ams-db'); if(f) console.log(f.uuid);")
+          fi
+          echo "Using D1 database_id: $DB_ID"
+          sed -i "s/00000000-0000-0000-0000-000000000000/$DB_ID/g" wrangler.toml
+
+          if ! npx --yes wrangler d1 execute apc-ams-db --remote --command "SELECT COUNT(*) AS cnt FROM courses;" >/dev/null 2>&1; then
+            echo "Seeding D1 database from database/d1_seed.sql..."
+            npx --yes wrangler d1 execute apc-ams-db --remote --file=database/d1_seed.sql
+          else
+            echo "D1 database already initialized."
+          fi
+
+      - name: Deploy to Cloudflare Workers
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
