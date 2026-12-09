@@ -3,12 +3,18 @@ import { AuditDiffModal } from '@/features/audit/AuditDiffModal';
 import type { AuditLogRecord } from '@/features/audit/types';
 import { RoleSettingsModal } from '@/features/auth/RoleSettingsModal';
 import { ChedReferenceDrawer } from '@/features/ched/ChedReferenceDrawer';
+import { CategoryManagerModal } from '@/features/curriculum/CategoryManagerModal';
 import { CourseEditModal } from '@/features/curriculum/CourseEditModal';
 import { AssignTaskModal } from '@/features/delegation/AssignTaskModal';
+import { CycleSimulatorModal } from '@/features/flowchart/CycleSimulatorModal';
+import { ExdReviewProposalModal } from '@/features/home/ExdReviewProposalModal';
 import { AddFacultyModal } from '@/features/schools/modals/AddFacultyModal';
 import { PillarModal } from '@/features/schools/modals/PillarModal';
 import { ProgramModal } from '@/features/schools/modals/ProgramModal';
 import { SchoolModal } from '@/features/schools/modals/SchoolModal';
+import { BatchEditModal } from '@/features/spreadsheet/BatchEditModal';
+import { SaveRevisionNotesModal } from '@/features/spreadsheet/SaveRevisionNotesModal';
+import { CreateDomainVersionModal } from '@/features/versioning/CreateDomainVersionModal';
 import { InstitutionalVersioningModal } from '@/features/versioning/InstitutionalVersioningModal';
 import { useModalStore } from '@/store';
 import type { CourseRecord } from '@/types/curriculum';
@@ -32,6 +38,41 @@ export function ModalHost() {
         <CourseEditModal
           course={activeModal.props?.course as CourseRecord | undefined}
           editionCode={activeModal.props?.editionCode as string | undefined}
+        />
+      );
+    case 'categoryManager':
+      return <CategoryManagerModal />;
+    case 'cycle':
+    case 'cycleSimulator':
+      return (
+        <CycleSimulatorModal
+          courses={activeModal.props?.courses as CourseRecord[] | undefined}
+        />
+      );
+    case 'batch':
+    case 'batchEdit':
+      return (
+        <BatchEditModal
+          courses={activeModal.props?.courses as CourseRecord[] | undefined}
+        />
+      );
+    case 'saveRevisionNotes':
+      return (
+        <SaveRevisionNotesModal
+          target={activeModal.props?.target as string | undefined}
+        />
+      );
+    case 'createDomainVersion':
+      return (
+        <CreateDomainVersionModal
+          defaultDomain={activeModal.props?.defaultDomain as string | undefined}
+        />
+      );
+    case 'exdReviewProposal':
+      return (
+        <ExdReviewProposalModal
+          request={activeModal.props?.request as never}
+          schoolName={activeModal.props?.schoolName as string | undefined}
         />
       );
     case 'auditDiff': {

@@ -1,8 +1,10 @@
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { queryKeys, schoolsApi, useBootstrapQuery } from '@/api';
+import { coursesApi, queryKeys, schoolsApi, useBootstrapQuery } from '@/api';
 import { BannerColorPicker } from '@/features/schools/BannerColorPicker';
+import { resolveProgramTheme, type BannerThemeConfig } from '@/features/schools/bannerThemes';
 import { useModalStore, useToastStore } from '@/store';
+import type { CourseRecord } from '@/types/curriculum';
 import type { ProgramRecord } from '@/types/school';
 
 export function ProgramModal({
@@ -18,17 +20,68 @@ export function ProgramModal({
   const { data: bootstrap } = useBootstrapQuery();
   const closeModal = useModalStore((s) => s.closeModal);
   const pushToast = useToastStore((s) => s.pushToast);
+  const workbookInputRef = useRef<HTMLInputElement>(null);
 
   const schools = (bootstrap?.schools ?? []).filter((s) => !s.archived);
   const [schoolId, setSchoolId] = useState(
     program?.schoolId || defaultSchoolId || schools[0]?.id || 'soe',
   );
+  const parentSchool = schools.find((s) => s.id === schoolId);
+
   const [code, setCode] = useState(program?.code || '');
   const [prefix, setPrefix] = useState('Bachelor of Science in');
   const [title, setTitle] = useState(program?.name || '');
-  const [director, setDirector] = useState(program?.director || 'Program Director');
-  const [color, setColor] = useState(program?.color || '#FF6B00');
+  const [director, setDirector] = useState(
+    program?.director || (program?.code ? `${program.code} Program Director` : 'Program Director'),
+  );
+  const [theme, setTheme] = useState<BannerThemeConfig>(() =>
+    program
+      ? resolveProgramTheme(program, parentSchool ?? schoolId)
+      : { style: 'circuit', accent: '#FF6B00', secondary: '#E5A823', tertiary: '#38BDF8' },
+  );
+  const [uploadedFilename, setUploadedFilename] = useState('');
   const [saving, setSaving] = useState(false);
+
+  const handleWorkbookUpload = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const XLSX = await import('xlsx');
+      const buf = await file.arrayBuffer();
+      const wb = XLSX.read(buf, { type: 'array' });
+      const sheet = wb.Sheets[wb.SheetNames[0]];
+      const raw = XLSX.utils.sheet_to_json<Record<string, unknown>>(sheet);
+      const parsed: CourseRecord[] = raw
+        .map((r) => ({
+          code: String(r.Code ?? r.code ?? r['Course Code'] ?? '').trim().toUpperCase(),
+          title: String(r.Title ?? r.title ?? r['Descriptive Title'] ?? '').trim(),
+          year: Number(r.Year ?? r.year ?? 1) || 1,
+          term: Number(r.Term ?? r.term ?? 1) || 1,
+          lec: Number(r.Lec ?? r.lec ?? 3) || 0,
+          lab: Number(r.Lab ?? r.lab ?? 0) || 0,
+          units: Number(r.Units ?? r.units ?? 3) || 0,
+          category: String(r.Category ?? r.category ?? 'Professional Core'),
+          prereq: String(r.Prerequisites ?? r.prereq ?? 'None'),
+        }))
+        .filter((c) => c.code && c.title);
+
+      if (parsed.length > 0) {
+        await coursesApi.save({
+          action: 'bulk_import',
+          programCode: code.trim().toUpperCase() || program?.code || 'BSCpE',
+          courses: parsed,
+        }).catch(() => {});
+        setUploadedFilename(`${file.name} (${parsed.length} courses)`);
+        pushToast(`Parsed ${parsed.length} courses from ${file.name}.`, 'success');
+      } else {
+        pushToast('No valid courses found in uploaded workbook.', 'warning');
+      }
+    } catch {
+      pushToast('Failed to read Excel workbook.', 'error');
+    } finally {
+      e.target.value = '';
+    }
+  };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -46,7 +99,10 @@ export function ProgramModal({
       name: fullTitle,
       schoolId,
       director: director.trim(),
-      color,
+      color: theme.accent,
+      secondaryColor: theme.secondary,
+      tertiaryColor: theme.tertiary,
+      bannerStyle: theme.style,
       archived: false,
     };
 
@@ -116,7 +172,7 @@ export function ProgramModal({
       <div className="apc-entity-dialog" onClick={(e) => e.stopPropagation()}>
         <div className="apc-entity-header">
           <h3 className="apc-entity-title">
-            {mode === 'add' ? 'Add Program' : `Edit Program (${program?.code})`}
+            {mode === 'add' ? 'Add Program' : `Edit ${program?.code || 'Program'}`}
           </h3>
           <button type="button" onClick={closeModal} className="apc-entity-close" aria-label="Close">
             &times;
@@ -149,7 +205,6 @@ export function ProgramModal({
                     required
                     value={code}
                     onChange={(e) => setCode(e.target.value)}
-                    placeholder="BSCpE"
                     className="apc-input font-mono font-semibold uppercase"
                   />
                 </div>
@@ -218,12 +273,19 @@ export function ProgramModal({
               />
             </div>
 
-            <BannerColorPicker value={color} onChange={setColor} />
+            <BannerColorPicker
+              theme={theme}
+              onThemeChange={setTheme}
+              previewPrefix="DEGREE PROGRAM"
+              previewTitle={code || title || 'PROGRAM'}
+            />
 
             {mode === 'edit' && (
-              <div>
-                <div className="apc-section-head">
-                  <span className="apc-section-title">Curriculum Template</span>
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                    Curriculum
+                  </span>
                   <a
                     href="/assets/Proposed_BS_CpE_Curriculum_2026_Final_Registrars_Copy.xlsx"
                     download="APC_Curriculum_Template_2026.xlsx"
@@ -231,6 +293,30 @@ export function ProgramModal({
                   >
                     Download template
                   </a>
+                </div>
+                <div className="flex items-center justify-between border border-slate-200 bg-white px-3 py-2.5 dark:border-slate-700 dark:bg-slate-900">
+                  <div>
+                    <div className="text-xs font-semibold text-slate-800 dark:text-slate-200">
+                      Workbook (.xlsx)
+                    </div>
+                    <div className="text-[11px] text-slate-500">
+                      {uploadedFilename || 'Replace courses from Excel'}
+                    </div>
+                  </div>
+                  <input
+                    ref={workbookInputRef}
+                    type="file"
+                    accept=".xlsx,.xls,.csv"
+                    className="hidden"
+                    onChange={(e) => void handleWorkbookUpload(e)}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => workbookInputRef.current?.click()}
+                    className="cursor-pointer border border-slate-300 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200"
+                  >
+                    Upload
+                  </button>
                 </div>
               </div>
             )}

@@ -34,8 +34,11 @@ export interface ChedBenchmarkRecord {
   cmoRegistryId?: string;
   programCode: string;
   categoryId?: string;
+  sectionGroup?: string;
   courseClassification?: string;
   courseTitle: string;
+  minLecHours?: number;
+  minLabHours?: number;
   minCreditUnits: number;
 }
 
@@ -53,7 +56,10 @@ export interface ChedStagingRecord {
 export interface ParsedCmoItem {
   courseTitle: string;
   courseClassification: string;
+  sectionGroup?: string;
   categoryId: string;
+  minLecHours?: number;
+  minLabHours?: number;
   minCreditUnits: number;
 }
 

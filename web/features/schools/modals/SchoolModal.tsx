@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { queryKeys, schoolsApi, useBootstrapQuery } from '@/api';
 import { BannerColorPicker } from '@/features/schools/BannerColorPicker';
+import { resolveSchoolTheme, type BannerThemeConfig } from '@/features/schools/bannerThemes';
 import { useModalStore, useToastStore } from '@/store';
 import type { ProgramRecord, SchoolRecord } from '@/types/school';
 
@@ -22,12 +23,21 @@ export function SchoolModal({
   const closeModal = useModalStore((s) => s.closeModal);
   const pushToast = useToastStore((s) => s.pushToast);
 
+  const rawSchool = school as (SchoolRecord & { exd?: string; director?: string }) | undefined;
   const [bannerTitle, setBannerTitle] = useState(school?.bannerTitle || 'SCHOOL OF');
   const [name, setName] = useState(school?.name || '');
   const [director, setDirector] = useState(
-    school?.dean || school?.executiveDirector || '',
+    rawSchool?.director ||
+      rawSchool?.executiveDirector ||
+      rawSchool?.dean ||
+      rawSchool?.exd ||
+      (school?.id ? `${school.id.toUpperCase()} Executive Director` : ''),
   );
-  const [color, setColor] = useState(school?.color || '#FF6B00');
+  const [theme, setTheme] = useState<BannerThemeConfig>(() =>
+    school
+      ? resolveSchoolTheme(school)
+      : { style: 'blueprint', accent: '#FF6B00', secondary: '#E5A823', tertiary: '#38BDF8' },
+  );
   const [progRows, setProgRows] = useState<EditableProgRow[]>(() =>
     (school?.programs ?? []).map((p) =>
       typeof p === 'string' ? { code: p, name: p } : { code: p.code, name: p.name },
@@ -73,7 +83,11 @@ export function SchoolModal({
       name: name.trim(),
       fullName: `${bannerTitle.trim() || 'SCHOOL OF'} ${name.trim()}`,
       dean: director.trim(),
-      color,
+      executiveDirector: director.trim(),
+      color: theme.accent,
+      secondaryColor: theme.secondary,
+      tertiaryColor: theme.tertiary,
+      bannerStyle: theme.style,
       programs: cleanPrograms,
       archived: false,
     };
@@ -131,7 +145,7 @@ export function SchoolModal({
       <div className="apc-entity-dialog" onClick={(e) => e.stopPropagation()}>
         <div className="apc-entity-header">
           <h3 className="apc-entity-title">
-            {mode === 'add' ? 'Add School' : `Edit ${school?.fullName || 'School'}`}
+            {mode === 'add' ? 'Add School' : `Edit ${(school?.name || 'School').toUpperCase()}`}
           </h3>
           <button
             type="button"
@@ -178,7 +192,12 @@ export function SchoolModal({
               />
             </div>
 
-            <BannerColorPicker value={color} onChange={setColor} />
+            <BannerColorPicker
+              theme={theme}
+              onThemeChange={setTheme}
+              previewPrefix={bannerTitle || 'SCHOOL OF'}
+              previewTitle={name || 'SCHOOL NAME'}
+            />
 
             <div>
               <div className="apc-section-head">
@@ -197,22 +216,22 @@ export function SchoolModal({
                     <div key={idx} className="grid grid-cols-12 items-center gap-2">
                       <input
                         type="text"
-                        placeholder="Code (e.g. BSCpE)"
                         value={row.code}
                         onChange={(e) => updateProgramRow(idx, 'code', e.target.value)}
+                        aria-label="Program code"
                         className="apc-input col-span-4 font-mono uppercase"
                       />
                       <input
                         type="text"
-                        placeholder="Program full title"
                         value={row.name}
                         onChange={(e) => updateProgramRow(idx, 'name', e.target.value)}
+                        aria-label="Program title"
                         className="apc-input col-span-7"
                       />
                       <button
                         type="button"
                         onClick={() => removeProgramRow(idx)}
-                        className="col-span-1 cursor-pointer text-center text-sm font-bold text-rose-500 hover:text-rose-700"
+                        className="col-span-1 cursor-pointer text-center text-sm font-bold text-slate-400 hover:text-rose-600"
                         aria-label="Remove program"
                       >
                         &times;

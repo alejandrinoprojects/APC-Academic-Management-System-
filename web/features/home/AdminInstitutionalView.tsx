@@ -1,7 +1,11 @@
 import { useNavigate } from 'react-router-dom';
 import { useBootstrapQuery } from '@/api';
 import { BannerPatternSvg } from '@/features/schools/BannerPatternSvg';
-import { getBannerGradient, resolveSchoolTheme } from '@/features/schools/bannerThemes';
+import {
+  getBannerBoxStyle,
+  getBannerTextColors,
+  resolveSchoolTheme,
+} from '@/features/schools/bannerThemes';
 import { usePermissions } from '@/hooks';
 import { PROGRAM_TO_SLUG } from '@/router/slugs';
 import { useAuthStore, useModalStore, useNavigationStore, useThemeStore } from '@/store';
@@ -144,7 +148,9 @@ export function AdminInstitutionalView() {
           className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
         >
           {schools.map((school) => {
-            const theme = resolveSchoolTheme(school.id, school.color);
+            const isDark = themeMode === 'dark';
+            const theme = resolveSchoolTheme(school);
+            const txtColors = getBannerTextColors(theme, isDark);
             const progs: ProgramRecord[] = (school.programs ?? [])
               .map((p) =>
                 typeof p === 'string'
@@ -164,19 +170,22 @@ export function AdminInstitutionalView() {
                 onClick={() => openSchool(school.id)}
                 className="school-card group relative flex cursor-pointer flex-col justify-between overflow-hidden border border-slate-200 bg-white shadow-md transition hover:border-[#E5A823]/80 dark:border-slate-700/80 dark:bg-[#181D26] dark:shadow-xl"
               >
-                {/* Geometric Banner Header */}
+                {/* Architectural School Banner Header */}
                 <div
-                  className="relative flex h-28 flex-col items-center justify-center overflow-hidden p-2 text-center"
-                  style={{ background: getBannerGradient(theme, themeMode === 'dark') }}
+                  className="relative flex h-32 flex-col items-center justify-center overflow-hidden px-4 py-3 text-center"
+                  style={getBannerBoxStyle(theme, isDark)}
                 >
-                  <BannerPatternSvg theme={theme} />
+                  <BannerPatternSvg theme={theme} variant="card" />
                   <div className="relative z-10 flex flex-col items-center justify-center text-center">
-                    <span className="text-xs font-black uppercase tracking-widest text-slate-200 drop-shadow-md sm:text-sm">
+                    <span
+                      className="text-xs font-black uppercase tracking-widest sm:text-sm"
+                      style={{ color: txtColors.prefix }}
+                    >
                       {school.bannerTitle || 'SCHOOL OF'}
                     </span>
                     <span
-                      className="-mt-0.5 text-xl font-black uppercase tracking-wider drop-shadow-md sm:text-2xl"
-                      style={{ color: theme.accent }}
+                      className="mt-0.5 text-lg font-black uppercase leading-tight tracking-wide sm:text-xl"
+                      style={{ color: txtColors.title }}
                     >
                       {school.name}
                     </span>

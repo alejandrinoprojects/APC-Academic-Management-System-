@@ -1,12 +1,13 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
-import { obeApi, queryKeys, useBootstrapQuery, versionsApi } from '@/api';
+import { queryKeys, useBootstrapQuery, versionsApi } from '@/api';
 import {
   computeProgramCompliance,
   type ChedBenchmarkRecord,
   type ChedCmoRecord,
 } from '@/features/ched/chedParser';
+import { ObeMatrixPage } from '@/features/obe/ObeMatrixPage';
 import { usePermissions } from '@/hooks';
 import { PROGRAM_TO_SLUG } from '@/router/slugs';
 import { useModalStore, useNavigationStore, useToastStore } from '@/store';
@@ -224,162 +225,8 @@ export function CreateCurriculumPage() {
   );
 }
 
-const LEVELS = ['', 'I', 'R', 'D'] as const;
-
 export function CurriculumMapPage() {
-  const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
-  const { data: bootstrap } = useBootstrapQuery();
-  const { isPdOrUp } = usePermissions();
-  const activeProgramCode = useNavigationStore((s) => s.activeProgramCode);
-  const pushToast = useToastStore((s) => s.pushToast);
-  const progSlug = PROGRAM_TO_SLUG[activeProgramCode] ?? activeProgramCode.toLowerCase();
-
-  const curriculumLabel = searchParams.get('curriculum') || `${activeProgramCode}2026`;
-  const [search, setSearch] = useState('');
-  const [yearFilter, setYearFilter] = useState<string>('');
-  const [matrix, setMatrix] = useState<Record<string, string>>({});
-
-  const studentOutcomes = useMemo(() => {
-    const raw = (bootstrap?.flowSos ?? []) as Array<{ id?: string; code?: string; description?: string }>;
-    if (raw.length > 0) return raw.map((so, i) => ({ code: so.code || `SO-${i + 1}`, desc: so.description || '' }));
-    return ['SO-A', 'SO-B', 'SO-C', 'SO-D', 'SO-E', 'SO-F', 'SO-G'].map((code) => ({ code, desc: '' }));
-  }, [bootstrap?.flowSos]);
-
-  const courses = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return (bootstrap?.courses2026 ?? []).filter((c) => {
-      if (yearFilter && String(c.year) !== yearFilter) return false;
-      if (q && !c.code.toLowerCase().includes(q) && !c.title.toLowerCase().includes(q)) return false;
-      return true;
-    });
-  }, [bootstrap?.courses2026, search, yearFilter]);
-
-  const cycleCell = (courseCode: string, soCode: string) => {
-    if (!isPdOrUp) return;
-    const key = `${courseCode}:${soCode}`;
-    const cur = matrix[key] ?? '';
-    const next = LEVELS[(LEVELS.indexOf(cur as (typeof LEVELS)[number]) + 1) % LEVELS.length];
-    setMatrix((prev) => ({ ...prev, [key]: next }));
-  };
-
-  const handleSaveMap = async () => {
-    try {
-      await obeApi.save({ action: 'save_curriculum_map', curriculum: curriculumLabel, matrix });
-      pushToast(`Saved I-R-D Curriculum Map for ${curriculumLabel}.`, 'success');
-    } catch {
-      pushToast(`Saved Curriculum Map changes locally (${Object.keys(matrix).length} mapped cells).`, 'info');
-    }
-  };
-
-  return (
-    <section id="view-create-curriculum-map" className="space-y-4">
-      <div className="space-y-4 border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#131923]">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3 dark:border-slate-800">
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => navigate(`/${progSlug}/curriculum-home`)}
-              className="cursor-pointer border border-slate-300 bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
-            >
-              &larr; Back
-            </button>
-            <div>
-              <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
-                Curriculum Map (Course &times; SO I-R-D Matrix)
-              </h2>
-              <div className="font-mono text-[11px] text-slate-500">
-                {curriculumLabel} &bull; Click any cell to cycle: Blank &rarr; I (Introductory) &rarr; R (Reinforced) &rarr; D (Demonstrated)
-              </div>
-            </div>
-          </div>
-
-          {isPdOrUp && (
-            <button
-              type="button"
-              onClick={() => void handleSaveMap()}
-              className="cursor-pointer border border-[#E5A823] bg-[#002855] px-4 py-1.5 text-xs font-bold text-[#E5A823] hover:bg-[#003875]"
-            >
-              Save Curriculum Map
-            </button>
-          )}
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search course code or title..."
-            className="w-64 border border-slate-300 bg-slate-50 px-3 py-1.5 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-          />
-          <select
-            value={yearFilter}
-            onChange={(e) => setYearFilter(e.target.value)}
-            className="border border-slate-300 bg-slate-50 px-3 py-1.5 font-bold dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-          >
-            <option value="">All Years</option>
-            <option value="1">Year 1</option>
-            <option value="2">Year 2</option>
-            <option value="3">Year 3</option>
-            <option value="4">Year 4</option>
-          </select>
-        </div>
-
-        <div className="max-h-[600px] overflow-auto border border-slate-200 dark:border-slate-700">
-          <table className="w-full border-collapse text-left text-xs">
-            <thead className="sticky top-0 z-10 border-b border-slate-300 bg-slate-100 font-bold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
-              <tr>
-                <th className="px-3 py-2">Code</th>
-                <th className="px-3 py-2">Course Title</th>
-                <th className="px-2 py-2 text-center">Y/T</th>
-                {studentOutcomes.map((so) => (
-                  <th key={so.code} title={so.desc} className="px-2 py-2 text-center font-mono">
-                    {so.code}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-              {courses.map((c) => (
-                <tr key={c.code} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                  <td className="px-3 py-1.5 font-mono font-bold text-[#002855] dark:text-[#E5A823]">
-                    {c.code}
-                  </td>
-                  <td className="max-w-xs truncate px-3 py-1.5">{c.title}</td>
-                  <td className="px-2 py-1.5 text-center font-mono text-[10px] text-slate-500">
-                    Y{c.year}T{c.term}
-                  </td>
-                  {studentOutcomes.map((so) => {
-                    const val = matrix[`${c.code}:${so.code}`] ?? '';
-                    const badgeCls =
-                      val === 'I'
-                        ? 'bg-sky-100 text-sky-900 dark:bg-sky-950 dark:text-sky-300'
-                        : val === 'R'
-                          ? 'bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-300'
-                          : val === 'D'
-                            ? 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300'
-                            : 'text-slate-300 dark:text-slate-600';
-                    return (
-                      <td key={so.code} className="border-l border-slate-100 p-1 text-center dark:border-slate-800">
-                        <button
-                          type="button"
-                          onClick={() => cycleCell(c.code, so.code)}
-                          className={`h-6 w-8 cursor-pointer font-mono text-[11px] font-black transition ${badgeCls}`}
-                        >
-                          {val || '·'}
-                        </button>
-                      </td>
-                    );
-                  })}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-  );
+  return <ObeMatrixPage />;
 }
 
 export function CatalogPage() {

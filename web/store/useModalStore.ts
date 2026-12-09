@@ -26,7 +26,9 @@ export type ModalId =
   | 'terminalCourseWarning'
   | 'chedReference'
   | 'cycle'
-  | 'batch';
+  | 'cycleSimulator'
+  | 'batch'
+  | 'batchEdit';
 
 interface ActiveModal {
   id: ModalId;

@@ -1,3 +1,6 @@
+import type { CSSProperties } from 'react';
+import type { ProgramRecord, SchoolRecord } from '@/types/school';
+
 export interface BannerColorPreset {
   id: string;
   name: string;
@@ -31,16 +34,40 @@ export const BANNER_COLOR_PRESETS: BannerColorPreset[] = [
 
 export const BANNER_STYLES = [
   'circuit',
+  'topography',
+  'isometric',
+  'ribbon',
+  'blueprint',
   'constellation',
   'prism',
-  'ribbon',
-  'isometric',
-  'blueprint',
+  'aurora',
   'hexgrid',
+  'chevrons',
+  'dotmatrix',
+  'sinefield',
+  'arch',
+  'diamonds',
+  'radar',
+  'barcode',
+  'origami',
+  'helix',
+  'crosshatch',
+  'horizon',
 ] as const;
 
+const LEGACY_STYLE_ALIAS: Record<string, string> = {
+  network: 'constellation',
+  studio: 'ribbon',
+  bars: 'chevrons',
+  truss: 'blueprint',
+  wave: 'topography',
+  grid: 'blueprint',
+  hex: 'hexgrid',
+  strata: 'prism',
+};
+
 export const DEFAULT_SCHOOL_THEMES: Record<string, BannerThemeConfig> = {
-  soe: { style: 'circuit', accent: '#FF6B00', secondary: '#E5A823', tertiary: '#38BDF8' },
+  soe: { style: 'blueprint', accent: '#FF6B00', secondary: '#E5A823', tertiary: '#38BDF8' },
   socit: { style: 'constellation', accent: '#2563EB', secondary: '#38BDF8', tertiary: '#F59E0B' },
   som: { style: 'prism', accent: '#D97706', secondary: '#FDE047', tertiary: '#6366F1' },
   soma: { style: 'ribbon', accent: '#DC2626', secondary: '#F59E0B', tertiary: '#06B6D4' },
@@ -50,14 +77,26 @@ export const DEFAULT_SCHOOL_THEMES: Record<string, BannerThemeConfig> = {
 export const DEFAULT_PROGRAM_THEMES: Record<string, BannerThemeConfig> = {
   BSCpE: { style: 'circuit', accent: '#FF6B00', secondary: '#E5A823', tertiary: '#38BDF8' },
   BSCE: { style: 'blueprint', accent: '#FF6B00', secondary: '#E5A823', tertiary: '#38BDF8' },
-  BSECE: { style: 'circuit', accent: '#FF6B00', secondary: '#E5A823', tertiary: '#38BDF8' },
+  BSECE: { style: 'sinefield', accent: '#FF6B00', secondary: '#E5A823', tertiary: '#38BDF8' },
   BSCS: { style: 'constellation', accent: '#2563EB', secondary: '#38BDF8', tertiary: '#F59E0B' },
   BSIT: { style: 'hexgrid', accent: '#2563EB', secondary: '#38BDF8', tertiary: '#F59E0B' },
+  ACT: { style: 'dotmatrix', accent: '#2563EB', secondary: '#38BDF8', tertiary: '#F59E0B' },
+  BSBA: { style: 'chevrons', accent: '#D97706', secondary: '#FDE047', tertiary: '#6366F1' },
+  BSA: { style: 'diamonds', accent: '#D97706', secondary: '#FDE047', tertiary: '#6366F1' },
+  BSFM: { style: 'barcode', accent: '#D97706', secondary: '#FDE047', tertiary: '#6366F1' },
+  BSTM: { style: 'horizon', accent: '#D97706', secondary: '#FDE047', tertiary: '#6366F1' },
+  BSMA: { style: 'crosshatch', accent: '#D97706', secondary: '#FDE047', tertiary: '#6366F1' },
   BMMA: { style: 'ribbon', accent: '#DC2626', secondary: '#F59E0B', tertiary: '#06B6D4' },
-  BSBA: { style: 'prism', accent: '#D97706', secondary: '#FDE047', tertiary: '#6366F1' },
-  BSA: { style: 'prism', accent: '#D97706', secondary: '#FDE047', tertiary: '#6366F1' },
+  BAPsych: { style: 'aurora', accent: '#DC2626', secondary: '#F59E0B', tertiary: '#06B6D4' },
   BSArch: { style: 'isometric', accent: '#7C3AED', secondary: '#C084FC', tertiary: '#FACC15' },
 };
+
+export function resolveStyleId(raw?: string | null): string {
+  const id = String(raw || '').trim();
+  if ((BANNER_STYLES as readonly string[]).includes(id)) return id;
+  if (LEGACY_STYLE_ALIAS[id]) return LEGACY_STYLE_ALIAS[id];
+  return 'circuit';
+}
 
 export function safeHex(val: string | null | undefined, fallback = '#FF6B00'): string {
   const s = String(val ?? '').trim();
@@ -81,41 +120,47 @@ export function mixHex(hexA: string, hexB: string, ratio: number): string {
   );
 }
 
-export function resolveSchoolTheme(schoolId: string, overrideColor?: string | null): BannerThemeConfig {
-  const preset = DEFAULT_SCHOOL_THEMES[schoolId.toLowerCase()] ?? {
+export function resolveSchoolTheme(
+  schoolOrId: string | Partial<SchoolRecord>,
+  overrideColor?: string | null,
+): BannerThemeConfig {
+  const rec = typeof schoolOrId === 'string' ? { id: schoolOrId } : schoolOrId;
+  const key = String(rec.id || '').toLowerCase();
+  const def = DEFAULT_SCHOOL_THEMES[key] ?? {
     style: 'circuit',
     accent: '#FF6B00',
     secondary: '#E5A823',
     tertiary: '#38BDF8',
   };
-  if (overrideColor && /^#[0-9A-Fa-f]{6}$/.test(overrideColor)) {
-    const matched = BANNER_COLOR_PRESETS.find(
-      (p) => p.accent.toLowerCase() === overrideColor.toLowerCase(),
-    );
-    return {
-      style: preset.style,
-      accent: overrideColor,
-      secondary: matched?.secondary ?? preset.secondary,
-      tertiary: matched?.tertiary ?? preset.tertiary,
-    };
-  }
-  return preset;
+  const accent = safeHex(rec.color || overrideColor || def.accent, def.accent);
+  const matched = BANNER_COLOR_PRESETS.find((p) => p.accent.toLowerCase() === accent.toLowerCase());
+  return {
+    style: resolveStyleId(rec.bannerStyle || rec.bannerTheme || def.style),
+    accent,
+    secondary: safeHex(rec.secondaryColor || matched?.secondary || def.secondary, def.secondary),
+    tertiary: safeHex(rec.tertiaryColor || matched?.tertiary || def.tertiary, def.tertiary),
+  };
 }
 
 export function resolveProgramTheme(
-  programCode: string,
-  schoolId: string,
+  programOrCode: string | Partial<ProgramRecord>,
+  schoolOrId: string | Partial<SchoolRecord>,
   overrideColor?: string | null,
 ): BannerThemeConfig {
-  const exact = DEFAULT_PROGRAM_THEMES[programCode];
-  const base = exact ?? resolveSchoolTheme(schoolId);
-  if (overrideColor && /^#[0-9A-Fa-f]{6}$/.test(overrideColor)) {
-    return { ...base, accent: overrideColor };
-  }
-  return base;
+  const pRec = typeof programOrCode === 'string' ? { code: programOrCode } : programOrCode;
+  const code = String(pRec.code || '').trim();
+  const defP = DEFAULT_PROGRAM_THEMES[code];
+  const schoolTheme = resolveSchoolTheme(schoolOrId);
+  const accent = safeHex(pRec.color || overrideColor || schoolTheme.accent || defP?.accent, '#FF6B00');
+  return {
+    style: resolveStyleId(pRec.bannerStyle || pRec.bannerTheme || defP?.style || schoolTheme.style),
+    accent,
+    secondary: safeHex(pRec.secondaryColor || schoolTheme.secondary || defP?.secondary, '#E5A823'),
+    tertiary: safeHex(pRec.tertiaryColor || schoolTheme.tertiary || defP?.tertiary, '#38BDF8'),
+  };
 }
 
-export function getBannerGradient(theme: BannerThemeConfig, isDark = true): string {
+export function getBannerGradient(theme: BannerThemeConfig, isDark = false): string {
   const accent = safeHex(theme.accent, '#FF6B00');
   const secondary = safeHex(theme.secondary, '#E5A823');
   if (isDark) {
@@ -124,8 +169,30 @@ export function getBannerGradient(theme: BannerThemeConfig, isDark = true): stri
     const c3 = mixHex('#070b14', secondary, 0.12);
     return `linear-gradient(135deg, ${c1} 0%, ${c2} 55%, ${c3} 100%)`;
   }
-  const c1 = mixHex('#0f172a', accent, 0.24);
-  const c2 = mixHex('#1e293b', accent, 0.15);
-  const c3 = mixHex('#0f172a', secondary, 0.12);
-  return `linear-gradient(135deg, ${c1} 0%, ${c2} 55%, ${c3} 100%)`;
+  const l1 = mixHex('#ffffff', accent, 0.12);
+  const l2 = mixHex('#ffffff', accent, 0.24);
+  const l3 = mixHex('#ffffff', accent, 0.38);
+  return `linear-gradient(135deg, ${l1} 0%, ${l2} 55%, ${l3} 100%)`;
+}
+
+export function getBannerBoxStyle(theme: BannerThemeConfig, isDark = false): CSSProperties {
+  const accent = safeHex(theme.accent, '#FF6B00');
+  if (isDark) {
+    return { background: getBannerGradient(theme, true) };
+  }
+  return {
+    background: getBannerGradient(theme, false),
+    borderBottom: `1px solid ${mixHex('#ffffff', accent, 0.42)}`,
+  };
+}
+
+export function getBannerTextColors(
+  theme: BannerThemeConfig,
+  isDark = false,
+): { prefix: string; title: string } {
+  const accent = safeHex(theme.accent, '#FF6B00');
+  if (isDark) {
+    return { prefix: '#e2e8f0', title: accent };
+  }
+  return { prefix: '#002855', title: mixHex(accent, '#000000', 0.30) };
 }

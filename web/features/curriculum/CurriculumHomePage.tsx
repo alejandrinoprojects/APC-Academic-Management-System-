@@ -2,11 +2,15 @@ import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useBootstrapQuery } from '@/api';
 import { BannerPatternSvg } from '@/features/schools/BannerPatternSvg';
-import { resolveProgramTheme } from '@/features/schools/bannerThemes';
+import {
+  getBannerBoxStyle,
+  getBannerTextColors,
+  resolveProgramTheme,
+} from '@/features/schools/bannerThemes';
 import { usePermissions } from '@/hooks';
 import { getProgramCohorts } from '@/lib';
 import { PROGRAM_TO_SCHOOL, PROGRAM_TO_SLUG } from '@/router/slugs';
-import { useNavigationStore } from '@/store';
+import { useNavigationStore, useThemeStore } from '@/store';
 
 export function CurriculumHomePage() {
   const navigate = useNavigate();
@@ -16,7 +20,12 @@ export function CurriculumHomePage() {
 
   const progSlug = PROGRAM_TO_SLUG[activeProgramCode] ?? activeProgramCode.toLowerCase();
   const schoolId = PROGRAM_TO_SCHOOL[activeProgramCode] ?? 'soe';
-  const theme = resolveProgramTheme(activeProgramCode, schoolId);
+  const isDark = useThemeStore((s) => s.theme === 'dark');
+  const schoolRec = (bootstrap?.schools ?? []).find(
+    (s) => s.id.toLowerCase() === schoolId.toLowerCase(),
+  );
+  const theme = resolveProgramTheme(activeProgramCode, schoolRec ?? schoolId);
+  const txtColors = getBannerTextColors(theme, isDark);
 
   const cohorts = useMemo(
     () =>
@@ -77,11 +86,14 @@ export function CurriculumHomePage() {
       {/* Hero Banner */}
       <div
         id="curricHomeBannerBox"
-        className="relative overflow-hidden rounded-none border border-slate-200 border-l-4 bg-white p-6 text-slate-900 shadow-sm dark:border-slate-700/80 dark:bg-[#0D131F] dark:text-white sm:p-7"
-        style={{ borderLeftColor: theme.accent }}
+        className="relative overflow-hidden rounded-none border border-slate-200 border-l-4 p-6 shadow-sm dark:border-slate-700/80 sm:p-7"
+        style={{
+          ...getBannerBoxStyle(theme, isDark),
+          borderLeftColor: theme.accent,
+        }}
       >
-        <div className="pointer-events-none absolute inset-0 overflow-hidden opacity-15 dark:opacity-30">
-          <BannerPatternSvg theme={theme} />
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <BannerPatternSvg theme={theme} variant="wide" />
         </div>
         <div className="relative z-10 flex flex-col gap-3">
           <div className="flex flex-wrap items-center gap-2">
@@ -103,9 +115,9 @@ export function CurriculumHomePage() {
               <span className="opacity-50">&bull;</span>
               <span>{cards[0]?.code || `${activeProgramCode}2026`}</span>
             </div>
-            <h2 className="flex flex-wrap items-center gap-2 text-xl font-black uppercase tracking-tight text-slate-900 dark:text-white sm:text-2xl lg:text-3xl">
-              <span>{activeProgramCode}</span>
-              <span style={{ color: theme.accent }}>Curriculum Management</span>
+            <h2 className="flex flex-wrap items-center gap-2 text-xl font-black uppercase tracking-tight sm:text-2xl lg:text-3xl">
+              <span style={{ color: txtColors.prefix }}>{activeProgramCode}</span>
+              <span style={{ color: txtColors.title }}>Curriculum Management</span>
             </h2>
           </div>
         </div>

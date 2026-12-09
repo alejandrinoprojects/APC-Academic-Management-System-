@@ -137,7 +137,6 @@ export function AddFacultyModal() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="faculty@apc.edu.ph"
                 className="w-full rounded-none border border-slate-300 bg-slate-50 px-3 py-2 font-mono text-slate-900 focus:border-[#002855] focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:focus:border-[#E5A823]"
               />
             </div>
@@ -226,6 +225,9 @@ export function AddFacultyModal() {
                         {c.code}
                       </span>
                       <span className="truncate text-slate-700 dark:text-slate-300">{c.title}</span>
+                    </span>
+                    <span className="shrink-0 bg-slate-200/80 px-1.5 py-0.5 font-mono text-[9.5px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+                      Y{c.year}T{c.term}
                     </span>
                   </label>
                 ))}

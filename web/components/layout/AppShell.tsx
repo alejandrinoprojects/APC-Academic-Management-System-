@@ -4,7 +4,6 @@ import { ToastContainer } from '@/components/ui';
 import { useProgramContext } from '@/hooks';
 import { useModalStore } from '@/store';
 import { Sidebar } from './Sidebar';
-import { TopBarNav } from './TopBarNav';
 
 export function AppShell() {
   useProgramContext();
@@ -14,7 +13,6 @@ export function AppShell() {
     <div className="flex h-screen w-full overflow-hidden bg-slate-100 text-slate-900 dark:bg-[#0D1117] dark:text-slate-100">
       <Sidebar />
       <div className="relative flex h-full min-w-0 flex-1 flex-col overflow-hidden">
-        <TopBarNav />
         <main className="relative flex min-w-0 flex-1 flex-col overflow-y-auto bg-slate-100 dark:bg-[#0D1117]">
           <div className="mx-auto w-full max-w-full space-y-5 p-5">
             <Outlet />

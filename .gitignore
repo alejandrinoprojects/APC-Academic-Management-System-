@@ -9,6 +9,13 @@ database/*.sqlite-shm
 __pycache__/
 *.pyc
 *.log
+ai_backend/training/lora_out/
+ai_backend/models/*_ep*.gguf
+ai_backend/cache/
 .DS_Store
 Thumbs.db
 desktop.ini
+ai_backend/training/lora_out/
+ai_backend/models/*_ep*.gguf
+ai_backend/cache/
+ai_backend/logs/

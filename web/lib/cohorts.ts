@@ -9,7 +9,35 @@ export function getProgramCohorts(
   const scoped = cohorts.filter(
     (c) => String(c.programCode || 'BSCpE').toLowerCase() === target,
   );
-  if (scoped.length > 0) return scoped;
+
+  // Include active/draft/pending editions for this program that are not already in cohorts
+  // (e.g., CPE2027 Unlocked Draft appears at the top of BY ACADEMIC YEAR just like legacy).
+  const existingCodes = new Set(scoped.map((c) => String(c.curriculum || '').toUpperCase()));
+  const extraDrafts = editions
+    .filter((e) => {
+      const pCode = String(e.programCode || e.program_code || '').toLowerCase();
+      const status = String(e.status || '').toUpperCase();
+      const code = String(e.code || '').toUpperCase();
+      return (
+        pCode === target &&
+        !status.includes('ARCHIVED') &&
+        !existingCodes.has(code) &&
+        (status.includes('DRAFT') || status.includes('PENDING') || status.includes('RETURNED'))
+      );
+    })
+    .sort((a, b) => Number(b.versionYear || 2027) - Number(a.versionYear || 2027))
+    .map((e, i) => ({
+      id: `draft_${e.code}`,
+      programCode,
+      cohort: -(i + 1),
+      label: `${e.code} Curriculum`,
+      curriculum: e.code,
+      baseAY: Number(e.versionYear || 2027),
+    }));
+
+  if (scoped.length > 0) {
+    return [...extraDrafts, ...scoped];
+  }
 
   const progEds = editions.filter(
     (e) =>

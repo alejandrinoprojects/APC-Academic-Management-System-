@@ -257,9 +257,10 @@ export function Sidebar() {
                     const schoolKey = `school:${school.id}`;
                     const schoolOpen = Boolean(openNodes[schoolKey]);
                     const schoolColor = school.color || '#FF6B00';
-                    const schoolTitle =
+                    const schoolTitle = (
                       school.fullName ||
-                      `${school.bannerTitle ? `${school.bannerTitle} ` : ''}${school.name}`;
+                      `${school.bannerTitle ? `${school.bannerTitle} ` : ''}${school.name}`
+                    ).toUpperCase();
 
                     const programs: ProgramRecord[] = (school.programs ?? [])
                       .map((p) =>
@@ -482,15 +483,15 @@ export function Sidebar() {
                                               }
                                             />
 
-                                            <SidebarLeafButton
-                                              active={isPathActive(`/${progSlug}/obe`)}
-                                              label="OBE Matrix & Map"
-                                              iconClass="text-emerald-400"
-                                              iconPath="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"
-                                              onClick={() =>
-                                                goToRoute(`/${progSlug}/obe`, school.id, prog.code)
-                                              }
-                                            />
+                                              <SidebarLeafButton
+                                                active={isPathActive(`/${progSlug}/obe`)}
+                                                label="Curriculum Map"
+                                                iconClass="text-emerald-400"
+                                                iconPath="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"
+                                                onClick={() =>
+                                                  goToRoute(`/${progSlug}/obe`, school.id, prog.code)
+                                                }
+                                              />
 
                                             <SidebarLeafButton
                                               active={isPathActive('/cmo-manager')}
@@ -610,7 +611,7 @@ export function Sidebar() {
                                                         type="button"
                                                         onClick={() =>
                                                           goToRoute(
-                                                            `/${progSlug}/create-curriculum-map?curriculum=${encodeURIComponent(yf.code)}`,
+                                                            `/${progSlug}/obe?curriculum=${encodeURIComponent(yf.code)}`,
                                                             school.id,
                                                             prog.code,
                                                             yf.yearParam,

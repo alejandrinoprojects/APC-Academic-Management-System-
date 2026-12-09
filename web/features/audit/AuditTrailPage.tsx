@@ -185,7 +185,7 @@ export function AuditTrailPage() {
                         <span
                           className={`rounded-none px-2 py-0.5 font-mono text-[11px] font-bold ${AUDIT_ACTION_COLORS[l.action] ?? 'bg-slate-100 text-slate-700'}`}
                         >
-                          {l.action}
+                          {String(l.action || '').replace(/_/g, ' ')}
                         </span>
                       </td>
                       <td className="px-3 py-2.5">
@@ -212,7 +212,7 @@ export function AuditTrailPage() {
                               className="flex cursor-pointer items-center gap-1 rounded-none border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-bold text-amber-900 shadow-xs hover:bg-amber-100"
                               title="Inspect previous vs new values"
                             >
-                              <span>Inspect Values</span>
+                              <span>View Changes</span>
                             </button>
                           )}
                           <button
