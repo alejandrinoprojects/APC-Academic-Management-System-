@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2850 2166" width="2850" height="2166">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="872.0" y="42.0" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="bold" fill="#183666">CMS Level 1 DFD - Process 1.0: Manage OBE Hierarchy and Curriculum Maps</text>
+<rect x="30.0" y="95.0" width="2790.0" height="634.0" rx="14" ry="14" fill="#f9fafd" stroke="#d7deeb" stroke-width="2"/>
+<g class="g-edge" data-flow="C1.1" data-src="AMS" data-dst="P1_1">
+<line x1="387.0" y1="257.5" x2="1174.0" y2="257.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1174.0" y1="257.5" x2="1174.0" y2="381.1" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1174.0" y1="381.1" x2="1218.0" y2="381.1" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1218.0,381.1 1204.1,386.7 1204.1,375.5" fill="#183666" stroke="none"/>
+<rect x="664.5" y="245.0" width="232.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="670.5" y="262.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C1.1 Verified admin identity</text>
+</g>
+<g class="g-edge" data-flow="C1.2" data-src="ADM" data-dst="P1_1">
+<line x1="387.0" y1="554.5" x2="1156.0" y2="554.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1156.0" y1="554.5" x2="1156.0" y2="433.3" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1156.0" y1="433.3" x2="1218.0" y2="433.3" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1218.0,433.3 1204.1,438.9 1204.1,427.7" fill="#183666" stroke="none"/>
+<rect x="607.5" y="544.0" width="328.0" height="21.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="613.5" y="561.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C1.2 Institutional MVV and GA versions</text>
+</g>
+<g class="g-edge" data-flow="C1.7" data-src="P1_1" data-dst="ADM">
+<line x1="1218.0" y1="454.1" x2="1138.0" y2="454.1" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1138.0" y1="454.1" x2="1138.0" y2="586.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1138.0" y1="586.5" x2="387.0" y2="586.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="387.0,586.5 400.9,580.9 400.9,592.1" fill="#183666" stroke="none"/>
+<rect x="585.0" y="576.0" width="355.0" height="21.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="591.0" y="593.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C1.7 Institutional OBE version confirmation</text>
+</g>
+<g class="g-edge" data-flow="C1.3" data-src="P1_1" data-dst="D17">
+<line x1="1632.0" y1="365.4" x2="1676.0" y2="365.4" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1676.0" y1="365.4" x2="1676.0" y2="179.2" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1676.0" y1="179.2" x2="2203.0" y2="179.2" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="2203.0,179.2 2189.1,184.8 2189.1,173.7" fill="#183666" stroke="none"/>
+<rect x="1829.0" y="168.8" width="221.0" height="21.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1835.0" y="185.8" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C1.3 OBE version records</text>
+</g>
+<g class="g-edge" data-flow="C1.4" data-src="P1_1" data-dst="D18">
+<line x1="1632.0" y1="396.8" x2="1694.0" y2="396.8" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1694.0" y1="396.8" x2="1694.0" y2="335.8" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1694.0" y1="335.8" x2="2203.0" y2="335.8" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="2203.0,335.8 2189.1,341.3 2189.1,330.2" fill="#183666" stroke="none"/>
+<rect x="1827.0" y="325.2" width="243.0" height="21.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1833.0" y="342.2" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C1.4 MVV statement records</text>
+</g>
+<g class="g-edge" data-flow="C1.5" data-src="P1_1" data-dst="D19">
+<line x1="1632.0" y1="428.1" x2="1712.0" y2="428.1" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1712.0" y1="428.1" x2="1712.0" y2="492.2" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1712.0" y1="492.2" x2="2203.0" y2="492.2" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="2203.0,492.2 2189.1,497.8 2189.1,486.7" fill="#183666" stroke="none"/>
+<rect x="1833.5" y="481.8" width="248.0" height="21.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1839.5" y="498.8" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C1.5 GA canonical definitions</text>
+</g>
+<g class="g-edge" data-flow="C1.6" data-src="P1_1" data-dst="D20">
+<line x1="1632.0" y1="459.4" x2="1730.0" y2="459.4" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1730.0" y1="459.4" x2="1730.0" y2="648.8" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1730.0" y1="648.8" x2="2203.0" y2="648.8" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="2203.0,648.8 2189.1,654.3 2189.1,643.2" fill="#183666" stroke="none"/>
+<rect x="1859.0" y="638.2" width="215.0" height="21.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1865.0" y="655.2" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C1.6 Versioned GA items</text>
+</g>
+<g class="g-node" data-node="P1_1" data-kind="process" data-label="1.1 Manage Institutional MVV and GA">
+<rect x="1220.0" y="324.5" width="410.0" height="175.0" rx="20" ry="20" fill="#cfd4ec" stroke="#1e2438" stroke-width="3"/>
+<line x1="1220.0" y1="366.5" x2="1630.0" y2="366.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="1410.0" y="353.5" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#141414">1.1</text>
+<text x="1302.5" y="426.0" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#141414">Manage Institutional MVV</text>
+<text x="1389.0" y="451.0" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#141414">and GA</text>
+</g>
+<g class="g-node" data-node="AMS" data-kind="entity" data-label="AMS Coordinator Platform">
+<rect x="83.0" y="191.5" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
+<rect x="95.0" y="203.5" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
+<text x="152.5" y="254.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">AMS Coordinator</text>
+<text x="197.0" y="275.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Platform</text>
+</g>
+<g class="g-node" data-node="ADM" data-kind="entity" data-label="System Administrator">
+<rect x="83.0" y="504.5" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
+<rect x="95.0" y="516.5" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
+<line x1="371.0" y1="516.5" x2="371.0" y2="624.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="195.0" y="563.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">System</text>
+<text x="163.0" y="588.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Administrator</text>
+</g>
+<g class="g-node" data-node="D17" data-kind="store" data-label="D17 obe_versions">
+<rect x="2207.0" y="119.2" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,117.2 2205.0,117.2 2205.0,241.2 2755.0,241.2" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2217.0" y1="117.2" x2="2217.0" y2="241.2" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<line x1="2287.0" y1="117.2" x2="2287.0" y2="241.2" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2232.5" y="186.8" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D17</text>
+<text x="2458.0" y="184.2" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">obe_versions</text>
+</g>
+<g class="g-node" data-node="D18" data-kind="store" data-label="D18 obe_mvv_statements">
+<rect x="2207.0" y="275.8" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,273.8 2205.0,273.8 2205.0,397.8 2755.0,397.8" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2287.0" y1="273.8" x2="2287.0" y2="397.8" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2226.5" y="343.2" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D18</text>
+<text x="2422.0" y="340.8" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">obe_mvv_statements</text>
+</g>
+<g class="g-node" data-node="D19" data-kind="store" data-label="D19 ga_definitions">
+<rect x="2207.0" y="432.2" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,430.2 2205.0,430.2 2205.0,554.2 2755.0,554.2" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2287.0" y1="430.2" x2="2287.0" y2="554.2" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2226.5" y="499.8" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D19</text>
+<text x="2455.5" y="497.2" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">ga_definitions</text>
+</g>
+<g class="g-node" data-node="D20" data-kind="store" data-label="D20 obe_graduate_attributes">
+<rect x="2207.0" y="588.8" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,586.8 2205.0,586.8 2205.0,710.8 2755.0,710.8" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2287.0" y1="586.8" x2="2287.0" y2="710.8" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2226.5" y="656.2" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D20</text>
+<text x="2408.0" y="653.8" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">obe_graduate_attributes</text>
+</g>
+<rect x="30.0" y="747.0" width="2790.0" height="634.0" rx="14" ry="14" fill="#ffffff" stroke="#d7deeb" stroke-width="2"/>
+<g class="g-edge" data-flow="C1.9" data-src="PD" data-dst="P1_2">
+<line x1="387.0" y1="1066.0" x2="1174.0" y2="1066.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1174.0" y1="1066.0" x2="1174.0" y2="1064.4" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1174.0" y1="1064.4" x2="1218.0" y2="1064.4" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1218.0,1064.4 1204.1,1070.0 1204.1,1058.8" fill="#183666" stroke="none"/>
+<rect x="617.5" y="1053.5" width="326.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="623.5" y="1070.5" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C1.9 Program PEO and SO statements</text>
+</g>
+<g class="g-edge" data-flow="C1.10" data-src="P1_2" data-dst="D21">
+<line x1="1632.0" y1="1017.5" x2="1676.0" y2="1017.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1676.0" y1="1017.5" x2="1676.0" y2="831.2" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1676.0" y1="831.2" x2="2203.0" y2="831.2" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="2203.0,831.2 2189.1,836.8 2189.1,825.7" fill="#183666" stroke="none"/>
+<rect x="1804.5" y="820.8" width="270.0" height="21.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1810.5" y="837.8" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C1.10 PEO canonical definitions</text>
+</g>
+<g class="g-edge" data-flow="C1.11" data-src="P1_2" data-dst="D22">
+<line x1="1632.0" y1="1048.8" x2="1694.0" y2="1048.8" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1694.0" y1="1048.8" x2="1694.0" y2="987.8" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1694.0" y1="987.8" x2="2203.0" y2="987.8" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="2203.0,987.8 2189.1,993.3 2189.1,982.2" fill="#183666" stroke="none"/>
+<rect x="1830.0" y="977.2" width="237.0" height="21.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1836.0" y="994.2" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C1.11 Versioned PEO items</text>
+</g>
+<g class="g-edge" data-flow="C1.12" data-src="P1_2" data-dst="D23">
+<line x1="1632.0" y1="1080.0" x2="1712.0" y2="1080.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1712.0" y1="1080.0" x2="1712.0" y2="1144.2" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1712.0" y1="1144.2" x2="2203.0" y2="1144.2" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="2203.0,1144.2 2189.1,1149.8 2189.1,1138.7" fill="#183666" stroke="none"/>
+<rect x="1828.5" y="1133.8" width="258.0" height="21.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1834.5" y="1150.8" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C1.12 SO canonical definitions</text>
+</g>
+<g class="g-edge" data-flow="C1.13" data-src="P1_2" data-dst="D24">
+<line x1="1632.0" y1="1111.3" x2="1730.0" y2="1111.3" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1730.0" y1="1111.3" x2="1730.0" y2="1300.8" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1730.0" y1="1300.8" x2="2203.0" y2="1300.8" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="2203.0,1300.8 2189.1,1306.3 2189.1,1295.2" fill="#183666" stroke="none"/>
+<rect x="1854.0" y="1290.2" width="225.0" height="21.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1860.0" y="1307.2" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C1.13 Versioned SO items</text>
+</g>
+<g class="g-node" data-node="P1_2" data-kind="process" data-label="1.2 Manage Program PEO and SO Versions">
+<rect x="1220.0" y="976.5" width="410.0" height="175.0" rx="20" ry="20" fill="#cfd4ec" stroke="#1e2438" stroke-width="3"/>
+<line x1="1220.0" y1="1018.5" x2="1630.0" y2="1018.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="1410.0" y="1005.5" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#141414">1.2</text>
+<text x="1299.5" y="1078.0" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#141414">Manage Program PEO and</text>
+<text x="1365.5" y="1103.0" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#141414">SO Versions</text>
+</g>
+<g class="g-node" data-node="PD" data-kind="entity" data-label="Program Director">
+<rect x="83.0" y="1000.0" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
+<rect x="95.0" y="1012.0" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
+<line x1="371.0" y1="1012.0" x2="371.0" y2="1120.0" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="145.5" y="1071.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Program Director</text>
+</g>
+<g class="g-node" data-node="D21" data-kind="store" data-label="D21 peo_definitions">
+<rect x="2207.0" y="771.2" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,769.2 2205.0,769.2 2205.0,893.2 2755.0,893.2" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2287.0" y1="769.2" x2="2287.0" y2="893.2" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2226.5" y="838.8" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D21</text>
+<text x="2449.5" y="836.2" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">peo_definitions</text>
+</g>
+<g class="g-node" data-node="D22" data-kind="store" data-label="D22 obe_peos">
+<rect x="2207.0" y="927.8" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,925.8 2205.0,925.8 2205.0,1049.8 2755.0,1049.8" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2287.0" y1="925.8" x2="2287.0" y2="1049.8" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2226.5" y="995.2" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D22</text>
+<text x="2475.0" y="992.8" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">obe_peos</text>
+</g>
+<g class="g-node" data-node="D23" data-kind="store" data-label="D23 so_definitions">
+<rect x="2207.0" y="1084.2" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,1082.2 2205.0,1082.2 2205.0,1206.2 2755.0,1206.2" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2287.0" y1="1082.2" x2="2287.0" y2="1206.2" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2226.5" y="1151.8" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D23</text>
+<text x="2455.5" y="1149.2" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">so_definitions</text>
+</g>
+<g class="g-node" data-node="D24" data-kind="store" data-label="D24 obe_student_outcomes">
+<rect x="2207.0" y="1240.8" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,1238.8 2205.0,1238.8 2205.0,1362.8 2755.0,1362.8" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2287.0" y1="1238.8" x2="2287.0" y2="1362.8" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2226.5" y="1308.2" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D24</text>
+<text x="2411.5" y="1305.8" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">obe_student_outcomes</text>
+</g>
+<rect x="30.0" y="1399.0" width="2790.0" height="634.0" rx="14" ry="14" fill="#f9fafd" stroke="#d7deeb" stroke-width="2"/>
+<g class="g-edge" data-flow="C1.15" data-src="D17" data-dst="P1_3">
+<line x1="2203.0" y1="1483.2" x2="1676.0" y2="1483.2" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1676.0" y1="1483.2" x2="1676.0" y2="1669.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1676.0" y1="1669.5" x2="1632.0" y2="1669.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1632.0,1669.5 1645.9,1663.9 1645.9,1675.0" fill="#183666" stroke="none"/>
+<rect x="1749.5" y="1471.2" width="380.0" height="24.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1755.5" y="1488.2" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C1.15 Active MVV, GA, PEO and SO versions</text>
+</g>
+<g class="g-edge" data-flow="C1.16" data-src="PD" data-dst="P1_3">
+<line x1="387.0" y1="1702.0" x2="1174.0" y2="1702.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1174.0" y1="1702.0" x2="1174.0" y2="1706.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1174.0" y1="1706.0" x2="1218.0" y2="1706.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1218.0,1706.0 1204.1,1711.6 1204.1,1700.4" fill="#183666" stroke="none"/>
+<rect x="605.0" y="1689.5" width="351.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="611.0" y="1706.5" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C1.16 Curriculum map and alignment links</text>
+</g>
+<g class="g-edge" data-flow="C1.20" data-src="P1_3" data-dst="PD">
+<line x1="1218.0" y1="1726.8" x2="1156.0" y2="1726.8" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1156.0" y1="1726.8" x2="1156.0" y2="1734.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1156.0" y1="1734.0" x2="387.0" y2="1734.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="387.0,1734.0 400.9,1728.4 400.9,1739.6" fill="#183666" stroke="none"/>
+<rect x="575.0" y="1721.5" width="393.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="581.0" y="1738.5" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C1.20 OBE alignment hierarchy and map status</text>
+</g>
+<g class="g-edge" data-flow="C1.17" data-src="P1_3" data-dst="D25">
+<line x1="1632.0" y1="1700.8" x2="1694.0" y2="1700.8" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1694.0" y1="1700.8" x2="1694.0" y2="1639.8" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1694.0" y1="1639.8" x2="2203.0" y2="1639.8" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="2203.0,1639.8 2189.1,1645.3 2189.1,1634.2" fill="#183666" stroke="none"/>
+<rect x="1824.5" y="1627.2" width="248.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1830.5" y="1644.2" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C1.17 Curriculum map record</text>
+</g>
+<g class="g-edge" data-flow="C1.18" data-src="P1_3" data-dst="D26">
+<line x1="1632.0" y1="1732.0" x2="1712.0" y2="1732.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1712.0" y1="1732.0" x2="1712.0" y2="1796.2" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1712.0" y1="1796.2" x2="2203.0" y2="1796.2" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="2203.0,1796.2 2189.1,1801.8 2189.1,1790.7" fill="#183666" stroke="none"/>
+<rect x="1816.5" y="1783.8" width="282.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1822.5" y="1800.8" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C1.18 PEO-to-GA alignment rows</text>
+</g>
+<g class="g-edge" data-flow="C1.19" data-src="P1_3" data-dst="D27">
+<line x1="1632.0" y1="1763.3" x2="1730.0" y2="1763.3" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1730.0" y1="1763.3" x2="1730.0" y2="1952.8" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1730.0" y1="1952.8" x2="2203.0" y2="1952.8" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="2203.0,1952.8 2189.1,1958.3 2189.1,1947.2" fill="#183666" stroke="none"/>
+<rect x="1825.5" y="1940.2" width="282.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1831.5" y="1957.2" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C1.19 SO-to-PEO alignment rows</text>
+</g>
+<g class="g-node" data-node="P1_3" data-kind="process" data-label="1.3 Bind Curriculum Map and Alignment">
+<rect x="1220.0" y="1628.5" width="410.0" height="175.0" rx="20" ry="20" fill="#cfd4ec" stroke="#1e2438" stroke-width="3"/>
+<line x1="1220.0" y1="1670.5" x2="1630.0" y2="1670.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="1410.0" y="1657.5" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#141414">1.3</text>
+<text x="1303.0" y="1730.0" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#141414">Bind Curriculum Map and</text>
+<text x="1376.0" y="1755.0" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#141414">Alignment</text>
+</g>
+<g class="g-node" data-node="PD" data-kind="entity" data-label="Program Director">
+<rect x="83.0" y="1652.0" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
+<rect x="95.0" y="1664.0" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
+<line x1="371.0" y1="1664.0" x2="371.0" y2="1772.0" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="145.5" y="1723.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Program Director</text>
+</g>
+<g class="g-node" data-node="D17" data-kind="store" data-label="D17 obe_versions">
+<rect x="2207.0" y="1423.2" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,1421.2 2205.0,1421.2 2205.0,1545.2 2755.0,1545.2" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2217.0" y1="1421.2" x2="2217.0" y2="1545.2" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<line x1="2287.0" y1="1421.2" x2="2287.0" y2="1545.2" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2232.5" y="1490.8" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D17</text>
+<text x="2458.0" y="1488.2" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">obe_versions</text>
+</g>
+<g class="g-node" data-node="D25" data-kind="store" data-label="D25 curriculum_maps">
+<rect x="2207.0" y="1579.8" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,1577.8 2205.0,1577.8 2205.0,1701.8 2755.0,1701.8" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2287.0" y1="1577.8" x2="2287.0" y2="1701.8" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2226.5" y="1647.2" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D25</text>
+<text x="2440.5" y="1644.8" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">curriculum_maps</text>
+</g>
+<g class="g-node" data-node="D26" data-kind="store" data-label="D26 peo_ga_mappings">
+<rect x="2207.0" y="1736.2" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,1734.2 2205.0,1734.2 2205.0,1858.2 2755.0,1858.2" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2287.0" y1="1734.2" x2="2287.0" y2="1858.2" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2226.5" y="1803.8" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D26</text>
+<text x="2435.0" y="1801.2" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">peo_ga_mappings</text>
+</g>
+<g class="g-node" data-node="D27" data-kind="store" data-label="D27 so_peo_mappings">
+<rect x="2207.0" y="1892.8" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,1890.8 2205.0,1890.8 2205.0,2014.8 2755.0,2014.8" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2287.0" y1="1890.8" x2="2287.0" y2="2014.8" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2226.5" y="1960.2" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D27</text>
+<text x="2435.0" y="1957.8" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">so_peo_mappings</text>
+</g>
+<g class="g-edge" data-flow="C1.8" data-src="P1_1" data-dst="P1_2">
+<line x1="1425.0" y1="499.5" x2="1425.0" y2="976.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1425.0,976.5 1419.4,962.6 1430.6,962.6" fill="#183666" stroke="none"/>
+<rect x="1435.0" y="727.5" width="323.0" height="21.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1441.0" y="744.5" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C1.8 Published institutional GA version</text>
+</g>
+<g class="g-edge" data-flow="C1.14" data-src="P1_2" data-dst="P1_3">
+<line x1="1425.0" y1="1151.5" x2="1425.0" y2="1628.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1425.0,1628.5 1419.4,1614.6 1430.6,1614.6" fill="#183666" stroke="none"/>
+<rect x="1435.0" y="1377.5" width="332.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1441.0" y="1394.5" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C1.14 Active program outcome versions</text>
+</g>
+<text x="40.0" y="2137.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#5a5f69">Gane &amp; Sarson Level 1 Decomposition of Process 1.0 (Orthogonal). Data Stores D01-D46 correspond 1-to-1 to physical SQLite/MySQL/D1 database tables.</text>
+</svg>

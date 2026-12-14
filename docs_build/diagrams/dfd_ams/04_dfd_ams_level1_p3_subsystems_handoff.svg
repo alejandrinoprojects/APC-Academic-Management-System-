@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2850 1374" width="2850" height="1374">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="896.5" y="42.0" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="bold" fill="#183666">AMS Level 1 DFD - Process 3.0: Coordinate Subsystems and SSO Handoff</text>
+<rect x="30.0" y="95.0" width="2790.0" height="482.0" rx="14" ry="14" fill="#f9fafd" stroke="#d7deeb" stroke-width="2"/>
+<g class="g-edge" data-flow="A3.1" data-src="ADM" data-dst="P3_1">
+<line x1="387.0" y1="203.5" x2="1174.0" y2="203.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1174.0" y1="203.5" x2="1174.0" y2="302.3" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1174.0" y1="302.3" x2="1218.0" y2="302.3" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1218.0,302.3 1204.1,307.9 1204.1,296.7" fill="#183666" stroke="none"/>
+<rect x="629.0" y="191.0" width="303.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="635.0" y="208.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A3.1 Subsystem registration request</text>
+</g>
+<g class="g-edge" data-flow="A3.6" data-src="P3_1" data-dst="ADM">
+<line x1="1218.0" y1="323.1" x2="1156.0" y2="323.1" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1156.0" y1="323.1" x2="1156.0" y2="235.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1156.0" y1="235.5" x2="387.0" y2="235.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="387.0,235.5 400.9,229.9 400.9,241.1" fill="#183666" stroke="none"/>
+<rect x="603.5" y="223.0" width="336.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="609.5" y="240.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A3.6 Registered subsystem confirmation</text>
+</g>
+<g class="g-edge" data-flow="A3.2" data-src="PD" data-dst="P3_1">
+<line x1="387.0" y1="456.5" x2="1138.0" y2="456.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1138.0" y1="456.5" x2="1138.0" y2="360.1" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1138.0" y1="360.1" x2="1218.0" y2="360.1" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1218.0,360.1 1204.1,365.7 1204.1,354.5" fill="#183666" stroke="none"/>
+<rect x="628.0" y="444.0" width="269.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="634.0" y="461.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A3.2 Program subsystem toggle</text>
+</g>
+<g class="g-edge" data-flow="A3.3" data-src="P3_1" data-dst="D10">
+<line x1="1632.0" y1="304.8" x2="1676.0" y2="304.8" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1676.0" y1="304.8" x2="1676.0" y2="180.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1676.0" y1="180.0" x2="2203.0" y2="180.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="2203.0,180.0 2189.1,185.6 2189.1,174.4" fill="#183666" stroke="none"/>
+<rect x="1795.0" y="167.5" width="289.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1801.0" y="184.5" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A3.3 Registered subsystem record</text>
+</g>
+<g class="g-edge" data-flow="A3.4" data-src="P3_1" data-dst="D11">
+<line x1="1632.0" y1="336.4" x2="1694.0" y2="336.4" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1694.0" y1="336.4" x2="1694.0" y2="338.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1694.0" y1="338.0" x2="2203.0" y2="338.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="2203.0,338.0 2189.1,343.6 2189.1,332.4" fill="#183666" stroke="none"/>
+<rect x="1809.0" y="325.5" width="279.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1815.0" y="342.5" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A3.4 Program enablement record</text>
+</g>
+<g class="g-edge" data-flow="A3.5" data-src="P3_1" data-dst="D13">
+<line x1="1632.0" y1="368.0" x2="1712.0" y2="368.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1712.0" y1="368.0" x2="1712.0" y2="496.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1712.0" y1="496.0" x2="2203.0" y2="496.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="2203.0,496.0 2189.1,501.6 2189.1,490.4" fill="#183666" stroke="none"/>
+<rect x="1832.5" y="483.5" width="250.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1838.5" y="500.5" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A3.5 Applied migration record</text>
+</g>
+<g class="g-node" data-node="P3_1" data-kind="process" data-label="3.1 Register Subsystems and Enablement">
+<rect x="1220.0" y="248.5" width="410.0" height="175.0" rx="20" ry="20" fill="#cfd4ec" stroke="#1e2438" stroke-width="3"/>
+<line x1="1220.0" y1="290.5" x2="1630.0" y2="290.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="1410.0" y="277.5" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#141414">3.1</text>
+<text x="1303.0" y="350.0" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#141414">Register Subsystems and</text>
+<text x="1368.5" y="375.0" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#141414">Enablement</text>
+</g>
+<g class="g-node" data-node="ADM" data-kind="entity" data-label="System Administrator">
+<rect x="83.0" y="153.5" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
+<rect x="95.0" y="165.5" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
+<line x1="371.0" y1="165.5" x2="371.0" y2="273.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="195.0" y="212.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">System</text>
+<text x="163.0" y="237.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Administrator</text>
+</g>
+<g class="g-node" data-node="PD" data-kind="entity" data-label="Program Director">
+<rect x="83.0" y="390.5" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
+<rect x="95.0" y="402.5" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
+<line x1="371.0" y1="402.5" x2="371.0" y2="510.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="145.5" y="462.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Program Director</text>
+</g>
+<g class="g-node" data-node="D10" data-kind="store" data-label="D10 system_types">
+<rect x="2207.0" y="120.0" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,118.0 2205.0,118.0 2205.0,242.0 2755.0,242.0" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2217.0" y1="118.0" x2="2217.0" y2="242.0" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<line x1="2287.0" y1="118.0" x2="2287.0" y2="242.0" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2232.5" y="187.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D10</text>
+<text x="2456.5" y="185.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">system_types</text>
+</g>
+<g class="g-node" data-node="D11" data-kind="store" data-label="D11 program_system_types">
+<rect x="2207.0" y="278.0" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,276.0 2205.0,276.0 2205.0,400.0 2755.0,400.0" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2287.0" y1="276.0" x2="2287.0" y2="400.0" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2226.5" y="345.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D11</text>
+<text x="2412.0" y="343.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">program_system_types</text>
+</g>
+<g class="g-node" data-node="D13" data-kind="store" data-label="D13 subsystem_migrations">
+<rect x="2207.0" y="436.0" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,434.0 2205.0,434.0 2205.0,558.0 2755.0,558.0" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2287.0" y1="434.0" x2="2287.0" y2="558.0" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2226.5" y="503.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D13</text>
+<text x="2415.5" y="501.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">subsystem_migrations</text>
+</g>
+<rect x="30.0" y="595.0" width="2790.0" height="330.0" rx="14" ry="14" fill="#ffffff" stroke="#d7deeb" stroke-width="2"/>
+<g class="g-edge" data-flow="A3.8" data-src="ADM" data-dst="P3_2">
+<line x1="387.0" y1="665.5" x2="1174.0" y2="665.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1174.0" y1="665.5" x2="1174.0" y2="733.9" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1174.0" y1="733.9" x2="1218.0" y2="733.9" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1218.0,733.9 1204.1,739.5 1204.1,728.3" fill="#183666" stroke="none"/>
+<rect x="656.5" y="653.0" width="248.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="662.5" y="670.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A3.8 Scoped API key request</text>
+</g>
+<g class="g-edge" data-flow="A3.12" data-src="P3_2" data-dst="ADM">
+<line x1="1218.0" y1="754.7" x2="1156.0" y2="754.7" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1156.0" y1="754.7" x2="1156.0" y2="697.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1156.0" y1="697.5" x2="387.0" y2="697.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="387.0,697.5 400.9,691.9 400.9,703.1" fill="#183666" stroke="none"/>
+<rect x="627.5" y="685.0" width="288.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="633.5" y="702.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A3.12 Issued API key confirmation</text>
+</g>
+<g class="g-edge" data-flow="A3.9" data-src="SUBS" data-dst="P3_2">
+<line x1="387.0" y1="842.5" x2="1138.0" y2="842.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1138.0" y1="842.5" x2="1138.0" y2="776.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1138.0" y1="776.5" x2="1218.0" y2="776.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1218.0,776.5 1204.1,782.1 1204.1,770.9" fill="#183666" stroke="none"/>
+<rect x="615.5" y="830.0" width="294.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="621.5" y="847.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A3.9 Scoped API request and audit</text>
+</g>
+<g class="g-edge" data-flow="A3.10" data-src="D12" data-dst="P3_2">
+<line x1="2203.0" y1="665.5" x2="1676.0" y2="665.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1676.0" y1="665.5" x2="1676.0" y2="733.9" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1676.0" y1="733.9" x2="1632.0" y2="733.9" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1632.0,733.9 1645.9,728.3 1645.9,739.5" fill="#183666" stroke="none"/>
+<rect x="1778.5" y="653.0" width="322.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1784.5" y="670.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A3.10 Active API key hash and scopes</text>
+</g>
+<g class="g-edge" data-flow="A3.11" data-src="P3_2" data-dst="D12">
+<line x1="1632.0" y1="754.7" x2="1694.0" y2="754.7" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1694.0" y1="754.7" x2="1694.0" y2="697.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1694.0" y1="697.5" x2="2203.0" y2="697.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="2203.0,697.5 2189.1,703.1 2189.1,691.9" fill="#183666" stroke="none"/>
+<rect x="1788.5" y="685.0" width="320.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1794.5" y="702.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A3.11 New key hash and last_used_at</text>
+</g>
+<g class="g-edge" data-flow="A3.13" data-src="P3_2" data-dst="D14">
+<line x1="1632.0" y1="776.5" x2="1648.0" y2="776.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1664.0" y1="776.5" x2="1680.0" y2="776.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1696.0" y1="776.5" x2="1712.0" y2="776.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1712.0" y1="776.5" x2="1712.0" y2="793.0" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1712.0" y1="809.5" x2="1712.0" y2="826.0" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1712.0" y1="842.5" x2="1726.0" y2="842.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1740.1" y1="842.5" x2="1754.1" y2="842.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1768.1" y1="842.5" x2="1782.1" y2="842.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1796.2" y1="842.5" x2="1810.2" y2="842.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1824.2" y1="842.5" x2="1838.3" y2="842.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1852.3" y1="842.5" x2="1866.3" y2="842.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1880.3" y1="842.5" x2="1894.4" y2="842.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1908.4" y1="842.5" x2="1922.4" y2="842.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1936.5" y1="842.5" x2="1950.5" y2="842.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1964.5" y1="842.5" x2="1978.5" y2="842.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1992.6" y1="842.5" x2="2006.6" y2="842.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2020.6" y1="842.5" x2="2034.7" y2="842.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2048.7" y1="842.5" x2="2062.7" y2="842.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2076.7" y1="842.5" x2="2090.8" y2="842.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2104.8" y1="842.5" x2="2118.8" y2="842.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2132.9" y1="842.5" x2="2146.9" y2="842.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2160.9" y1="842.5" x2="2174.9" y2="842.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2189.0" y1="842.5" x2="2203.0" y2="842.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<polygon points="2203.0,842.5 2189.1,848.1 2189.1,836.9" fill="#6e7682" stroke="none"/>
+<rect x="1817.0" y="830.0" width="281.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1823.0" y="847.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#6e7682">A3.13 Subsystem API audit event</text>
+</g>
+<g class="g-node" data-node="P3_2" data-kind="process" data-label="3.2 Validate Scoped API Keys">
+<rect x="1220.0" y="672.5" width="410.0" height="175.0" rx="20" ry="20" fill="#cfd4ec" stroke="#1e2438" stroke-width="3"/>
+<line x1="1220.0" y1="714.5" x2="1630.0" y2="714.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="1410.0" y="701.5" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#141414">3.2</text>
+<text x="1301.5" y="786.5" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#141414">Validate Scoped API Keys</text>
+</g>
+<g class="g-node" data-node="ADM" data-kind="entity" data-label="System Administrator">
+<rect x="83.0" y="615.5" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
+<rect x="95.0" y="627.5" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
+<line x1="371.0" y1="627.5" x2="371.0" y2="735.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="195.0" y="674.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">System</text>
+<text x="163.0" y="699.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Administrator</text>
+</g>
+<g class="g-node" data-node="SUBS" data-kind="entity" data-label="External Subsystem Applications">
+<rect x="83.0" y="776.5" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
+<rect x="95.0" y="788.5" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
+<line x1="371.0" y1="788.5" x2="371.0" y2="896.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="191.0" y="823.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">External</text>
+<text x="176.0" y="848.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Subsystem</text>
+<text x="169.0" y="873.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Applications</text>
+</g>
+<g class="g-node" data-node="D12" data-kind="store" data-label="D12 subsystem_api_keys">
+<rect x="2207.0" y="621.5" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,619.5 2205.0,619.5 2205.0,743.5 2755.0,743.5" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2217.0" y1="619.5" x2="2217.0" y2="743.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<line x1="2287.0" y1="619.5" x2="2287.0" y2="743.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2232.5" y="689.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D12</text>
+<text x="2423.0" y="686.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">subsystem_api_keys</text>
+</g>
+<g class="g-node" data-node="D14" data-kind="store" data-label="D14 audit_logs">
+<rect x="2207.0" y="782.5" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,780.5 2205.0,780.5 2205.0,904.5 2755.0,904.5" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2287.0" y1="780.5" x2="2287.0" y2="904.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2226.5" y="850.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D14</text>
+<text x="2472.5" y="847.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">audit_logs</text>
+</g>
+<rect x="30.0" y="943.0" width="2790.0" height="298.0" rx="14" ry="14" fill="#f9fafd" stroke="#d7deeb" stroke-width="2"/>
+<g class="g-edge" data-flow="A3.15" data-src="PD" data-dst="P3_3">
+<line x1="387.0" y1="1005.5" x2="1174.0" y2="1005.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1174.0" y1="1005.5" x2="1174.0" y2="1067.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1174.0" y1="1067.5" x2="1218.0" y2="1067.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1218.0,1067.5 1204.1,1073.1 1204.1,1061.9" fill="#183666" stroke="none"/>
+<rect x="642.0" y="993.0" width="277.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="648.0" y="1010.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A3.15 Subsystem launch request</text>
+</g>
+<g class="g-edge" data-flow="A3.17" data-src="P3_3" data-dst="PD">
+<line x1="1218.0" y1="1088.3" x2="1156.0" y2="1088.3" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1156.0" y1="1088.3" x2="1156.0" y2="1037.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1156.0" y1="1037.5" x2="387.0" y2="1037.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="387.0,1037.5 400.9,1031.9 400.9,1043.1" fill="#183666" stroke="none"/>
+<rect x="579.0" y="1025.0" width="385.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="585.0" y="1042.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A3.17 Signed SSO handoff and launch context</text>
+</g>
+<g class="g-edge" data-flow="A3.16" data-src="D10" data-dst="P3_3">
+<line x1="2203.0" y1="1094.0" x2="1676.0" y2="1094.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1676.0" y1="1094.0" x2="1676.0" y2="1092.4" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1676.0" y1="1092.4" x2="1632.0" y2="1092.4" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1632.0,1092.4 1645.9,1086.8 1645.9,1098.0" fill="#183666" stroke="none"/>
+<rect x="1793.5" y="1081.5" width="292.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1799.5" y="1098.5" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A3.16 Subsystem launch metadata</text>
+</g>
+<g class="g-edge" data-flow="A3.18" data-src="P3_3" data-dst="SUBS">
+<line x1="1218.0" y1="1106.9" x2="1138.0" y2="1106.9" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1138.0" y1="1106.9" x2="1138.0" y2="1166.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1138.0" y1="1166.5" x2="387.0" y2="1166.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="387.0,1166.5 400.9,1160.9 400.9,1172.1" fill="#183666" stroke="none"/>
+<rect x="551.0" y="1154.0" width="423.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="557.0" y="1171.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A3.18 Verified school, program and handoff context</text>
+</g>
+<g class="g-node" data-node="P3_3" data-kind="process" data-label="3.3 Issue Signed SSO Handoff and Context">
+<rect x="1220.0" y="1004.5" width="410.0" height="175.0" rx="20" ry="20" fill="#cfd4ec" stroke="#1e2438" stroke-width="3"/>
+<line x1="1220.0" y1="1046.5" x2="1630.0" y2="1046.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="1410.0" y="1033.5" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#141414">3.3</text>
+<text x="1298.5" y="1106.0" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#141414">Issue Signed SSO Handoff</text>
+<text x="1367.5" y="1131.0" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#141414">and Context</text>
+</g>
+<g class="g-node" data-node="PD" data-kind="entity" data-label="Program Director">
+<rect x="83.0" y="955.5" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
+<rect x="95.0" y="967.5" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
+<line x1="371.0" y1="967.5" x2="371.0" y2="1075.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="145.5" y="1027.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Program Director</text>
+</g>
+<g class="g-node" data-node="SUBS" data-kind="entity" data-label="External Subsystem Applications">
+<rect x="83.0" y="1100.5" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
+<rect x="95.0" y="1112.5" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
+<line x1="371.0" y1="1112.5" x2="371.0" y2="1220.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="191.0" y="1147.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">External</text>
+<text x="176.0" y="1172.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Subsystem</text>
+<text x="169.0" y="1197.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Applications</text>
+</g>
+<g class="g-node" data-node="D10" data-kind="store" data-label="D10 system_types">
+<rect x="2207.0" y="1034.0" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,1032.0 2205.0,1032.0 2205.0,1156.0 2755.0,1156.0" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2217.0" y1="1032.0" x2="2217.0" y2="1156.0" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<line x1="2287.0" y1="1032.0" x2="2287.0" y2="1156.0" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2232.5" y="1101.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D10</text>
+<text x="2456.5" y="1099.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">system_types</text>
+</g>
+<g class="g-edge" data-flow="A3.7" data-src="P3_1" data-dst="P3_2">
+<line x1="1425.0" y1="423.5" x2="1425.0" y2="672.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1425.0,672.5 1419.4,658.6 1430.6,658.6" fill="#183666" stroke="none"/>
+<rect x="1435.0" y="535.5" width="246.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1441.0" y="552.5" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A3.7 Active subsystem target</text>
+</g>
+<g class="g-edge" data-flow="A3.14" data-src="P3_2" data-dst="P3_3">
+<line x1="1425.0" y1="847.5" x2="1425.0" y2="1004.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1425.0,1004.5 1419.4,990.6 1430.6,990.6" fill="#183666" stroke="none"/>
+<rect x="1435.0" y="915.5" width="237.0" height="21.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1441.0" y="932.5" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A3.14 Verified caller context</text>
+</g>
+<text x="40.0" y="1345.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#5a5f69">Gane &amp; Sarson Level 1 Decomposition of Process 3.0 (Orthogonal). Data Stores D01-D46 correspond 1-to-1 to physical SQLite/MySQL/D1 database tables.</text>
+</svg>

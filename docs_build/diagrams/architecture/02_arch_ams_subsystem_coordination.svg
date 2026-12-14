@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2520 1520" width="2520" height="1520">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="626.0" y="44.5" font-family="Arial, Helvetica, sans-serif" font-size="33" font-weight="bold" fill="#183666">AMS Coordinator Architecture: Schools, Programs &amp; Subsystem Integration Flow</text>
+<rect x="50.0" y="110.0" width="690.0" height="1280.0" rx="18" ry="18" fill="#eaf3fd" stroke="#183666" stroke-width="3"/>
+<text x="78.0" y="152.0" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#183666">AMS PRESENTATION SHELL (Browser)</text>
+<g class="g-node" data-node="UI_HUB" data-kind="arch" data-label="AMS Schools &amp; Programs Hub">
+<rect x="90.0" y="200.0" width="610.0" height="190.0" rx="14" ry="14" fill="#ffffff" stroke="#2e63a8" stroke-width="3"/>
+<text x="228.5" y="242.0" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="bold" fill="#183666">AMS Schools &amp; Programs Hub</text>
+<text x="199.0" y="310.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">Filters by User Role &amp; School/Program Scope</text>
+<text x="202.5" y="334.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">(5 Schools, 14 Programs, Cumulative RBAC)</text>
+</g>
+<g class="g-node" data-node="UI_HOST" data-kind="arch" data-label="Subsystem Iframe Host">
+<rect x="90.0" y="460.0" width="610.0" height="240.0" rx="14" ry="14" fill="#ffffff" stroke="#2e63a8" stroke-width="3"/>
+<text x="267.0" y="502.0" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="bold" fill="#183666">Subsystem Iframe Host</text>
+<text x="201.5" y="583.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">Launches Enabled Subsystems per Program</text>
+<text x="197.0" y="607.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">(Internal View, Sandboxed Iframe, or Redirect)</text>
+<text x="199.0" y="631.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">Requests 15-min Signed SSO Handoff Token</text>
+</g>
+<g class="g-node" data-node="UI_SUBS" data-kind="arch" data-label="Embedded Subsystem UI">
+<rect x="90.0" y="770.0" width="610.0" height="240.0" rx="14" ry="14" fill="#e2ecfa" stroke="#183666" stroke-width="3"/>
+<text x="257.5" y="812.0" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="bold" fill="#183666">Embedded Subsystem UI</text>
+<text x="193.5" y="891.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">Runs Independent Module (e.g., SMS, Course)</text>
+<text x="202.0" y="916.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">Receives Context via apc_subsystem_sdk.js</text>
+<text x="165.5" y="941.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">(postMessage: apc:context / apc:navigate / apc:toast)</text>
+</g>
+<g class="g-node" data-node="UI_CMS" data-kind="arch" data-label="CMS Built-In Core Views">
+<rect x="90.0" y="1080.0" width="610.0" height="240.0" rx="14" ry="14" fill="#ffffff" stroke="#2e63a8" stroke-width="3"/>
+<text x="262.0" y="1124.5" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="bold" fill="#183666">CMS Built-In Core Views</text>
+<text x="201.0" y="1215.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">OBE Maps, Editions, Delegations, Approvals,</text>
+<text x="230.0" y="1239.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">CHED Compliance &amp; Registrar Sheets</text>
+</g>
+<rect x="910.0" y="110.0" width="780.0" height="1280.0" rx="18" ry="18" fill="#e9f6ec" stroke="#328250" stroke-width="3"/>
+<text x="940.0" y="152.0" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#328250">AMS APPLICATION GATEWAY (/ams_api/v1/*)</text>
+<g class="g-node" data-node="GW_ORG" data-kind="arch" data-label="Schools, Programs &amp; Faculty API">
+<rect x="950.0" y="200.0" width="700.0" height="190.0" rx="14" ry="14" fill="#ffffff" stroke="#328250" stroke-width="3"/>
+<text x="1119.0" y="242.0" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="bold" fill="#183666">Schools, Programs &amp; Faculty API</text>
+<text x="1132.0" y="310.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">/schools, /programs, /faculty, /bootstrap</text>
+<text x="1082.5" y="334.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">Enforces School (ExD) &amp; Program (PD) Ownership</text>
+</g>
+<g class="g-node" data-node="GW_SSO" data-kind="arch" data-label="SSO Handoff &amp; Subsystem Registry">
+<rect x="950.0" y="460.0" width="700.0" height="240.0" rx="14" ry="14" fill="#ffffff" stroke="#328250" stroke-width="3"/>
+<text x="1103.5" y="502.0" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="bold" fill="#183666">SSO Handoff &amp; Subsystem Registry</text>
+<text x="1129.5" y="581.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">POST /handoff (HMAC-SHA256 Token)</text>
+<text x="1091.0" y="606.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">GET/POST /subsystems (v_subsystem_registry)</text>
+<text x="1108.0" y="631.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">Checks program_system_types Enablement</text>
+</g>
+<g class="g-node" data-node="GW_KEY" data-kind="arch" data-label="Scoped API Key Authenticator">
+<rect x="950.0" y="770.0" width="700.0" height="240.0" rx="14" ry="14" fill="#ffffff" stroke="#328250" stroke-width="3"/>
+<text x="1133.0" y="812.0" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="bold" fill="#183666">Scoped API Key Authenticator</text>
+<text x="1104.0" y="893.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">Validates X-API-Key (SHA-256 Hash Lookup)</text>
+<text x="1154.0" y="917.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">Enforces Scopes: read, write:clos,</text>
+<text x="1170.5" y="941.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">write:audit, admin:subsystems</text>
+</g>
+<g class="g-node" data-node="GW_AUDIT" data-kind="arch" data-label="Central Hash-Chained Audit Service">
+<rect x="950.0" y="1080.0" width="700.0" height="240.0" rx="14" ry="14" fill="#ffffff" stroke="#328250" stroke-width="3"/>
+<text x="1102.5" y="1124.5" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="bold" fill="#183666">Central Hash-Chained Audit Service</text>
+<text x="1176.5" y="1201.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">POST /audit &amp; PATCH /audit</text>
+<text x="1056.5" y="1226.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">Freezes user_role_snapshot, school_id, system_type_id</text>
+<text x="1130.5" y="1251.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">Appends record_hash + audit_log_diffs</text>
+</g>
+<rect x="1860.0" y="110.0" width="600.0" height="600.0" rx="18" ry="18" fill="#fdf2e0" stroke="#be781e" stroke-width="3"/>
+<text x="1888.0" y="151.0" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="bold" fill="#be781e">DATA TIER (Shared Database)</text>
+<g class="g-node" data-node="DB_AMS" data-kind="arch" data-label="AMS Governance Tables">
+<rect x="1900.0" y="200.0" width="520.0" height="210.0" rx="14" ry="14" fill="#ffffff" stroke="#be781e" stroke-width="3"/>
+<text x="2025.0" y="244.5" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="bold" fill="#183666">AMS Governance Tables</text>
+<text x="1982.5" y="294.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">roles, permissions, users, user_sessions,</text>
+<text x="1943.0" y="319.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">schools, programs, faculty_program_assignments,</text>
+<text x="1991.0" y="343.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">system_types, program_system_types,</text>
+<text x="2019.0" y="369.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">subsystem_api_keys, audit_logs</text>
+</g>
+<g class="g-node" data-node="DB_CMS" data-kind="arch" data-label="CMS &amp; Subsystem Tables">
+<rect x="1900.0" y="450.0" width="520.0" height="210.0" rx="14" ry="14" fill="#ffffff" stroke="#be781e" stroke-width="3"/>
+<text x="2019.0" y="492.0" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="bold" fill="#183666">CMS &amp; Subsystem Tables</text>
+<text x="1952.0" y="556.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">CMS Core Tables (curriculum_editions, courses,</text>
+<text x="2026.5" y="581.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">obe_student_outcomes, etc.) +</text>
+<text x="1979.0" y="606.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">Prefixed Subsystem Tables (sms_*, crs_*)</text>
+</g>
+<rect x="1860.0" y="770.0" width="600.0" height="620.0" rx="18" ry="18" fill="#f2f4f8" stroke="#5a5f69" stroke-width="3"/>
+<text x="1888.0" y="811.0" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="bold" fill="#183666">EXTERNAL SUBSYSTEM BACKENDS</text>
+<g class="g-node" data-node="EXT_SMS" data-kind="arch" data-label="Syllabus Management (SMS)">
+<rect x="1900.0" y="860.0" width="520.0" height="210.0" rx="14" ry="14" fill="#ffffff" stroke="#5a5f69" stroke-width="3"/>
+<text x="2004.0" y="902.0" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="bold" fill="#183666">Syllabus Management (SMS)</text>
+<text x="2035.5" y="966.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">Owns sms_* Prefixed Tables</text>
+<text x="1995.0" y="991.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">Reads Courses/SOs via /ams_api/v1/*</text>
+<text x="1981.0" y="1016.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">Pushes CLOs &amp; Audit Events via API Key</text>
+</g>
+<g class="g-node" data-node="EXT_CRS" data-kind="arch" data-label="Course Management (COURSE)">
+<rect x="1900.0" y="1110.0" width="520.0" height="210.0" rx="14" ry="14" fill="#ffffff" stroke="#5a5f69" stroke-width="3"/>
+<text x="1986.0" y="1152.0" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="bold" fill="#183666">Course Management (COURSE)</text>
+<text x="2040.5" y="1216.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">Owns crs_* Prefixed Tables</text>
+<text x="2003.0" y="1241.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">Reads Curriculum &amp; Faculty Context</text>
+<text x="2017.5" y="1266.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">Pushes Audit Events via API Key</text>
+</g>
+<g class="g-edge" data-src="UI_HUB" data-dst="GW_ORG">
+<line x1="700.0" y1="285.0" x2="950.0" y2="285.0" stroke="#2e63a8" stroke-width="4" stroke-linecap="square"/>
+<polygon points="950.0,285.0 936.1,290.6 936.1,279.4" fill="#2e63a8" stroke="none"/>
+<line x1="950.0" y1="325.0" x2="700.0" y2="325.0" stroke="#2e63a8" stroke-width="4" stroke-linecap="square"/>
+<polygon points="700.0,325.0 713.9,319.4 713.9,330.6" fill="#2e63a8" stroke="none"/>
+<text x="769.0" y="261.5" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#183666">REST / JSON</text>
+</g>
+<g class="g-edge" data-src="UI_HOST" data-dst="GW_SSO">
+<line x1="700.0" y1="570.0" x2="950.0" y2="570.0" stroke="#2e63a8" stroke-width="4" stroke-linecap="square"/>
+<polygon points="950.0,570.0 936.1,575.6 936.1,564.4" fill="#2e63a8" stroke="none"/>
+<line x1="950.0" y1="610.0" x2="700.0" y2="610.0" stroke="#2e63a8" stroke-width="4" stroke-linecap="square"/>
+<polygon points="700.0,610.0 713.9,604.4 713.9,615.6" fill="#2e63a8" stroke="none"/>
+<text x="766.0" y="544.5" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#183666">Signed Token</text>
+</g>
+<g class="g-edge" data-src="UI_HOST" data-dst="UI_SUBS">
+<line x1="395.0" y1="700.0" x2="395.0" y2="770.0" stroke="#183666" stroke-width="4" stroke-linecap="square"/>
+<polygon points="395.0,770.0 389.4,756.1 400.6,756.1" fill="#183666" stroke="none"/>
+<line x1="435.0" y1="770.0" x2="435.0" y2="700.0" stroke="#af4814" stroke-width="4" stroke-linecap="square"/>
+<polygon points="435.0,700.0 440.6,713.9 429.4,713.9" fill="#af4814" stroke="none"/>
+<text x="455.0" y="742.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#183666">postMessage</text>
+</g>
+<g class="g-edge" data-src="UI_SUBS" data-dst="GW_KEY">
+<line x1="700.0" y1="890.0" x2="950.0" y2="890.0" stroke="#2e63a8" stroke-width="4" stroke-linecap="square"/>
+<polygon points="950.0,890.0 936.1,895.6 936.1,884.4" fill="#2e63a8" stroke="none"/>
+<text x="768.5" y="866.5" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#183666">Handoff / API</text>
+</g>
+<g class="g-edge" data-src="GW_ORG" data-dst="DB_AMS">
+<line x1="1650.0" y1="295.0" x2="1900.0" y2="295.0" stroke="#2e63a8" stroke-width="4" stroke-linecap="square"/>
+<polygon points="1900.0,295.0 1886.1,300.6 1886.1,289.4" fill="#2e63a8" stroke="none"/>
+<line x1="1900.0" y1="335.0" x2="1650.0" y2="335.0" stroke="#2e63a8" stroke-width="4" stroke-linecap="square"/>
+<polygon points="1650.0,335.0 1663.9,329.4 1663.9,340.6" fill="#2e63a8" stroke="none"/>
+</g>
+<g class="g-edge" data-src="GW_SSO" data-dst="DB_CMS">
+<line x1="1650.0" y1="555.0" x2="1900.0" y2="555.0" stroke="#2e63a8" stroke-width="4" stroke-linecap="square"/>
+<polygon points="1900.0,555.0 1886.1,560.6 1886.1,549.4" fill="#2e63a8" stroke="none"/>
+</g>
+<g class="g-edge" data-src="GW_AUDIT" data-dst="DB_AMS">
+<line x1="1650.0" y1="1200.0" x2="1665.7" y2="1200.0" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1681.4" y1="1200.0" x2="1697.1" y2="1200.0" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1712.9" y1="1200.0" x2="1728.6" y2="1200.0" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1744.3" y1="1200.0" x2="1760.0" y2="1200.0" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1760.0" y1="1200.0" x2="1760.0" y2="1185.8" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1760.0" y1="1171.6" x2="1760.0" y2="1157.3" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1760.0" y1="1143.1" x2="1760.0" y2="1128.9" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1760.0" y1="1114.7" x2="1760.0" y2="1100.4" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1760.0" y1="1086.2" x2="1760.0" y2="1072.0" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1760.0" y1="1057.8" x2="1760.0" y2="1043.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1760.0" y1="1029.3" x2="1760.0" y2="1015.1" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1760.0" y1="1000.9" x2="1760.0" y2="986.6" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1760.0" y1="972.4" x2="1760.0" y2="958.2" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1760.0" y1="944.0" x2="1760.0" y2="929.7" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1760.0" y1="915.5" x2="1760.0" y2="901.3" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1760.0" y1="887.1" x2="1760.0" y2="872.8" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1760.0" y1="858.6" x2="1760.0" y2="844.4" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1760.0" y1="830.2" x2="1760.0" y2="815.9" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1760.0" y1="801.7" x2="1760.0" y2="787.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1760.0" y1="773.3" x2="1760.0" y2="759.1" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1760.0" y1="744.8" x2="1760.0" y2="730.6" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1760.0" y1="716.4" x2="1760.0" y2="702.2" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1760.0" y1="687.9" x2="1760.0" y2="673.7" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1760.0" y1="659.5" x2="1760.0" y2="645.3" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1760.0" y1="631.0" x2="1760.0" y2="616.8" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1760.0" y1="602.6" x2="1760.0" y2="588.4" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1760.0" y1="574.1" x2="1760.0" y2="559.9" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1760.0" y1="545.7" x2="1760.0" y2="531.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1760.0" y1="517.2" x2="1760.0" y2="503.0" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1760.0" y1="488.8" x2="1760.0" y2="474.6" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1760.0" y1="460.3" x2="1760.0" y2="446.1" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1760.0" y1="431.9" x2="1760.0" y2="417.7" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1760.0" y1="403.4" x2="1760.0" y2="389.2" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1760.0" y1="375.0" x2="1774.0" y2="375.0" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1788.0" y1="375.0" x2="1802.0" y2="375.0" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1816.0" y1="375.0" x2="1830.0" y2="375.0" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1844.0" y1="375.0" x2="1858.0" y2="375.0" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1872.0" y1="375.0" x2="1886.0" y2="375.0" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1900.0,375.0 1886.1,380.6 1886.1,369.4" fill="#6e7682" stroke="none"/>
+</g>
+<line x1="1900.0" y1="955.0" x2="1815.0" y2="955.0" stroke="#2e63a8" stroke-width="4" stroke-linecap="square"/>
+<line x1="1815.0" y1="955.0" x2="1815.0" y2="880.0" stroke="#2e63a8" stroke-width="4" stroke-linecap="square"/>
+<line x1="1815.0" y1="880.0" x2="1650.0" y2="880.0" stroke="#2e63a8" stroke-width="4" stroke-linecap="square"/>
+<polygon points="1650.0,880.0 1663.9,874.4 1663.9,885.6" fill="#2e63a8" stroke="none"/>
+<line x1="1650.0" y1="920.0" x2="1800.0" y2="920.0" stroke="#2e63a8" stroke-width="4" stroke-linecap="square"/>
+<line x1="1800.0" y1="920.0" x2="1800.0" y2="995.0" stroke="#2e63a8" stroke-width="4" stroke-linecap="square"/>
+<line x1="1800.0" y1="995.0" x2="1900.0" y2="995.0" stroke="#2e63a8" stroke-width="4" stroke-linecap="square"/>
+<polygon points="1900.0,995.0 1886.1,1000.6 1886.1,989.4" fill="#2e63a8" stroke="none"/>
+<line x1="1900.0" y1="1215.0" x2="1835.0" y2="1215.0" stroke="#2e63a8" stroke-width="4" stroke-linecap="square"/>
+<line x1="1835.0" y1="1215.0" x2="1835.0" y2="950.0" stroke="#2e63a8" stroke-width="4" stroke-linecap="square"/>
+<line x1="1835.0" y1="950.0" x2="1650.0" y2="950.0" stroke="#2e63a8" stroke-width="4" stroke-linecap="square"/>
+<polygon points="1650.0,950.0 1663.9,944.4 1663.9,955.6" fill="#2e63a8" stroke="none"/>
+<text x="1686.5" y="854.5" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#183666">X-API-Key</text>
+<text x="50.0" y="1459.0" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="normal" fill="#5a5f69">AMS coordinates schools, programs, and subsystems centrally: external subsystems use scoped API keys and signed SSO handoff tokens instead of direct core SQL writes.</text>
+</svg>

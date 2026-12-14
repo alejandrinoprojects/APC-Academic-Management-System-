@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2850 1666" width="2850" height="1666">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="856.5" y="42.0" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="bold" fill="#183666">Combined Level 0 DFD - Part 2: CMS Authoring &amp; Approval (Processes 4.0 - 5.0)</text>
+<rect x="30.0" y="95.0" width="2790.0" height="786.0" rx="14" ry="14" fill="#f9fafd" stroke="#d7deeb" stroke-width="2"/>
+<g class="g-edge" data-flow="F31" data-src="PD" data-dst="P4">
+<line x1="387.0" y1="214.7" x2="1174.0" y2="214.7" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1174.0" y1="214.7" x2="1174.0" y2="426.1" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1174.0" y1="426.1" x2="1218.0" y2="426.1" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1218.0,426.1 1204.1,431.7 1204.1,420.6" fill="#183666" stroke="none"/>
+<rect x="572.5" y="202.2" width="416.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="578.5" y="219.2" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">F31 OBE map, edition, course and delegation data</text>
+</g>
+<g class="g-edge" data-flow="F34" data-src="P4" data-dst="PD">
+<line x1="1218.0" y1="446.9" x2="1156.0" y2="446.9" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1156.0" y1="446.9" x2="1156.0" y2="246.7" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1156.0" y1="246.7" x2="387.0" y2="246.7" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="387.0,246.7 400.9,241.1 400.9,252.2" fill="#183666" stroke="none"/>
+<rect x="589.0" y="234.2" width="365.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="595.0" y="251.2" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">F34 Curriculum matrix and delegation status</text>
+</g>
+<g class="g-edge" data-flow="F32" data-src="FAC" data-dst="P4">
+<line x1="387.0" y1="474.0" x2="1138.0" y2="474.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1138.0" y1="474.0" x2="1138.0" y2="478.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1138.0" y1="478.0" x2="1218.0" y2="478.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1218.0,478.0 1204.1,483.6 1204.1,472.4" fill="#183666" stroke="none"/>
+<rect x="578.5" y="461.5" width="368.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="584.5" y="478.5" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">F32 Course SO mastery and delegated edits</text>
+</g>
+<g class="g-edge" data-flow="F35" data-src="P4" data-dst="FAC">
+<line x1="1218.0" y1="498.8" x2="1120.0" y2="498.8" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1120.0" y1="498.8" x2="1120.0" y2="506.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1120.0" y1="506.0" x2="387.0" y2="506.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="387.0,506.0 400.9,500.4 400.9,511.6" fill="#183666" stroke="none"/>
+<rect x="570.5" y="493.5" width="366.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="576.5" y="510.5" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">F35 Assigned courses and delegation notice</text>
+</g>
+<g class="g-edge" data-flow="F33" data-src="STU" data-dst="P4">
+<line x1="387.0" y1="733.3" x2="1102.0" y2="733.3" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1102.0" y1="733.3" x2="1102.0" y2="529.9" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1102.0" y1="529.9" x2="1218.0" y2="529.9" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1218.0,529.9 1204.1,535.4 1204.1,524.3" fill="#183666" stroke="none"/>
+<rect x="585.0" y="720.8" width="319.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="591.0" y="737.8" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">F33 Approved curriculum view request</text>
+</g>
+<g class="g-edge" data-flow="F36" data-src="P4" data-dst="STU">
+<line x1="1218.0" y1="550.7" x2="1084.0" y2="550.7" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1084.0" y1="550.7" x2="1084.0" y2="765.3" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1084.0" y1="765.3" x2="387.0" y2="765.3" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="387.0,765.3 400.9,759.8 400.9,770.9" fill="#183666" stroke="none"/>
+<rect x="540.5" y="752.8" width="390.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="546.5" y="769.8" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">F36 Published curriculum flowchart and catalog</text>
+</g>
+<g class="g-edge" data-flow="F37" data-src="P4" data-dst="D4">
+<line x1="1632.0" y1="426.2" x2="1676.0" y2="426.2" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1676.0" y1="426.2" x2="1676.0" y2="178.8" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1676.0" y1="178.8" x2="2203.0" y2="178.8" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="2203.0,178.8 2189.1,184.4 2189.1,173.2" fill="#183666" stroke="none"/>
+<rect x="1743.0" y="166.3" width="393.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1749.0" y="183.3" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">F37 OBE versions, outcomes and map bindings</text>
+</g>
+<g class="g-edge" data-flow="F38" data-src="P4" data-dst="D5">
+<line x1="1632.0" y1="457.3" x2="1694.0" y2="457.3" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1694.0" y1="457.3" x2="1694.0" y2="334.4" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1694.0" y1="334.4" x2="2203.0" y2="334.4" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="2203.0,334.4 2189.1,340.0 2189.1,328.8" fill="#183666" stroke="none"/>
+<rect x="1748.5" y="321.9" width="400.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1754.5" y="338.9" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">F38 Edition, course, requisite and cohort records</text>
+</g>
+<g class="g-edge" data-flow="F39" data-src="P4" data-dst="D6">
+<line x1="1632.0" y1="488.4" x2="1712.0" y2="488.4" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1712.0" y1="488.4" x2="1712.0" y2="490.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1712.0" y1="490.0" x2="2203.0" y2="490.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="2203.0,490.0 2189.1,495.6 2189.1,484.4" fill="#183666" stroke="none"/>
+<rect x="1762.0" y="477.5" width="391.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1768.0" y="494.5" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">F39 Course assignment and delegation records</text>
+</g>
+<g class="g-edge" data-flow="F40" data-src="D2" data-dst="P4">
+<line x1="2203.0" y1="645.6" x2="1730.0" y2="645.6" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1730.0" y1="645.6" x2="1730.0" y2="519.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1730.0" y1="519.5" x2="1632.0" y2="519.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1632.0,519.5 1645.9,514.0 1645.9,525.1" fill="#183666" stroke="none"/>
+<rect x="1801.5" y="633.1" width="330.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1807.5" y="650.1" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">F40 Program and faculty reference data</text>
+</g>
+<g class="g-edge" data-flow="F41" data-src="P4" data-dst="D9">
+<line x1="1632.0" y1="550.6" x2="1646.5" y2="550.6" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1661.0" y1="550.6" x2="1675.5" y2="550.6" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1690.0" y1="550.6" x2="1704.5" y2="550.6" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1719.0" y1="550.6" x2="1733.5" y2="550.6" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1748.0" y1="550.6" x2="1748.0" y2="565.4" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1748.0" y1="580.1" x2="1748.0" y2="594.9" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1748.0" y1="609.6" x2="1748.0" y2="624.3" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1748.0" y1="639.1" x2="1748.0" y2="653.8" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1748.0" y1="668.6" x2="1748.0" y2="683.3" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1748.0" y1="698.0" x2="1748.0" y2="712.8" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1748.0" y1="727.5" x2="1748.0" y2="742.2" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1748.0" y1="757.0" x2="1748.0" y2="771.7" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1748.0" y1="786.5" x2="1748.0" y2="801.2" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1748.0" y1="801.2" x2="1762.2" y2="801.2" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1776.4" y1="801.2" x2="1790.7" y2="801.2" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1804.9" y1="801.2" x2="1819.1" y2="801.2" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1833.3" y1="801.2" x2="1847.5" y2="801.2" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1861.8" y1="801.2" x2="1876.0" y2="801.2" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1890.2" y1="801.2" x2="1904.4" y2="801.2" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1918.6" y1="801.2" x2="1932.8" y2="801.2" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1947.1" y1="801.2" x2="1961.3" y2="801.2" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1975.5" y1="801.2" x2="1989.7" y2="801.2" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2003.9" y1="801.2" x2="2018.2" y2="801.2" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2032.4" y1="801.2" x2="2046.6" y2="801.2" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2060.8" y1="801.2" x2="2075.0" y2="801.2" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2089.2" y1="801.2" x2="2103.5" y2="801.2" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2117.7" y1="801.2" x2="2131.9" y2="801.2" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2146.1" y1="801.2" x2="2160.3" y2="801.2" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2174.6" y1="801.2" x2="2188.8" y2="801.2" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<polygon points="2203.0,801.2 2189.1,806.8 2189.1,795.6" fill="#6e7682" stroke="none"/>
+<rect x="1821.5" y="788.7" width="308.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1827.5" y="805.7" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#6e7682">F41 Curriculum authoring audit event</text>
+</g>
+<g class="g-node" data-node="P4" data-kind="process" data-label="4.0 Manage OBE, Editions and Delegations">
+<rect x="1220.0" y="400.5" width="410.0" height="175.0" rx="20" ry="20" fill="#cfd4ec" stroke="#1e2438" stroke-width="3"/>
+<line x1="1220.0" y1="442.5" x2="1630.0" y2="442.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="1410.0" y="429.5" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#141414">4.0</text>
+<text x="1297.5" y="502.0" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#141414">Manage OBE, Editions and</text>
+<text x="1368.5" y="527.0" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#141414">Delegations</text>
+</g>
+<g class="g-node" data-node="PD" data-kind="entity" data-label="Program Director">
+<rect x="83.0" y="164.7" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
+<rect x="95.0" y="176.7" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
+<line x1="371.0" y1="176.7" x2="371.0" y2="284.7" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="145.5" y="236.2" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Program Director</text>
+</g>
+<g class="g-node" data-node="FAC" data-kind="entity" data-label="Faculty Member">
+<rect x="83.0" y="424.0" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
+<rect x="95.0" y="436.0" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
+<line x1="371.0" y1="436.0" x2="371.0" y2="544.0" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="151.0" y="495.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Faculty Member</text>
+</g>
+<g class="g-node" data-node="STU" data-kind="entity" data-label="Student Viewer">
+<rect x="83.0" y="683.3" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
+<rect x="95.0" y="695.3" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
+<line x1="371.0" y1="695.3" x2="371.0" y2="803.3" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="156.0" y="756.8" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Student Viewer</text>
+</g>
+<g class="g-node" data-node="D4" data-kind="store" data-label="D4 OBE Versions and Curriculum Maps">
+<rect x="2207.0" y="118.8" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,116.8 2205.0,116.8 2205.0,240.8 2755.0,240.8" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2217.0" y1="116.8" x2="2217.0" y2="240.8" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<line x1="2287.0" y1="116.8" x2="2287.0" y2="240.8" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2238.5" y="186.3" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D4</text>
+<text x="2383.0" y="147.3" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">OBE Versions and Curriculum</text>
+<text x="2496.0" y="168.3" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">Maps</text>
+<text x="2333.0" y="190.8" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">obe_versions, obe_mvv_statements, ga/peo/so_definitions,</text>
+<text x="2327.0" y="206.8" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">obe_graduate_attributes, obe_peos, obe_student_outcomes,</text>
+<text x="2341.0" y="221.8" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">curriculum_maps, peo_ga_mappings, so_peo_mappings</text>
+</g>
+<g class="g-node" data-node="D5" data-kind="store" data-label="D5 Editions, Courses and Cohorts">
+<rect x="2207.0" y="274.4" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,272.4 2205.0,272.4 2205.0,396.4 2755.0,396.4" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2217.0" y1="272.4" x2="2217.0" y2="396.4" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<line x1="2287.0" y1="272.4" x2="2287.0" y2="396.4" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2238.5" y="341.9" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D5</text>
+<text x="2379.5" y="313.9" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">Editions, Courses and Cohorts</text>
+<text x="2337.5" y="338.4" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">curriculum_categories, curriculum_editions, past_editions,</text>
+<text x="2342.5" y="354.4" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">past_edition_years, cohorts, courses, course_requisites,</text>
+<text x="2358.5" y="370.4" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">course_so_mappings, clo_versions, clo_definitions,</text>
+<text x="2375.5" y="386.4" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">course_learning_outcomes, clo_so_mappings</text>
+</g>
+<g class="g-node" data-node="D6" data-kind="store" data-label="D6 Delegations and Approval Requests">
+<rect x="2207.0" y="430.0" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,428.0 2205.0,428.0 2205.0,552.0 2755.0,552.0" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2217.0" y1="428.0" x2="2217.0" y2="552.0" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<line x1="2287.0" y1="428.0" x2="2287.0" y2="552.0" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2238.5" y="497.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D6</text>
+<text x="2401.5" y="458.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">Delegations and Approval</text>
+<text x="2477.0" y="479.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">Requests</text>
+<text x="2351.5" y="510.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">faculty_course_assignments, curriculum_delegations,</text>
+<text x="2462.0" y="526.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">approval_requests</text>
+</g>
+<g class="g-node" data-node="D2" data-kind="store" data-label="D2 Schools, Programs and Faculty">
+<rect x="2207.0" y="585.6" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,583.6 2205.0,583.6 2205.0,707.6 2755.0,707.6" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2287.0" y1="583.6" x2="2287.0" y2="707.6" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2232.5" y="653.1" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D2</text>
+<text x="2376.5" y="624.6" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">Schools, Programs and Faculty</text>
+<text x="2402.0" y="665.6" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">schools, programs, faculty_members,</text>
+<text x="2381.0" y="681.6" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">faculty_program_assignments, app_settings</text>
+</g>
+<g class="g-node" data-node="D9" data-kind="store" data-label="D9 Central Audit Log">
+<rect x="2207.0" y="741.2" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,739.2 2205.0,739.2 2205.0,863.2 2755.0,863.2" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2217.0" y1="739.2" x2="2217.0" y2="863.2" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<line x1="2287.0" y1="739.2" x2="2287.0" y2="863.2" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2238.5" y="808.7" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D9</text>
+<text x="2440.5" y="780.2" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">Central Audit Log</text>
+<text x="2438.5" y="829.2" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">audit_logs, audit_log_diffs</text>
+</g>
+<rect x="30.0" y="899.0" width="2790.0" height="634.0" rx="14" ry="14" fill="#ffffff" stroke="#d7deeb" stroke-width="2"/>
+<g class="g-edge" data-flow="F42" data-src="PD" data-dst="P5">
+<line x1="387.0" y1="1045.5" x2="1174.0" y2="1045.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1174.0" y1="1045.5" x2="1174.0" y2="1174.7" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1174.0" y1="1174.7" x2="1218.0" y2="1174.7" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1218.0,1174.7 1204.1,1180.3 1204.1,1169.1" fill="#183666" stroke="none"/>
+<rect x="614.0" y="1033.0" width="333.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="620.0" y="1050.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">F42 Edition or map approval submission</text>
+</g>
+<g class="g-edge" data-flow="F45" data-src="P5" data-dst="PD">
+<line x1="1218.0" y1="1195.5" x2="1156.0" y2="1195.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1156.0" y1="1195.5" x2="1156.0" y2="1077.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1156.0" y1="1077.5" x2="387.0" y2="1077.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="387.0,1077.5 400.9,1071.9 400.9,1083.1" fill="#183666" stroke="none"/>
+<rect x="629.5" y="1065.0" width="284.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="635.5" y="1082.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">F45 Approval outcome notification</text>
+</g>
+<g class="g-edge" data-flow="F43" data-src="EXD" data-dst="P5">
+<line x1="387.0" y1="1358.5" x2="1138.0" y2="1358.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1138.0" y1="1358.5" x2="1138.0" y2="1237.3" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1138.0" y1="1237.3" x2="1218.0" y2="1237.3" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1218.0,1237.3 1204.1,1242.9 1204.1,1231.7" fill="#183666" stroke="none"/>
+<rect x="605.0" y="1346.0" width="315.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="611.0" y="1363.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">F43 Approval decision and lock action</text>
+</g>
+<g class="g-edge" data-flow="F44" data-src="P5" data-dst="EXD">
+<line x1="1218.0" y1="1258.1" x2="1120.0" y2="1258.1" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1120.0" y1="1258.1" x2="1120.0" y2="1390.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1120.0" y1="1390.5" x2="387.0" y2="1390.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="387.0,1390.5 400.9,1384.9 400.9,1396.1" fill="#183666" stroke="none"/>
+<rect x="621.0" y="1378.0" width="265.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="627.0" y="1395.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">F44 Curriculum review package</text>
+</g>
+<g class="g-edge" data-flow="F46" data-src="D5" data-dst="P5">
+<line x1="2203.0" y1="967.2" x2="1676.0" y2="967.2" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1676.0" y1="967.2" x2="1676.0" y2="1159.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1676.0" y1="1159.0" x2="1632.0" y2="1159.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1632.0,1159.0 1645.9,1153.5 1645.9,1164.6" fill="#183666" stroke="none"/>
+<rect x="1812.5" y="956.8" width="254.0" height="21.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1818.5" y="973.8" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">F46 Edition courses for review</text>
+</g>
+<g class="g-edge" data-flow="F49" data-src="P5" data-dst="D5">
+<line x1="1632.0" y1="1179.9" x2="1694.0" y2="1179.9" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1694.0" y1="1179.9" x2="1694.0" y2="999.2" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1694.0" y1="999.2" x2="2203.0" y2="999.2" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="2203.0,999.2 2189.1,1004.8 2189.1,993.7" fill="#183666" stroke="none"/>
+<rect x="1784.5" y="986.8" width="328.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1790.5" y="1003.8" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">F49 Edition status and immutability lock</text>
+</g>
+<g class="g-edge" data-flow="F47" data-src="D6" data-dst="P5">
+<line x1="2203.0" y1="1123.8" x2="1712.0" y2="1123.8" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1712.0" y1="1123.8" x2="1712.0" y2="1190.3" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1712.0" y1="1190.3" x2="1632.0" y2="1190.3" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1632.0,1190.3 1645.9,1184.8 1645.9,1195.9" fill="#183666" stroke="none"/>
+<rect x="1826.5" y="1111.2" width="262.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1832.5" y="1128.2" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">F47 Pending approval requests</text>
+</g>
+<g class="g-edge" data-flow="F48" data-src="P5" data-dst="D6">
+<line x1="1632.0" y1="1211.2" x2="1730.0" y2="1211.2" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1730.0" y1="1211.2" x2="1730.0" y2="1155.8" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1730.0" y1="1155.8" x2="2203.0" y2="1155.8" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="2203.0,1155.8 2189.1,1161.3 2189.1,1150.2" fill="#183666" stroke="none"/>
+<rect x="1843.5" y="1143.2" width="246.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1849.5" y="1160.2" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">F48 Approval decision record</text>
+</g>
+<g class="g-edge" data-flow="F50" data-src="P5" data-dst="D4">
+<line x1="1632.0" y1="1232.0" x2="1748.0" y2="1232.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1748.0" y1="1232.0" x2="1748.0" y2="1296.2" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1748.0" y1="1296.2" x2="2203.0" y2="1296.2" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="2203.0,1296.2 2189.1,1301.8 2189.1,1290.7" fill="#183666" stroke="none"/>
+<rect x="1839.5" y="1283.8" width="272.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1845.5" y="1300.8" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">F50 Curriculum map lock update</text>
+</g>
+<g class="g-edge" data-flow="F51" data-src="P5" data-dst="D9">
+<line x1="1632.0" y1="1263.3" x2="1646.9" y2="1263.3" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1661.8" y1="1263.3" x2="1676.7" y2="1263.3" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1691.6" y1="1263.3" x2="1706.4" y2="1263.3" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1721.3" y1="1263.3" x2="1736.2" y2="1263.3" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1751.1" y1="1263.3" x2="1766.0" y2="1263.3" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1766.0" y1="1263.3" x2="1766.0" y2="1277.9" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1766.0" y1="1292.5" x2="1766.0" y2="1307.1" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1766.0" y1="1321.6" x2="1766.0" y2="1336.2" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1766.0" y1="1350.8" x2="1766.0" y2="1365.3" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1766.0" y1="1379.9" x2="1766.0" y2="1394.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1766.0" y1="1409.0" x2="1766.0" y2="1423.6" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1766.0" y1="1438.2" x2="1766.0" y2="1452.8" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1766.0" y1="1452.8" x2="1780.1" y2="1452.8" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1794.2" y1="1452.8" x2="1808.3" y2="1452.8" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1822.4" y1="1452.8" x2="1836.5" y2="1452.8" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1850.6" y1="1452.8" x2="1864.7" y2="1452.8" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1878.8" y1="1452.8" x2="1892.9" y2="1452.8" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1907.0" y1="1452.8" x2="1921.1" y2="1452.8" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1935.2" y1="1452.8" x2="1949.3" y2="1452.8" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1963.4" y1="1452.8" x2="1977.5" y2="1452.8" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1991.5" y1="1452.8" x2="2005.6" y2="1452.8" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2019.7" y1="1452.8" x2="2033.8" y2="1452.8" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2047.9" y1="1452.8" x2="2062.0" y2="1452.8" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2076.1" y1="1452.8" x2="2090.2" y2="1452.8" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2104.3" y1="1452.8" x2="2118.4" y2="1452.8" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2132.5" y1="1452.8" x2="2146.6" y2="1452.8" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2160.7" y1="1452.8" x2="2174.8" y2="1452.8" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2188.9" y1="1452.8" x2="2203.0" y2="1452.8" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<polygon points="2203.0,1452.8 2189.1,1458.3 2189.1,1447.2" fill="#6e7682" stroke="none"/>
+<rect x="1878.5" y="1440.2" width="212.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1884.5" y="1457.2" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#6e7682">F51 Approval audit event</text>
+</g>
+<g class="g-node" data-node="P5" data-kind="process" data-label="5.0 Review, Approve and Lock Curriculum">
+<rect x="1220.0" y="1128.5" width="410.0" height="175.0" rx="20" ry="20" fill="#cfd4ec" stroke="#1e2438" stroke-width="3"/>
+<line x1="1220.0" y1="1170.5" x2="1630.0" y2="1170.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="1410.0" y="1157.5" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#141414">5.0</text>
+<text x="1298.0" y="1230.0" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#141414">Review, Approve and Lock</text>
+<text x="1371.5" y="1255.0" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#141414">Curriculum</text>
+</g>
+<g class="g-node" data-node="PD" data-kind="entity" data-label="Program Director">
+<rect x="83.0" y="995.5" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
+<rect x="95.0" y="1007.5" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
+<line x1="371.0" y1="1007.5" x2="371.0" y2="1115.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="145.5" y="1067.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Program Director</text>
+</g>
+<g class="g-node" data-node="EXD" data-kind="entity" data-label="Executive Director">
+<rect x="83.0" y="1308.5" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
+<rect x="95.0" y="1320.5" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
+<line x1="371.0" y1="1320.5" x2="371.0" y2="1428.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="183.0" y="1371.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Executive</text>
+<text x="192.0" y="1392.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Director</text>
+</g>
+<g class="g-node" data-node="D5" data-kind="store" data-label="D5 Editions, Courses and Cohorts">
+<rect x="2207.0" y="923.2" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,921.2 2205.0,921.2 2205.0,1045.2 2755.0,1045.2" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2217.0" y1="921.2" x2="2217.0" y2="1045.2" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<line x1="2287.0" y1="921.2" x2="2287.0" y2="1045.2" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2238.5" y="990.8" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D5</text>
+<text x="2379.5" y="962.8" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">Editions, Courses and Cohorts</text>
+<text x="2337.5" y="987.2" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">curriculum_categories, curriculum_editions, past_editions,</text>
+<text x="2342.5" y="1003.2" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">past_edition_years, cohorts, courses, course_requisites,</text>
+<text x="2358.5" y="1019.2" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">course_so_mappings, clo_versions, clo_definitions,</text>
+<text x="2375.5" y="1035.2" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">course_learning_outcomes, clo_so_mappings</text>
+</g>
+<g class="g-node" data-node="D6" data-kind="store" data-label="D6 Delegations and Approval Requests">
+<rect x="2207.0" y="1079.8" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,1077.8 2205.0,1077.8 2205.0,1201.8 2755.0,1201.8" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2217.0" y1="1077.8" x2="2217.0" y2="1201.8" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<line x1="2287.0" y1="1077.8" x2="2287.0" y2="1201.8" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2238.5" y="1147.2" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D6</text>
+<text x="2401.5" y="1108.2" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">Delegations and Approval</text>
+<text x="2477.0" y="1129.2" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">Requests</text>
+<text x="2351.5" y="1159.8" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">faculty_course_assignments, curriculum_delegations,</text>
+<text x="2462.0" y="1175.8" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">approval_requests</text>
+</g>
+<g class="g-node" data-node="D4" data-kind="store" data-label="D4 OBE Versions and Curriculum Maps">
+<rect x="2207.0" y="1236.2" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,1234.2 2205.0,1234.2 2205.0,1358.2 2755.0,1358.2" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2217.0" y1="1234.2" x2="2217.0" y2="1358.2" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<line x1="2287.0" y1="1234.2" x2="2287.0" y2="1358.2" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2238.5" y="1303.8" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D4</text>
+<text x="2383.0" y="1264.8" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">OBE Versions and Curriculum</text>
+<text x="2496.0" y="1285.8" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">Maps</text>
+<text x="2333.0" y="1308.2" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">obe_versions, obe_mvv_statements, ga/peo/so_definitions,</text>
+<text x="2327.0" y="1324.2" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">obe_graduate_attributes, obe_peos, obe_student_outcomes,</text>
+<text x="2341.0" y="1339.2" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">curriculum_maps, peo_ga_mappings, so_peo_mappings</text>
+</g>
+<g class="g-node" data-node="D9" data-kind="store" data-label="D9 Central Audit Log">
+<rect x="2207.0" y="1392.8" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,1390.8 2205.0,1390.8 2205.0,1514.8 2755.0,1514.8" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2217.0" y1="1390.8" x2="2217.0" y2="1514.8" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<line x1="2287.0" y1="1390.8" x2="2287.0" y2="1514.8" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2238.5" y="1460.2" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D9</text>
+<text x="2440.5" y="1431.8" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">Central Audit Log</text>
+<text x="2438.5" y="1480.8" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">audit_logs, audit_log_diffs</text>
+</g>
+<text x="40.0" y="1637.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#5a5f69">Gane &amp; Sarson Notation (Orthogonal): Rounded box = Process; shadowed square = External Entity (right bar = repeated); open-ended box = Data Store (double left bar = repeated).</text>
+</svg>

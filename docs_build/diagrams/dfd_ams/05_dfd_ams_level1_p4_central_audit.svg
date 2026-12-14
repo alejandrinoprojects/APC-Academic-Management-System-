@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2850 1156" width="2850" height="1156">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="933.5" y="42.0" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="bold" fill="#183666">AMS Level 1 DFD - Process 4.0: Record and Verify Central Audit Trail</text>
+<rect x="30.0" y="95.0" width="2790.0" height="281.0" rx="14" ry="14" fill="#f9fafd" stroke="#d7deeb" stroke-width="2"/>
+<g class="g-edge" data-flow="A4.1" data-src="UPSTREAM" data-dst="P4_1">
+<line x1="387.0" y1="237.5" x2="1174.0" y2="237.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1174.0" y1="237.5" x2="1174.0" y2="235.9" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1174.0" y1="235.9" x2="1218.0" y2="235.9" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1218.0,235.9 1204.1,241.5 1204.1,230.3" fill="#183666" stroke="none"/>
+<rect x="602.5" y="225.0" width="356.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="608.5" y="242.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A4.1 Incoming AMS and subsystem events</text>
+</g>
+<g class="g-edge" data-flow="A4.2" data-src="D14" data-dst="P4_1">
+<line x1="2203.0" y1="221.5" x2="1676.0" y2="221.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1676.0" y1="221.5" x2="1676.0" y2="225.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1676.0" y1="225.5" x2="1632.0" y2="225.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1632.0,225.5 1645.9,219.9 1645.9,231.1" fill="#183666" stroke="none"/>
+<rect x="1825.5" y="209.0" width="228.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1831.5" y="226.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A4.2 Latest tip record hash</text>
+</g>
+<g class="g-edge" data-flow="A4.3" data-src="P4_1" data-dst="D14">
+<line x1="1632.0" y1="246.3" x2="1647.5" y2="246.3" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1663.0" y1="246.3" x2="1678.5" y2="246.3" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1694.0" y1="246.3" x2="1694.0" y2="249.9" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1694.0" y1="253.5" x2="1708.1" y2="253.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1722.3" y1="253.5" x2="1736.4" y2="253.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1750.6" y1="253.5" x2="1764.7" y2="253.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1778.8" y1="253.5" x2="1793.0" y2="253.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1807.1" y1="253.5" x2="1821.2" y2="253.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1835.4" y1="253.5" x2="1849.5" y2="253.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1863.7" y1="253.5" x2="1877.8" y2="253.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1891.9" y1="253.5" x2="1906.1" y2="253.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1920.2" y1="253.5" x2="1934.4" y2="253.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1948.5" y1="253.5" x2="1962.6" y2="253.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1976.8" y1="253.5" x2="1990.9" y2="253.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2005.1" y1="253.5" x2="2019.2" y2="253.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2033.3" y1="253.5" x2="2047.5" y2="253.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2061.6" y1="253.5" x2="2075.8" y2="253.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2089.9" y1="253.5" x2="2104.0" y2="253.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2118.2" y1="253.5" x2="2132.3" y2="253.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2146.4" y1="253.5" x2="2160.6" y2="253.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2174.7" y1="253.5" x2="2188.9" y2="253.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<polygon points="2203.0,253.5 2189.1,259.1 2189.1,247.9" fill="#6e7682" stroke="none"/>
+<rect x="1806.5" y="241.0" width="284.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1812.5" y="258.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#6e7682">A4.3 Hash-chained audit log entry</text>
+</g>
+<g class="g-node" data-node="P4_1" data-kind="process" data-label="4.1 Hash-Chain Audit Event">
+<rect x="1220.0" y="148.0" width="410.0" height="175.0" rx="20" ry="20" fill="#cfd4ec" stroke="#1e2438" stroke-width="3"/>
+<line x1="1220.0" y1="190.0" x2="1630.0" y2="190.0" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="1410.0" y="177.0" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#141414">4.1</text>
+<text x="1311.5" y="264.0" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#141414">Hash-Chain Audit Event</text>
+</g>
+<g class="g-node" data-node="UPSTREAM" data-kind="entity" data-label="Upstream AMS Processes (1.0 - 3.0)">
+<rect x="83.0" y="171.5" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
+<rect x="95.0" y="183.5" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
+<text x="164.5" y="218.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Upstream AMS</text>
+<text x="158.5" y="243.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Processes (1.0 -</text>
+<text x="221.5" y="268.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">3.0)</text>
+</g>
+<g class="g-node" data-node="D14" data-kind="store" data-label="D14 audit_logs">
+<rect x="2207.0" y="177.5" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,175.5 2205.0,175.5 2205.0,299.5 2755.0,299.5" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2217.0" y1="175.5" x2="2217.0" y2="299.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<line x1="2287.0" y1="175.5" x2="2287.0" y2="299.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2232.5" y="245.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D14</text>
+<text x="2472.5" y="242.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">audit_logs</text>
+</g>
+<rect x="30.0" y="394.0" width="2790.0" height="281.0" rx="14" ry="14" fill="#ffffff" stroke="#d7deeb" stroke-width="2"/>
+<g class="g-edge" data-flow="A4.5" data-src="P4_2" data-dst="D15">
+<line x1="1632.0" y1="534.9" x2="1646.7" y2="534.9" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1661.3" y1="534.9" x2="1676.0" y2="534.9" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1676.0" y1="534.9" x2="1676.0" y2="535.7" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1676.0" y1="536.5" x2="1690.2" y2="536.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1704.5" y1="536.5" x2="1718.7" y2="536.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1733.0" y1="536.5" x2="1747.2" y2="536.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1761.5" y1="536.5" x2="1775.7" y2="536.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1789.9" y1="536.5" x2="1804.2" y2="536.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1818.4" y1="536.5" x2="1832.7" y2="536.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1846.9" y1="536.5" x2="1861.2" y2="536.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1875.4" y1="536.5" x2="1889.6" y2="536.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1903.9" y1="536.5" x2="1918.1" y2="536.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1932.4" y1="536.5" x2="1946.6" y2="536.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1960.9" y1="536.5" x2="1975.1" y2="536.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1989.4" y1="536.5" x2="2003.6" y2="536.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2017.8" y1="536.5" x2="2032.1" y2="536.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2046.3" y1="536.5" x2="2060.6" y2="536.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2074.8" y1="536.5" x2="2089.1" y2="536.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2103.3" y1="536.5" x2="2117.5" y2="536.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2131.8" y1="536.5" x2="2146.0" y2="536.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2160.3" y1="536.5" x2="2174.5" y2="536.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2188.8" y1="536.5" x2="2203.0" y2="536.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<polygon points="2203.0,536.5 2189.1,542.1 2189.1,530.9" fill="#6e7682" stroke="none"/>
+<rect x="1836.5" y="526.0" width="206.0" height="21.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1842.5" y="543.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#6e7682">A4.5 Audit field diff rows</text>
+</g>
+<g class="g-node" data-node="P4_2" data-kind="process" data-label="4.2 Record Field-Level Diffs">
+<rect x="1220.0" y="447.0" width="410.0" height="175.0" rx="20" ry="20" fill="#cfd4ec" stroke="#1e2438" stroke-width="3"/>
+<line x1="1220.0" y1="489.0" x2="1630.0" y2="489.0" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="1410.0" y="476.0" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#141414">4.2</text>
+<text x="1310.0" y="563.0" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#141414">Record Field-Level Diffs</text>
+</g>
+<g class="g-node" data-node="D15" data-kind="store" data-label="D15 audit_log_diffs">
+<rect x="2207.0" y="476.5" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,474.5 2205.0,474.5 2205.0,598.5 2755.0,598.5" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2217.0" y1="474.5" x2="2217.0" y2="598.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<line x1="2287.0" y1="474.5" x2="2287.0" y2="598.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2232.5" y="544.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D15</text>
+<text x="2452.5" y="541.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">audit_log_diffs</text>
+</g>
+<rect x="30.0" y="693.0" width="2790.0" height="330.0" rx="14" ry="14" fill="#f9fafd" stroke="#d7deeb" stroke-width="2"/>
+<g class="g-edge" data-flow="A4.7" data-src="ADM" data-dst="P4_3">
+<line x1="387.0" y1="763.5" x2="1174.0" y2="763.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1174.0" y1="763.5" x2="1174.0" y2="831.9" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1174.0" y1="831.9" x2="1218.0" y2="831.9" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1218.0,831.9 1204.1,837.5 1204.1,826.3" fill="#183666" stroke="none"/>
+<rect x="660.0" y="751.0" width="241.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="666.0" y="768.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A4.7 Central audit trail query</text>
+</g>
+<g class="g-edge" data-flow="A4.11" data-src="P4_3" data-dst="ADM">
+<line x1="1218.0" y1="852.7" x2="1156.0" y2="852.7" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1156.0" y1="852.7" x2="1156.0" y2="795.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1156.0" y1="795.5" x2="387.0" y2="795.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="387.0,795.5 400.9,789.9 400.9,801.1" fill="#183666" stroke="none"/>
+<rect x="594.0" y="783.0" width="355.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="600.0" y="800.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A4.11 Central audit report and chain status</text>
+</g>
+<g class="g-edge" data-flow="A4.8" data-src="EXD" data-dst="P4_3">
+<line x1="387.0" y1="924.5" x2="1138.0" y2="924.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1138.0" y1="924.5" x2="1138.0" y2="864.1" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1138.0" y1="864.1" x2="1218.0" y2="864.1" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1218.0,864.1 1204.1,869.7 1204.1,858.5" fill="#183666" stroke="none"/>
+<rect x="607.5" y="912.0" width="310.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="613.5" y="929.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A4.8 School audit verification request</text>
+</g>
+<g class="g-edge" data-flow="A4.12" data-src="P4_3" data-dst="EXD">
+<line x1="1218.0" y1="884.9" x2="1120.0" y2="884.9" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1120.0" y1="884.9" x2="1120.0" y2="956.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1120.0" y1="956.5" x2="387.0" y2="956.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="387.0,956.5 400.9,950.9 400.9,962.1" fill="#183666" stroke="none"/>
+<rect x="577.5" y="944.0" width="352.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="583.5" y="961.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A4.12 School audit report and chain status</text>
+</g>
+<g class="g-edge" data-flow="A4.9" data-src="D14" data-dst="P4_3">
+<line x1="2203.0" y1="779.5" x2="1676.0" y2="779.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1676.0" y1="779.5" x2="1676.0" y2="842.3" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1676.0" y1="842.3" x2="1632.0" y2="842.3" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1632.0,842.3 1645.9,836.7 1645.9,847.9" fill="#183666" stroke="none"/>
+<rect x="1813.0" y="769.0" width="253.0" height="21.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1819.0" y="786.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A4.9 Audit hash chain records</text>
+</g>
+<g class="g-edge" data-flow="A4.10" data-src="D15" data-dst="P4_3">
+<line x1="2203.0" y1="940.5" x2="1694.0" y2="940.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1694.0" y1="940.5" x2="1694.0" y2="874.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1694.0" y1="874.5" x2="1632.0" y2="874.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1632.0,874.5 1645.9,868.9 1645.9,880.1" fill="#183666" stroke="none"/>
+<rect x="1829.5" y="930.0" width="238.0" height="21.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1835.5" y="947.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A4.10 Audit field diff records</text>
+</g>
+<g class="g-node" data-node="P4_3" data-kind="process" data-label="4.3 Verify Chain and Generate Audit Report">
+<rect x="1220.0" y="770.5" width="410.0" height="175.0" rx="20" ry="20" fill="#cfd4ec" stroke="#1e2438" stroke-width="3"/>
+<line x1="1220.0" y1="812.5" x2="1630.0" y2="812.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="1410.0" y="799.5" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#141414">4.3</text>
+<text x="1345.5" y="872.0" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#141414">Verify Chain and</text>
+<text x="1318.0" y="897.0" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#141414">Generate Audit Report</text>
+</g>
+<g class="g-node" data-node="ADM" data-kind="entity" data-label="System Administrator">
+<rect x="83.0" y="713.5" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
+<rect x="95.0" y="725.5" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
+<line x1="371.0" y1="725.5" x2="371.0" y2="833.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="195.0" y="772.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">System</text>
+<text x="163.0" y="797.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Administrator</text>
+</g>
+<g class="g-node" data-node="EXD" data-kind="entity" data-label="Executive Director">
+<rect x="83.0" y="874.5" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
+<rect x="95.0" y="886.5" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
+<line x1="371.0" y1="886.5" x2="371.0" y2="994.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="183.0" y="937.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Executive</text>
+<text x="192.0" y="958.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Director</text>
+</g>
+<g class="g-node" data-node="D14" data-kind="store" data-label="D14 audit_logs">
+<rect x="2207.0" y="719.5" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,717.5 2205.0,717.5 2205.0,841.5 2755.0,841.5" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2217.0" y1="717.5" x2="2217.0" y2="841.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<line x1="2287.0" y1="717.5" x2="2287.0" y2="841.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2232.5" y="787.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D14</text>
+<text x="2472.5" y="784.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">audit_logs</text>
+</g>
+<g class="g-node" data-node="D15" data-kind="store" data-label="D15 audit_log_diffs">
+<rect x="2207.0" y="880.5" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,878.5 2205.0,878.5 2205.0,1002.5 2755.0,1002.5" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2217.0" y1="878.5" x2="2217.0" y2="1002.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<line x1="2287.0" y1="878.5" x2="2287.0" y2="1002.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2232.5" y="948.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D15</text>
+<text x="2452.5" y="945.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">audit_log_diffs</text>
+</g>
+<g class="g-edge" data-flow="A4.4" data-src="P4_1" data-dst="P4_2">
+<line x1="1425.0" y1="323.0" x2="1425.0" y2="447.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1425.0,447.0 1419.4,433.1 1430.6,433.1" fill="#183666" stroke="none"/>
+<rect x="1435.0" y="372.5" width="294.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1441.0" y="389.5" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A4.4 Audit log ID and field changes</text>
+</g>
+<g class="g-edge" data-flow="A4.6" data-src="P4_2" data-dst="P4_3">
+<line x1="1425.0" y1="622.0" x2="1425.0" y2="770.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1425.0,770.5 1419.4,756.6 1430.6,756.6" fill="#183666" stroke="none"/>
+<rect x="1435.0" y="685.8" width="288.0" height="21.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1441.0" y="702.8" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A4.6 Committed audit event notice</text>
+</g>
+<text x="40.0" y="1127.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#5a5f69">Gane &amp; Sarson Level 1 Decomposition of Process 4.0 (Orthogonal). Data Stores D01-D46 correspond 1-to-1 to physical SQLite/MySQL/D1 database tables.</text>
+</svg>

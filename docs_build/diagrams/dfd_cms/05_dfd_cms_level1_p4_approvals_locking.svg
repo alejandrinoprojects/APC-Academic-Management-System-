@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2850 1205" width="2850" height="1205">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="921.0" y="42.0" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="bold" fill="#183666">CMS Level 1 DFD - Process 4.0: Review, Approve and Lock Curriculum</text>
+<rect x="30.0" y="95.0" width="2790.0" height="330.0" rx="14" ry="14" fill="#f9fafd" stroke="#d7deeb" stroke-width="2"/>
+<g class="g-edge" data-flow="C4.1" data-src="PD" data-dst="P4_1">
+<line x1="387.0" y1="262.0" x2="1174.0" y2="262.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1174.0" y1="262.0" x2="1174.0" y2="260.4" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1174.0" y1="260.4" x2="1218.0" y2="260.4" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1218.0,260.4 1204.1,266.0 1204.1,254.8" fill="#183666" stroke="none"/>
+<rect x="647.5" y="249.5" width="266.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="653.5" y="266.5" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C4.1 Edition or map submission</text>
+</g>
+<g class="g-edge" data-flow="C4.2" data-src="D29" data-dst="P4_1">
+<line x1="2203.0" y1="181.5" x2="1676.0" y2="181.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1676.0" y1="181.5" x2="1676.0" y2="244.3" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1676.0" y1="244.3" x2="1632.0" y2="244.3" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1632.0,244.3 1645.9,238.7 1645.9,249.9" fill="#183666" stroke="none"/>
+<rect x="1803.5" y="169.0" width="272.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1809.5" y="186.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C4.2 Edition readiness summary</text>
+</g>
+<g class="g-edge" data-flow="C4.3" data-src="P4_1" data-dst="D38">
+<line x1="1632.0" y1="276.5" x2="1694.0" y2="276.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1694.0" y1="276.5" x2="1694.0" y2="342.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1694.0" y1="342.5" x2="2203.0" y2="342.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="2203.0,342.5 2189.1,348.1 2189.1,336.9" fill="#183666" stroke="none"/>
+<rect x="1799.0" y="330.0" width="299.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1805.0" y="347.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C4.3 New pending approval request</text>
+</g>
+<g class="g-node" data-node="P4_1" data-kind="process" data-label="4.1 Submit Edition or Map">
+<rect x="1220.0" y="172.5" width="410.0" height="175.0" rx="20" ry="20" fill="#cfd4ec" stroke="#1e2438" stroke-width="3"/>
+<line x1="1220.0" y1="214.5" x2="1630.0" y2="214.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="1410.0" y="201.5" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#141414">4.1</text>
+<text x="1318.0" y="286.5" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#141414">Submit Edition or Map</text>
+</g>
+<g class="g-node" data-node="PD" data-kind="entity" data-label="Program Director">
+<rect x="83.0" y="196.0" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
+<rect x="95.0" y="208.0" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
+<line x1="371.0" y1="208.0" x2="371.0" y2="316.0" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="145.5" y="267.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Program Director</text>
+</g>
+<g class="g-node" data-node="D29" data-kind="store" data-label="D29 curriculum_editions">
+<rect x="2207.0" y="121.5" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,119.5 2205.0,119.5 2205.0,243.5 2755.0,243.5" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2217.0" y1="119.5" x2="2217.0" y2="243.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<line x1="2287.0" y1="119.5" x2="2287.0" y2="243.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2232.5" y="189.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D29</text>
+<text x="2429.0" y="186.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">curriculum_editions</text>
+</g>
+<g class="g-node" data-node="D38" data-kind="store" data-label="D38 approval_requests">
+<rect x="2207.0" y="282.5" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,280.5 2205.0,280.5 2205.0,404.5 2755.0,404.5" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2217.0" y1="280.5" x2="2217.0" y2="404.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<line x1="2287.0" y1="280.5" x2="2287.0" y2="404.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2232.5" y="350.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D38</text>
+<text x="2434.5" y="347.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">approval_requests</text>
+</g>
+<rect x="30.0" y="443.0" width="2790.0" height="281.0" rx="14" ry="14" fill="#ffffff" stroke="#d7deeb" stroke-width="2"/>
+<g class="g-edge" data-flow="C4.5" data-src="D38" data-dst="P4_2">
+<line x1="2203.0" y1="569.5" x2="1676.0" y2="569.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1676.0" y1="569.5" x2="1676.0" y2="573.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1676.0" y1="573.5" x2="1632.0" y2="573.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1632.0,573.5 1645.9,567.9 1645.9,579.1" fill="#183666" stroke="none"/>
+<rect x="1814.5" y="557.0" width="250.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1820.5" y="574.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C4.5 Pending approval queue</text>
+</g>
+<g class="g-edge" data-flow="C4.8" data-src="P4_2" data-dst="D38">
+<line x1="1632.0" y1="594.3" x2="1694.0" y2="594.3" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1694.0" y1="594.3" x2="1694.0" y2="601.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1694.0" y1="601.5" x2="2203.0" y2="601.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="2203.0,601.5 2189.1,607.1 2189.1,595.9" fill="#183666" stroke="none"/>
+<rect x="1827.0" y="591.0" width="243.0" height="21.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1833.0" y="608.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C4.8 Recorded ExD decision</text>
+</g>
+<g class="g-edge" data-flow="C4.6" data-src="P4_2" data-dst="EXD">
+<line x1="1218.0" y1="573.5" x2="1174.0" y2="573.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1174.0" y1="573.5" x2="1174.0" y2="569.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1174.0" y1="569.5" x2="387.0" y2="569.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="387.0,569.5 400.9,563.9 400.9,575.1" fill="#183666" stroke="none"/>
+<rect x="644.5" y="557.0" width="272.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="650.5" y="574.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C4.6 Curriculum review package</text>
+</g>
+<g class="g-edge" data-flow="C4.7" data-src="EXD" data-dst="P4_2">
+<line x1="387.0" y1="601.5" x2="1156.0" y2="601.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1156.0" y1="601.5" x2="1156.0" y2="594.3" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1156.0" y1="594.3" x2="1218.0" y2="594.3" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1218.0,594.3 1204.1,599.9 1204.1,588.7" fill="#183666" stroke="none"/>
+<rect x="620.5" y="589.0" width="302.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="626.5" y="606.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C4.7 Approval decision and remarks</text>
+</g>
+<g class="g-node" data-node="P4_2" data-kind="process" data-label="4.2 Review and Record ExD Decision">
+<rect x="1220.0" y="496.0" width="410.0" height="175.0" rx="20" ry="20" fill="#cfd4ec" stroke="#1e2438" stroke-width="3"/>
+<line x1="1220.0" y1="538.0" x2="1630.0" y2="538.0" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="1410.0" y="525.0" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#141414">4.2</text>
+<text x="1311.0" y="601.5" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#141414">Review and Record ExD</text>
+<text x="1383.5" y="622.5" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#141414">Decision</text>
+</g>
+<g class="g-node" data-node="EXD" data-kind="entity" data-label="Executive Director">
+<rect x="83.0" y="519.5" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
+<rect x="95.0" y="531.5" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
+<line x1="371.0" y1="531.5" x2="371.0" y2="639.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="183.0" y="582.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Executive</text>
+<text x="192.0" y="603.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Director</text>
+</g>
+<g class="g-node" data-node="D38" data-kind="store" data-label="D38 approval_requests">
+<rect x="2207.0" y="525.5" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,523.5 2205.0,523.5 2205.0,647.5 2755.0,647.5" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2217.0" y1="523.5" x2="2217.0" y2="647.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<line x1="2287.0" y1="523.5" x2="2287.0" y2="647.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2232.5" y="593.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D38</text>
+<text x="2434.5" y="590.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">approval_requests</text>
+</g>
+<rect x="30.0" y="742.0" width="2790.0" height="330.0" rx="14" ry="14" fill="#f9fafd" stroke="#d7deeb" stroke-width="2"/>
+<g class="g-edge" data-flow="C4.10" data-src="P4_3" data-dst="D29">
+<line x1="1632.0" y1="891.3" x2="1676.0" y2="891.3" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1676.0" y1="891.3" x2="1676.0" y2="828.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1676.0" y1="828.5" x2="2203.0" y2="828.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="2203.0,828.5 2189.1,834.1 2189.1,822.9" fill="#183666" stroke="none"/>
+<rect x="1767.0" y="816.0" width="345.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1773.0" y="833.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C4.10 Edition status and immutability lock</text>
+</g>
+<g class="g-edge" data-flow="C4.11" data-src="P4_3" data-dst="D25">
+<line x1="1632.0" y1="923.5" x2="1694.0" y2="923.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1694.0" y1="923.5" x2="1694.0" y2="989.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1694.0" y1="989.5" x2="2203.0" y2="989.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="2203.0,989.5 2189.1,995.1 2189.1,983.9" fill="#183666" stroke="none"/>
+<rect x="1784.0" y="977.0" width="329.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1790.0" y="994.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C4.11 Curriculum map immutability lock</text>
+</g>
+<g class="g-edge" data-flow="C4.12" data-src="P4_3" data-dst="PD">
+<line x1="1218.0" y1="907.4" x2="1174.0" y2="907.4" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1174.0" y1="907.4" x2="1174.0" y2="909.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1174.0" y1="909.0" x2="387.0" y2="909.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="387.0,909.0 400.9,903.4 400.9,914.6" fill="#183666" stroke="none"/>
+<rect x="630.0" y="896.5" width="301.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="636.0" y="913.5" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C4.12 Approval outcome notification</text>
+</g>
+<g class="g-node" data-node="P4_3" data-kind="process" data-label="4.3 Apply Immutability Lock">
+<rect x="1220.0" y="819.5" width="410.0" height="175.0" rx="20" ry="20" fill="#cfd4ec" stroke="#1e2438" stroke-width="3"/>
+<line x1="1220.0" y1="861.5" x2="1630.0" y2="861.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="1410.0" y="848.5" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#141414">4.3</text>
+<text x="1308.5" y="933.5" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#141414">Apply Immutability Lock</text>
+</g>
+<g class="g-node" data-node="PD" data-kind="entity" data-label="Program Director">
+<rect x="83.0" y="843.0" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
+<rect x="95.0" y="855.0" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
+<line x1="371.0" y1="855.0" x2="371.0" y2="963.0" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="145.5" y="914.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Program Director</text>
+</g>
+<g class="g-node" data-node="D29" data-kind="store" data-label="D29 curriculum_editions">
+<rect x="2207.0" y="768.5" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,766.5 2205.0,766.5 2205.0,890.5 2755.0,890.5" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2217.0" y1="766.5" x2="2217.0" y2="890.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<line x1="2287.0" y1="766.5" x2="2287.0" y2="890.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2232.5" y="836.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D29</text>
+<text x="2429.0" y="833.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">curriculum_editions</text>
+</g>
+<g class="g-node" data-node="D25" data-kind="store" data-label="D25 curriculum_maps">
+<rect x="2207.0" y="929.5" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,927.5 2205.0,927.5 2205.0,1051.5 2755.0,1051.5" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2287.0" y1="927.5" x2="2287.0" y2="1051.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2226.5" y="997.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D25</text>
+<text x="2440.5" y="994.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">curriculum_maps</text>
+</g>
+<g class="g-edge" data-flow="C4.4" data-src="P4_1" data-dst="P4_2">
+<line x1="1425.0" y1="347.5" x2="1425.0" y2="496.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1425.0,496.0 1419.4,482.1 1430.6,482.1" fill="#183666" stroke="none"/>
+<rect x="1435.0" y="409.2" width="266.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1441.0" y="426.2" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C4.4 Submitted review package</text>
+</g>
+<g class="g-edge" data-flow="C4.9" data-src="P4_2" data-dst="P4_3">
+<line x1="1425.0" y1="671.0" x2="1425.0" y2="819.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1425.0,819.5 1419.4,805.6 1430.6,805.6" fill="#183666" stroke="none"/>
+<rect x="1435.0" y="732.8" width="226.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1441.0" y="749.8" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C4.9 Approved lock trigger</text>
+</g>
+<text x="40.0" y="1176.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#5a5f69">Gane &amp; Sarson Level 1 Decomposition of Process 4.0 (Orthogonal). Data Stores D01-D46 correspond 1-to-1 to physical SQLite/MySQL/D1 database tables.</text>
+</svg>

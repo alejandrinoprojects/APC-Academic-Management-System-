@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2385 1197" width="2385" height="1197">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="613.0" y="44.0" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="bold" fill="#183666">AMS Detail ERD 2: Schools, Programs, Faculty &amp; Subsystems Registry (8 Tables)</text>
+<g class="g-edge" data-src="schools" data-dst="programs">
+<line x1="550.0" y1="150.0" x2="640.0" y2="150.0" stroke="#183666" stroke-width="2" stroke-linecap="square"/>
+<line x1="558.0" y1="159.0" x2="558.0" y2="141.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="570.0" y1="159.0" x2="570.0" y2="141.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="624.0" y1="150.0" x2="640.0" y2="141.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="624.0" y1="150.0" x2="640.0" y2="159.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="624.0" y1="150.0" x2="640.0" y2="150.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<ellipse cx="616.0" cy="150.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#183666" stroke-width="3"/>
+</g>
+<g class="g-edge" data-src="programs" data-dst="program_system_types">
+<line x1="1130.0" y1="150.0" x2="1220.0" y2="150.0" stroke="#183666" stroke-width="2" stroke-linecap="square"/>
+<line x1="1138.0" y1="159.0" x2="1138.0" y2="141.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1150.0" y1="159.0" x2="1150.0" y2="141.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1204.0" y1="150.0" x2="1220.0" y2="141.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1204.0" y1="150.0" x2="1220.0" y2="159.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1204.0" y1="150.0" x2="1220.0" y2="150.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<ellipse cx="1196.0" cy="150.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#183666" stroke-width="3"/>
+</g>
+<g class="g-edge" data-src="system_types" data-dst="program_system_types">
+<line x1="2290.0" y1="150.0" x2="1220.0" y2="150.0" stroke="#183666" stroke-width="2" stroke-linecap="square"/>
+<line x1="2298.0" y1="159.0" x2="2298.0" y2="141.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="2310.0" y1="159.0" x2="2310.0" y2="141.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1204.0" y1="150.0" x2="1220.0" y2="141.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1204.0" y1="150.0" x2="1220.0" y2="159.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1204.0" y1="150.0" x2="1220.0" y2="150.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<ellipse cx="1196.0" cy="150.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#183666" stroke-width="3"/>
+</g>
+<g class="g-edge" data-src="programs" data-dst="faculty_program_assignments">
+<line x1="885.0" y1="453.0" x2="885.0" y2="744.0" stroke="#183666" stroke-width="2" stroke-linecap="square"/>
+<line x1="876.0" y1="461.0" x2="894.0" y2="461.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="876.0" y1="473.0" x2="894.0" y2="473.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="885.0" y1="728.0" x2="894.0" y2="744.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="885.0" y1="728.0" x2="876.0" y2="744.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="885.0" y1="728.0" x2="885.0" y2="744.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<ellipse cx="885.0" cy="720.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#183666" stroke-width="3"/>
+</g>
+<g class="g-edge" data-src="faculty_members" data-dst="faculty_program_assignments">
+<line x1="550.0" y1="799.0" x2="640.0" y2="799.0" stroke="#183666" stroke-width="2" stroke-linecap="square"/>
+<line x1="558.0" y1="808.0" x2="558.0" y2="790.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="570.0" y1="808.0" x2="570.0" y2="790.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="624.0" y1="799.0" x2="640.0" y2="790.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="624.0" y1="799.0" x2="640.0" y2="808.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="624.0" y1="799.0" x2="640.0" y2="799.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<ellipse cx="616.0" cy="799.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#183666" stroke-width="3"/>
+</g>
+<g class="g-edge" data-src="system_types" data-dst="subsystem_migrations">
+<line x1="2045.0" y1="481.0" x2="2045.0" y2="744.0" stroke="#183666" stroke-width="2" stroke-linecap="square"/>
+<line x1="2036.0" y1="489.0" x2="2054.0" y2="489.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="2036.0" y1="501.0" x2="2054.0" y2="501.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="2045.0" y1="728.0" x2="2054.0" y2="744.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="2045.0" y1="728.0" x2="2036.0" y2="744.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="2045.0" y1="728.0" x2="2045.0" y2="744.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<ellipse cx="2045.0" cy="720.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#183666" stroke-width="3"/>
+</g>
+<g class="g-edge" data-src="system_types" data-dst="subsystem_api_keys">
+<line x1="1800.0" y1="215.0" x2="1768.0" y2="215.0" stroke="#183666" stroke-width="2" stroke-linecap="square"/>
+<line x1="1768.0" y1="215.0" x2="1768.0" y2="799.0" stroke="#183666" stroke-width="2" stroke-linecap="square"/>
+<line x1="1768.0" y1="799.0" x2="1710.0" y2="799.0" stroke="#183666" stroke-width="2" stroke-linecap="square"/>
+<line x1="1792.0" y1="206.0" x2="1792.0" y2="224.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1780.0" y1="206.0" x2="1780.0" y2="224.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1726.0" y1="799.0" x2="1710.0" y2="808.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1726.0" y1="799.0" x2="1710.0" y2="790.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1726.0" y1="799.0" x2="1710.0" y2="799.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<ellipse cx="1734.0" cy="799.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#183666" stroke-width="3"/>
+</g>
+<g class="g-node" data-node="schools" data-kind="table" data-label="schools">
+<rect x="60.0" y="95.0" width="490.0" height="554.0" fill="#ffffff" stroke="#183666" stroke-width="2"/>
+<rect x="60.0" y="95.0" width="490.0" height="40.0" fill="#2e63a8" stroke="none" stroke-width="0"/>
+<text x="264.5" y="122.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#ffffff">schools</text>
+<rect x="62.0" y="139.0" width="486.0" height="28.0" fill="#e2ecfa" stroke="none" stroke-width="0"/>
+<text x="68.0" y="158.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666">PK</text>
+<text x="136.0" y="159.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">id</text>
+<text x="433.0" y="158.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(36)</text>
+<text x="68.0" y="186.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="136.0" y="187.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">short_code</text>
+<text x="424.0" y="186.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(120)</text>
+<text x="68.0" y="214.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="136.0" y="215.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">name</text>
+<text x="424.0" y="214.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(120)</text>
+<text x="68.0" y="242.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="136.0" y="243.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">full_name</text>
+<text x="424.0" y="242.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(120)</text>
+<text x="68.0" y="270.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="136.0" y="271.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">banner_title</text>
+<text x="424.0" y="270.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(120)</text>
+<text x="68.0" y="298.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="136.0" y="299.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">color</text>
+<text x="424.0" y="298.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(120)</text>
+<text x="68.0" y="326.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="136.0" y="327.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">badge_border</text>
+<text x="424.0" y="326.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(120)</text>
+<text x="68.0" y="354.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="136.0" y="355.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">badge_bg</text>
+<text x="424.0" y="354.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(120)</text>
+<text x="68.0" y="382.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="136.0" y="383.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">banner_grad</text>
+<text x="424.0" y="382.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(120)</text>
+<rect x="62.0" y="391.0" width="486.0" height="28.0" fill="#fff7e0" stroke="none" stroke-width="0"/>
+<text x="68.0" y="410.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666">FK</text>
+<text x="136.0" y="411.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">executive_director_user_id</text>
+<text x="433.0" y="410.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(36)</text>
+<text x="68.0" y="438.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="136.0" y="439.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">is_archived</text>
+<text x="460.0" y="438.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">TINYINT(1)</text>
+<text x="68.0" y="466.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="136.0" y="467.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">banner_image</text>
+<text x="424.0" y="466.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(120)</text>
+<text x="68.0" y="494.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="136.0" y="495.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">logo_image</text>
+<text x="424.0" y="494.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(120)</text>
+<text x="68.0" y="522.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="136.0" y="523.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">sort_order</text>
+<text x="516.0" y="522.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">INT</text>
+<text x="68.0" y="550.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="136.0" y="551.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">updated_at</text>
+<text x="460.0" y="550.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">DATETIME</text>
+<text x="68.0" y="578.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="136.0" y="579.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">banner_style</text>
+<text x="424.0" y="578.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(120)</text>
+<text x="68.0" y="606.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="136.0" y="607.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">secondary_color</text>
+<text x="424.0" y="606.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(120)</text>
+<text x="68.0" y="634.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="136.0" y="635.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">tertiary_color</text>
+<text x="424.0" y="634.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(120)</text>
+</g>
+<g class="g-node" data-node="programs" data-kind="table" data-label="programs">
+<rect x="640.0" y="95.0" width="490.0" height="358.0" fill="#ffffff" stroke="#183666" stroke-width="2"/>
+<rect x="640.0" y="95.0" width="490.0" height="40.0" fill="#2e63a8" stroke="none" stroke-width="0"/>
+<text x="836.0" y="118.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#ffffff">programs</text>
+<rect x="642.0" y="139.0" width="486.0" height="28.0" fill="#e2ecfa" stroke="none" stroke-width="0"/>
+<text x="648.0" y="158.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666">PK</text>
+<text x="716.0" y="159.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">code</text>
+<text x="1013.0" y="158.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(36)</text>
+<rect x="642.0" y="167.0" width="486.0" height="28.0" fill="#fff7e0" stroke="none" stroke-width="0"/>
+<text x="648.0" y="186.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666">FK</text>
+<text x="716.0" y="187.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">school_id</text>
+<text x="1013.0" y="186.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(36)</text>
+<text x="648.0" y="214.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="716.0" y="215.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">slug</text>
+<text x="1004.0" y="214.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(120)</text>
+<text x="648.0" y="242.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="716.0" y="243.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">name</text>
+<text x="1004.0" y="242.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(120)</text>
+<rect x="642.0" y="251.0" width="486.0" height="28.0" fill="#fff7e0" stroke="none" stroke-width="0"/>
+<text x="648.0" y="270.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666">FK</text>
+<text x="716.0" y="271.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">program_director_user_id</text>
+<text x="1013.0" y="270.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(36)</text>
+<text x="648.0" y="298.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="716.0" y="299.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">is_archived</text>
+<text x="1040.0" y="298.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">TINYINT(1)</text>
+<text x="648.0" y="326.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="716.0" y="327.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">sort_order</text>
+<text x="1096.0" y="326.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">INT</text>
+<text x="648.0" y="354.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="716.0" y="355.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">color</text>
+<text x="1004.0" y="354.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(120)</text>
+<text x="648.0" y="382.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="716.0" y="383.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">secondary_color</text>
+<text x="1004.0" y="382.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(120)</text>
+<text x="648.0" y="410.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="716.0" y="411.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">tertiary_color</text>
+<text x="1004.0" y="410.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(120)</text>
+<text x="648.0" y="438.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="716.0" y="439.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">banner_style</text>
+<text x="1004.0" y="438.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(120)</text>
+</g>
+<g class="g-node" data-node="program_system_types" data-kind="table" data-label="program_system_types">
+<rect x="1220.0" y="95.0" width="490.0" height="190.0" fill="#ffffff" stroke="#183666" stroke-width="2"/>
+<rect x="1220.0" y="95.0" width="490.0" height="40.0" fill="#2e63a8" stroke="none" stroke-width="0"/>
+<text x="1345.0" y="120.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#ffffff">program_system_types</text>
+<rect x="1222.0" y="139.0" width="486.0" height="28.0" fill="#e0f0e8" stroke="none" stroke-width="0"/>
+<text x="1228.0" y="158.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666">PK, FK</text>
+<text x="1296.0" y="159.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">program_code</text>
+<text x="1593.0" y="158.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(36)</text>
+<rect x="1222.0" y="167.0" width="486.0" height="28.0" fill="#e0f0e8" stroke="none" stroke-width="0"/>
+<text x="1228.0" y="186.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666">PK, FK</text>
+<text x="1296.0" y="187.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">system_type_id</text>
+<text x="1593.0" y="186.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(36)</text>
+<text x="1228.0" y="214.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="1296.0" y="215.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">is_enabled</text>
+<text x="1620.0" y="214.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">TINYINT(1)</text>
+<text x="1228.0" y="242.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="1296.0" y="243.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">status</text>
+<text x="1584.0" y="242.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(120)</text>
+<text x="1228.0" y="270.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="1296.0" y="271.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">updated_at</text>
+<text x="1620.0" y="270.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">DATETIME</text>
+</g>
+<g class="g-node" data-node="system_types" data-kind="table" data-label="system_types">
+<rect x="1800.0" y="95.0" width="490.0" height="386.0" fill="#ffffff" stroke="#183666" stroke-width="2"/>
+<rect x="1800.0" y="95.0" width="490.0" height="40.0" fill="#2e63a8" stroke="none" stroke-width="0"/>
+<text x="1974.0" y="120.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#ffffff">system_types</text>
+<rect x="1802.0" y="139.0" width="486.0" height="28.0" fill="#e2ecfa" stroke="none" stroke-width="0"/>
+<text x="1808.0" y="158.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666">PK</text>
+<text x="1876.0" y="159.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">id</text>
+<text x="2173.0" y="158.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(36)</text>
+<text x="1808.0" y="186.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="1876.0" y="187.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">code</text>
+<text x="2173.0" y="186.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(36)</text>
+<text x="1808.0" y="214.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="1876.0" y="215.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">name</text>
+<text x="2164.0" y="214.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(120)</text>
+<text x="1808.0" y="242.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="1876.0" y="243.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">description</text>
+<text x="2240.0" y="242.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">TEXT</text>
+<text x="1808.0" y="270.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="1876.0" y="271.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">route_view</text>
+<text x="2164.0" y="270.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(120)</text>
+<text x="1808.0" y="298.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="1876.0" y="299.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">sort_order</text>
+<text x="2256.0" y="298.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">INT</text>
+<text x="1808.0" y="326.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="1876.0" y="327.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">table_prefix</text>
+<text x="2173.0" y="326.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(20)</text>
+<text x="1808.0" y="354.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="1876.0" y="355.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">base_url</text>
+<text x="2164.0" y="354.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(120)</text>
+<text x="1808.0" y="382.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="1876.0" y="383.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">launch_mode</text>
+<text x="2173.0" y="382.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(20)</text>
+<text x="1808.0" y="410.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="1876.0" y="411.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">health_url</text>
+<text x="2164.0" y="410.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(120)</text>
+<text x="1808.0" y="438.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="1876.0" y="439.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">api_version</text>
+<text x="2164.0" y="438.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(120)</text>
+<text x="1808.0" y="466.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="1876.0" y="467.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">updated_at</text>
+<text x="2200.0" y="466.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">DATETIME</text>
+</g>
+<g class="g-node" data-node="faculty_members" data-kind="table" data-label="faculty_members">
+<rect x="60.0" y="744.0" width="490.0" height="190.0" fill="#ffffff" stroke="#183666" stroke-width="2"/>
+<rect x="60.0" y="744.0" width="490.0" height="40.0" fill="#6d28d9" stroke="none" stroke-width="0"/>
+<text x="217.0" y="769.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#ffffff">faculty_members</text>
+<rect x="62.0" y="788.0" width="486.0" height="28.0" fill="#e2ecfa" stroke="none" stroke-width="0"/>
+<text x="68.0" y="807.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666">PK</text>
+<text x="136.0" y="808.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">id</text>
+<text x="433.0" y="807.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(36)</text>
+<rect x="62.0" y="816.0" width="486.0" height="28.0" fill="#fff7e0" stroke="none" stroke-width="0"/>
+<text x="68.0" y="835.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666">FK</text>
+<text x="136.0" y="836.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">user_id</text>
+<text x="433.0" y="835.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(36)</text>
+<text x="68.0" y="863.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="136.0" y="864.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">rank_title</text>
+<text x="424.0" y="863.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(120)</text>
+<text x="68.0" y="891.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="136.0" y="892.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">cluster</text>
+<text x="424.0" y="891.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(120)</text>
+<text x="68.0" y="919.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="136.0" y="920.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">status</text>
+<text x="424.0" y="919.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(120)</text>
+</g>
+<g class="g-node" data-node="faculty_program_assignments" data-kind="table" data-label="faculty_program_assignments">
+<rect x="640.0" y="744.0" width="490.0" height="246.0" fill="#ffffff" stroke="#183666" stroke-width="2"/>
+<rect x="640.0" y="744.0" width="490.0" height="40.0" fill="#6d28d9" stroke="none" stroke-width="0"/>
+<text x="730.0" y="769.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#ffffff">faculty_program_assignments</text>
+<rect x="642.0" y="788.0" width="486.0" height="28.0" fill="#e2ecfa" stroke="none" stroke-width="0"/>
+<text x="648.0" y="807.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666">PK</text>
+<text x="716.0" y="808.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">id</text>
+<text x="1096.0" y="807.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">INT</text>
+<rect x="642.0" y="816.0" width="486.0" height="28.0" fill="#fff7e0" stroke="none" stroke-width="0"/>
+<text x="648.0" y="835.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666">FK</text>
+<text x="716.0" y="836.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">faculty_id</text>
+<text x="1013.0" y="835.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(36)</text>
+<rect x="642.0" y="844.0" width="486.0" height="28.0" fill="#fff7e0" stroke="none" stroke-width="0"/>
+<text x="648.0" y="863.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666">FK</text>
+<text x="716.0" y="864.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">program_code</text>
+<text x="1013.0" y="863.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(36)</text>
+<rect x="642.0" y="872.0" width="486.0" height="28.0" fill="#fff7e0" stroke="none" stroke-width="0"/>
+<text x="648.0" y="891.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666">FK</text>
+<text x="716.0" y="892.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">school_id</text>
+<text x="1013.0" y="891.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(36)</text>
+<text x="648.0" y="919.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="716.0" y="920.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">is_primary</text>
+<text x="1040.0" y="919.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">TINYINT(1)</text>
+<rect x="642.0" y="928.0" width="486.0" height="28.0" fill="#fff7e0" stroke="none" stroke-width="0"/>
+<text x="648.0" y="947.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666">FK</text>
+<text x="716.0" y="948.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">assigned_by_user_id</text>
+<text x="1004.0" y="947.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(120)</text>
+<text x="648.0" y="975.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="716.0" y="976.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">assigned_at</text>
+<text x="1040.0" y="975.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">DATETIME</text>
+</g>
+<g class="g-node" data-node="subsystem_api_keys" data-kind="table" data-label="subsystem_api_keys">
+<rect x="1220.0" y="744.0" width="490.0" height="358.0" fill="#ffffff" stroke="#183666" stroke-width="2"/>
+<rect x="1220.0" y="744.0" width="490.0" height="40.0" fill="#2e63a8" stroke="none" stroke-width="0"/>
+<text x="1357.5" y="769.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#ffffff">subsystem_api_keys</text>
+<rect x="1222.0" y="788.0" width="486.0" height="28.0" fill="#e2ecfa" stroke="none" stroke-width="0"/>
+<text x="1228.0" y="807.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666">PK</text>
+<text x="1296.0" y="808.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">id</text>
+<text x="1593.0" y="807.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(36)</text>
+<rect x="1222.0" y="816.0" width="486.0" height="28.0" fill="#fff7e0" stroke="none" stroke-width="0"/>
+<text x="1228.0" y="835.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666">FK</text>
+<text x="1296.0" y="836.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">system_type_id</text>
+<text x="1593.0" y="835.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(36)</text>
+<text x="1228.0" y="863.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="1296.0" y="864.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">key_name</text>
+<text x="1584.0" y="863.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(120)</text>
+<text x="1228.0" y="891.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="1296.0" y="892.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">key_prefix</text>
+<text x="1584.0" y="891.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(120)</text>
+<text x="1228.0" y="919.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="1296.0" y="920.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">key_hash</text>
+<text x="1627.0" y="919.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">CHAR(64)</text>
+<text x="1228.0" y="947.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="1296.0" y="948.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">scopes</text>
+<text x="1584.0" y="947.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(100)</text>
+<text x="1228.0" y="975.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="1296.0" y="976.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">is_active</text>
+<text x="1620.0" y="975.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">TINYINT(1)</text>
+<rect x="1222.0" y="984.0" width="486.0" height="28.0" fill="#fff7e0" stroke="none" stroke-width="0"/>
+<text x="1228.0" y="1003.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666">FK</text>
+<text x="1296.0" y="1004.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">created_by_user_id</text>
+<text x="1584.0" y="1003.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(120)</text>
+<text x="1228.0" y="1031.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="1296.0" y="1032.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">created_at</text>
+<text x="1620.0" y="1031.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">DATETIME</text>
+<text x="1228.0" y="1059.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="1296.0" y="1060.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">last_used_at</text>
+<text x="1620.0" y="1059.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">DATETIME</text>
+<text x="1228.0" y="1087.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="1296.0" y="1088.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">expires_at</text>
+<text x="1620.0" y="1087.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">DATETIME</text>
+</g>
+<g class="g-node" data-node="subsystem_migrations" data-kind="table" data-label="subsystem_migrations">
+<rect x="1800.0" y="744.0" width="490.0" height="190.0" fill="#ffffff" stroke="#183666" stroke-width="2"/>
+<rect x="1800.0" y="744.0" width="490.0" height="40.0" fill="#2e63a8" stroke="none" stroke-width="0"/>
+<text x="1928.5" y="769.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#ffffff">subsystem_migrations</text>
+<rect x="1802.0" y="788.0" width="486.0" height="28.0" fill="#e2ecfa" stroke="none" stroke-width="0"/>
+<text x="1808.0" y="807.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666">PK</text>
+<text x="1876.0" y="808.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">id</text>
+<text x="2256.0" y="807.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">INT</text>
+<rect x="1802.0" y="816.0" width="486.0" height="28.0" fill="#fff7e0" stroke="none" stroke-width="0"/>
+<text x="1808.0" y="835.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666">FK</text>
+<text x="1876.0" y="836.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">system_type_id</text>
+<text x="2173.0" y="835.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(36)</text>
+<text x="1808.0" y="863.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="1876.0" y="864.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">migration_name</text>
+<text x="2164.0" y="863.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">VARCHAR(120)</text>
+<text x="1808.0" y="891.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="1876.0" y="892.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">checksum</text>
+<text x="2207.0" y="891.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">CHAR(64)</text>
+<text x="1808.0" y="919.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666"></text>
+<text x="1876.0" y="920.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#141414">applied_at</text>
+<text x="2200.0" y="919.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5a5f69">DATETIME</text>
+</g>
+<text x="40.0" y="1168.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#5a5f69">Crow&#x27;s Foot (IE): || = exactly one (1..1)  |o = zero or one (0..1)  |{ = one or many (1..N)  o{ = zero or many (0..N).</text>
+</svg>

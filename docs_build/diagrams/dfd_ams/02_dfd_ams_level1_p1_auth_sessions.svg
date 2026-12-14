@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2850 2158" width="2850" height="2158">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="944.0" y="42.0" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="bold" fill="#183666">AMS Level 1 DFD - Process 1.0: Authenticate and Manage Sessions</text>
+<rect x="30.0" y="95.0" width="2790.0" height="706.0" rx="14" ry="14" fill="#f9fafd" stroke="#d7deeb" stroke-width="2"/>
+<g class="g-edge" data-flow="A1.1" data-src="ADM" data-dst="P1_1">
+<line x1="387.0" y1="170.8" x2="1174.0" y2="170.8" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1174.0" y1="170.8" x2="1174.0" y2="392.6" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1174.0" y1="392.6" x2="1218.0" y2="392.6" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1218.0,392.6 1204.1,398.1 1204.1,387.0" fill="#183666" stroke="none"/>
+<rect x="681.5" y="160.3" width="198.0" height="21.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="687.5" y="177.3" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A1.1 Admin credentials</text>
+</g>
+<g class="g-edge" data-flow="A1.2" data-src="EXD" data-dst="P1_1">
+<line x1="387.0" y1="310.4" x2="1156.0" y2="310.4" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1156.0" y1="310.4" x2="1156.0" y2="420.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1156.0" y1="420.5" x2="1218.0" y2="420.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1218.0,420.5 1204.1,426.0 1204.1,414.9" fill="#183666" stroke="none"/>
+<rect x="681.0" y="299.9" width="181.0" height="21.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="687.0" y="316.9" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A1.2 ExD credentials</text>
+</g>
+<g class="g-edge" data-flow="A1.3" data-src="PD" data-dst="P1_1">
+<line x1="387.0" y1="450.0" x2="1138.0" y2="450.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1138.0" y1="450.0" x2="1138.0" y2="448.4" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1138.0" y1="448.4" x2="1218.0" y2="448.4" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1218.0,448.4 1204.1,454.0 1204.1,442.8" fill="#183666" stroke="none"/>
+<rect x="676.5" y="439.5" width="172.0" height="21.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="682.5" y="456.5" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A1.3 PD credentials</text>
+</g>
+<g class="g-edge" data-flow="A1.4" data-src="FAC" data-dst="P1_1">
+<line x1="387.0" y1="589.6" x2="1120.0" y2="589.6" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1120.0" y1="589.6" x2="1120.0" y2="476.3" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1120.0" y1="476.3" x2="1218.0" y2="476.3" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1218.0,476.3 1204.1,481.9 1204.1,470.8" fill="#183666" stroke="none"/>
+<rect x="651.0" y="577.1" width="205.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="657.0" y="594.1" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A1.4 Faculty credentials</text>
+</g>
+<g class="g-edge" data-flow="A1.5" data-src="STU" data-dst="P1_1">
+<line x1="387.0" y1="729.2" x2="1102.0" y2="729.2" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1102.0" y1="729.2" x2="1102.0" y2="504.2" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1102.0" y1="504.2" x2="1218.0" y2="504.2" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1218.0,504.2 1204.1,509.8 1204.1,498.7" fill="#183666" stroke="none"/>
+<rect x="640.0" y="718.7" width="209.0" height="21.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="646.0" y="735.7" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A1.5 Student credentials</text>
+</g>
+<g class="g-edge" data-flow="A1.6" data-src="D04" data-dst="P1_1">
+<line x1="2203.0" y1="450.0" x2="1676.0" y2="450.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1676.0" y1="450.0" x2="1676.0" y2="448.4" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1676.0" y1="448.4" x2="1632.0" y2="448.4" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1632.0,448.4 1645.9,442.8 1645.9,454.0" fill="#183666" stroke="none"/>
+<rect x="1829.5" y="439.5" width="220.0" height="21.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1835.5" y="456.5" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A1.6 Account hash record</text>
+</g>
+<g class="g-node" data-node="P1_1" data-kind="process" data-label="1.1 Verify User Credentials">
+<rect x="1220.0" y="360.5" width="410.0" height="175.0" rx="20" ry="20" fill="#cfd4ec" stroke="#1e2438" stroke-width="3"/>
+<line x1="1220.0" y1="402.5" x2="1630.0" y2="402.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="1410.0" y="389.5" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#141414">1.1</text>
+<text x="1314.0" y="474.5" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#141414">Verify User Credentials</text>
+</g>
+<g class="g-node" data-node="ADM" data-kind="entity" data-label="System Administrator">
+<rect x="83.0" y="104.8" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
+<rect x="95.0" y="116.8" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
+<line x1="371.0" y1="116.8" x2="371.0" y2="224.8" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="195.0" y="163.8" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">System</text>
+<text x="163.0" y="188.8" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Administrator</text>
+</g>
+<g class="g-node" data-node="EXD" data-kind="entity" data-label="Executive Director">
+<rect x="83.0" y="244.4" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
+<rect x="95.0" y="256.4" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
+<line x1="371.0" y1="256.4" x2="371.0" y2="364.4" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="183.0" y="307.4" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Executive</text>
+<text x="192.0" y="328.4" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Director</text>
+</g>
+<g class="g-node" data-node="PD" data-kind="entity" data-label="Program Director">
+<rect x="83.0" y="384.0" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
+<rect x="95.0" y="396.0" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
+<line x1="371.0" y1="396.0" x2="371.0" y2="504.0" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="145.5" y="455.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Program Director</text>
+</g>
+<g class="g-node" data-node="FAC" data-kind="entity" data-label="Faculty Member">
+<rect x="83.0" y="523.6" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
+<rect x="95.0" y="535.6" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
+<line x1="371.0" y1="535.6" x2="371.0" y2="643.6" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="151.0" y="595.1" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Faculty Member</text>
+</g>
+<g class="g-node" data-node="STU" data-kind="entity" data-label="Student Viewer">
+<rect x="83.0" y="663.2" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
+<rect x="95.0" y="675.2" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
+<line x1="371.0" y1="675.2" x2="371.0" y2="783.2" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="156.0" y="736.7" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Student Viewer</text>
+</g>
+<g class="g-node" data-node="D04" data-kind="store" data-label="D04 users">
+<rect x="2207.0" y="390.0" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,388.0 2205.0,388.0 2205.0,512.0 2755.0,512.0" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2287.0" y1="388.0" x2="2287.0" y2="512.0" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2226.5" y="457.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D04</text>
+<text x="2495.0" y="455.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">users</text>
+</g>
+<rect x="30.0" y="819.0" width="2790.0" height="482.0" rx="14" ry="14" fill="#ffffff" stroke="#d7deeb" stroke-width="2"/>
+<g class="g-edge" data-flow="A1.8" data-src="D01" data-dst="P1_2">
+<line x1="2203.0" y1="904.0" x2="1676.0" y2="904.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1676.0" y1="904.0" x2="1676.0" y2="1028.8" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1676.0" y1="1028.8" x2="1632.0" y2="1028.8" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1632.0,1028.8 1645.9,1023.2 1645.9,1034.4" fill="#183666" stroke="none"/>
+<rect x="1824.0" y="893.5" width="231.0" height="21.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1830.0" y="910.5" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A1.8 Role clearance record</text>
+</g>
+<g class="g-edge" data-flow="A1.9" data-src="D03" data-dst="P1_2">
+<line x1="2203.0" y1="1062.0" x2="1694.0" y2="1062.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1694.0" y1="1062.0" x2="1694.0" y2="1060.4" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1694.0" y1="1060.4" x2="1632.0" y2="1060.4" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1632.0,1060.4 1645.9,1054.8 1645.9,1066.0" fill="#183666" stroke="none"/>
+<rect x="1836.0" y="1049.5" width="225.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1842.0" y="1066.5" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A1.9 Role permission links</text>
+</g>
+<g class="g-edge" data-flow="A1.10" data-src="D02" data-dst="P1_2">
+<line x1="2203.0" y1="1220.0" x2="1712.0" y2="1220.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1712.0" y1="1220.0" x2="1712.0" y2="1092.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1712.0" y1="1092.0" x2="1632.0" y2="1092.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1632.0,1092.0 1645.9,1086.4 1645.9,1097.6" fill="#183666" stroke="none"/>
+<rect x="1837.5" y="1209.5" width="240.0" height="21.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1843.5" y="1226.5" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A1.10 Permission definitions</text>
+</g>
+<g class="g-node" data-node="P1_2" data-kind="process" data-label="1.2 Resolve Cumulative RBAC">
+<rect x="1220.0" y="972.5" width="410.0" height="175.0" rx="20" ry="20" fill="#cfd4ec" stroke="#1e2438" stroke-width="3"/>
+<line x1="1220.0" y1="1014.5" x2="1630.0" y2="1014.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="1410.0" y="1001.5" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#141414">1.2</text>
+<text x="1299.0" y="1088.5" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#141414">Resolve Cumulative RBAC</text>
+</g>
+<g class="g-node" data-node="D01" data-kind="store" data-label="D01 roles">
+<rect x="2207.0" y="844.0" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,842.0 2205.0,842.0 2205.0,966.0 2755.0,966.0" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2287.0" y1="842.0" x2="2287.0" y2="966.0" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2226.5" y="911.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D01</text>
+<text x="2498.0" y="911.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">roles</text>
+</g>
+<g class="g-node" data-node="D03" data-kind="store" data-label="D03 role_permissions">
+<rect x="2207.0" y="1002.0" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,1000.0 2205.0,1000.0 2205.0,1124.0 2755.0,1124.0" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2287.0" y1="1000.0" x2="2287.0" y2="1124.0" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2226.5" y="1069.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D03</text>
+<text x="2441.0" y="1067.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">role_permissions</text>
+</g>
+<g class="g-node" data-node="D02" data-kind="store" data-label="D02 permissions">
+<rect x="2207.0" y="1160.0" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,1158.0 2205.0,1158.0 2205.0,1282.0 2755.0,1282.0" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2287.0" y1="1158.0" x2="2287.0" y2="1282.0" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2226.5" y="1227.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D02</text>
+<text x="2464.0" y="1225.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">permissions</text>
+</g>
+<rect x="30.0" y="1319.0" width="2790.0" height="706.0" rx="14" ry="14" fill="#f9fafd" stroke="#d7deeb" stroke-width="2"/>
+<g class="g-edge" data-flow="A1.12" data-src="P1_3" data-dst="D05">
+<line x1="1632.0" y1="1637.5" x2="1676.0" y2="1637.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1676.0" y1="1637.5" x2="1676.0" y2="1499.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1676.0" y1="1499.5" x2="2203.0" y2="1499.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="2203.0,1499.5 2189.1,1505.1 2189.1,1493.9" fill="#183666" stroke="none"/>
+<rect x="1819.0" y="1489.0" width="241.0" height="21.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1825.0" y="1506.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A1.12 Bearer session record</text>
+</g>
+<g class="g-edge" data-flow="A1.13" data-src="P1_3" data-dst="ADM">
+<line x1="1218.0" y1="1616.6" x2="1174.0" y2="1616.6" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1174.0" y1="1616.6" x2="1174.0" y2="1394.8" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1174.0" y1="1394.8" x2="387.0" y2="1394.8" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="387.0,1394.8 400.9,1389.2 400.9,1400.4" fill="#183666" stroke="none"/>
+<rect x="665.0" y="1384.3" width="231.0" height="21.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="671.0" y="1401.3" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A1.13 Admin session token</text>
+</g>
+<g class="g-edge" data-flow="A1.14" data-src="P1_3" data-dst="EXD">
+<line x1="1218.0" y1="1644.5" x2="1156.0" y2="1644.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1156.0" y1="1644.5" x2="1156.0" y2="1534.4" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1156.0" y1="1534.4" x2="387.0" y2="1534.4" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="387.0,1534.4 400.9,1528.8 400.9,1540.0" fill="#183666" stroke="none"/>
+<rect x="664.5" y="1523.9" width="214.0" height="21.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="670.5" y="1540.9" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A1.14 ExD session token</text>
+</g>
+<g class="g-edge" data-flow="A1.15" data-src="P1_3" data-dst="PD">
+<line x1="1218.0" y1="1672.4" x2="1138.0" y2="1672.4" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1138.0" y1="1672.4" x2="1138.0" y2="1674.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1138.0" y1="1674.0" x2="387.0" y2="1674.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="387.0,1674.0 400.9,1668.4 400.9,1679.6" fill="#183666" stroke="none"/>
+<rect x="660.0" y="1663.5" width="205.0" height="21.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="666.0" y="1680.5" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A1.15 PD session token</text>
+</g>
+<g class="g-edge" data-flow="A1.16" data-src="P1_3" data-dst="FAC">
+<line x1="1218.0" y1="1700.3" x2="1120.0" y2="1700.3" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1120.0" y1="1700.3" x2="1120.0" y2="1813.6" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1120.0" y1="1813.6" x2="387.0" y2="1813.6" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="387.0,1813.6 400.9,1808.0 400.9,1819.2" fill="#183666" stroke="none"/>
+<rect x="634.5" y="1801.1" width="238.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="640.5" y="1818.1" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A1.16 Faculty session token</text>
+</g>
+<g class="g-edge" data-flow="A1.17" data-src="P1_3" data-dst="STU">
+<line x1="1218.0" y1="1728.2" x2="1102.0" y2="1728.2" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1102.0" y1="1728.2" x2="1102.0" y2="1953.2" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1102.0" y1="1953.2" x2="387.0" y2="1953.2" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="387.0,1953.2 400.9,1947.6 400.9,1958.8" fill="#183666" stroke="none"/>
+<rect x="623.5" y="1942.7" width="242.0" height="21.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="629.5" y="1959.7" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A1.17 Student session token</text>
+</g>
+<g class="g-edge" data-flow="A1.18" data-src="P1_3" data-dst="D14">
+<line x1="1632.0" y1="1707.3" x2="1647.5" y2="1707.3" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1663.0" y1="1707.3" x2="1678.5" y2="1707.3" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1694.0" y1="1707.3" x2="1694.0" y2="1721.4" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1694.0" y1="1735.5" x2="1694.0" y2="1749.7" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1694.0" y1="1763.8" x2="1694.0" y2="1777.9" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1694.0" y1="1792.0" x2="1694.0" y2="1806.1" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1694.0" y1="1820.3" x2="1694.0" y2="1834.4" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1694.0" y1="1848.5" x2="1708.1" y2="1848.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1722.3" y1="1848.5" x2="1736.4" y2="1848.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1750.6" y1="1848.5" x2="1764.7" y2="1848.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1778.8" y1="1848.5" x2="1793.0" y2="1848.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1807.1" y1="1848.5" x2="1821.2" y2="1848.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1835.4" y1="1848.5" x2="1849.5" y2="1848.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1863.7" y1="1848.5" x2="1877.8" y2="1848.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1891.9" y1="1848.5" x2="1906.1" y2="1848.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1920.2" y1="1848.5" x2="1934.4" y2="1848.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1948.5" y1="1848.5" x2="1962.6" y2="1848.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="1976.8" y1="1848.5" x2="1990.9" y2="1848.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2005.1" y1="1848.5" x2="2019.2" y2="1848.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2033.3" y1="1848.5" x2="2047.5" y2="1848.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2061.6" y1="1848.5" x2="2075.8" y2="1848.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2089.9" y1="1848.5" x2="2104.0" y2="1848.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2118.2" y1="1848.5" x2="2132.3" y2="1848.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2146.4" y1="1848.5" x2="2160.6" y2="1848.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<line x1="2174.7" y1="1848.5" x2="2188.9" y2="1848.5" stroke="#6e7682" stroke-width="3" stroke-linecap="square"/>
+<polygon points="2203.0,1848.5 2189.1,1854.1 2189.1,1842.9" fill="#6e7682" stroke="none"/>
+<rect x="1837.5" y="1838.0" width="222.0" height="21.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1843.5" y="1855.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#6e7682">A1.18 Session audit event</text>
+</g>
+<g class="g-node" data-node="P1_3" data-kind="process" data-label="1.3 Issue and Revoke Bearer Sessions">
+<rect x="1220.0" y="1584.5" width="410.0" height="175.0" rx="20" ry="20" fill="#cfd4ec" stroke="#1e2438" stroke-width="3"/>
+<line x1="1220.0" y1="1626.5" x2="1630.0" y2="1626.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="1410.0" y="1613.5" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#141414">1.3</text>
+<text x="1306.0" y="1690.0" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#141414">Issue and Revoke Bearer</text>
+<text x="1381.5" y="1711.0" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#141414">Sessions</text>
+</g>
+<g class="g-node" data-node="ADM" data-kind="entity" data-label="System Administrator">
+<rect x="83.0" y="1328.8" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
+<rect x="95.0" y="1340.8" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
+<line x1="371.0" y1="1340.8" x2="371.0" y2="1448.8" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="195.0" y="1387.8" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">System</text>
+<text x="163.0" y="1412.8" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Administrator</text>
+</g>
+<g class="g-node" data-node="EXD" data-kind="entity" data-label="Executive Director">
+<rect x="83.0" y="1468.4" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
+<rect x="95.0" y="1480.4" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
+<line x1="371.0" y1="1480.4" x2="371.0" y2="1588.4" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="183.0" y="1531.4" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Executive</text>
+<text x="192.0" y="1552.4" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Director</text>
+</g>
+<g class="g-node" data-node="PD" data-kind="entity" data-label="Program Director">
+<rect x="83.0" y="1608.0" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
+<rect x="95.0" y="1620.0" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
+<line x1="371.0" y1="1620.0" x2="371.0" y2="1728.0" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="145.5" y="1679.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Program Director</text>
+</g>
+<g class="g-node" data-node="FAC" data-kind="entity" data-label="Faculty Member">
+<rect x="83.0" y="1747.6" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
+<rect x="95.0" y="1759.6" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
+<line x1="371.0" y1="1759.6" x2="371.0" y2="1867.6" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="151.0" y="1819.1" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Faculty Member</text>
+</g>
+<g class="g-node" data-node="STU" data-kind="entity" data-label="Student Viewer">
+<rect x="83.0" y="1887.2" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
+<rect x="95.0" y="1899.2" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
+<line x1="371.0" y1="1899.2" x2="371.0" y2="2007.2" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="156.0" y="1960.7" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Student Viewer</text>
+</g>
+<g class="g-node" data-node="D05" data-kind="store" data-label="D05 user_sessions">
+<rect x="2207.0" y="1439.5" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,1437.5 2205.0,1437.5 2205.0,1561.5 2755.0,1561.5" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2287.0" y1="1437.5" x2="2287.0" y2="1561.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2226.5" y="1507.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D05</text>
+<text x="2453.0" y="1504.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">user_sessions</text>
+</g>
+<g class="g-node" data-node="D14" data-kind="store" data-label="D14 audit_logs">
+<rect x="2207.0" y="1788.5" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,1786.5 2205.0,1786.5 2205.0,1910.5 2755.0,1910.5" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2287.0" y1="1786.5" x2="2287.0" y2="1910.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2226.5" y="1856.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D14</text>
+<text x="2472.5" y="1853.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">audit_logs</text>
+</g>
+<g class="g-edge" data-flow="A1.7" data-src="P1_1" data-dst="P1_2">
+<line x1="1425.0" y1="535.5" x2="1425.0" y2="972.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1425.0,972.5 1419.4,958.6 1430.6,958.6" fill="#183666" stroke="none"/>
+<rect x="1435.0" y="741.5" width="218.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1441.0" y="758.5" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A1.7 Verified user identity</text>
+</g>
+<g class="g-edge" data-flow="A1.11" data-src="P1_2" data-dst="P1_3">
+<line x1="1425.0" y1="1147.5" x2="1425.0" y2="1584.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1425.0,1584.5 1419.4,1570.6 1430.6,1570.6" fill="#183666" stroke="none"/>
+<rect x="1435.0" y="1355.5" width="242.0" height="21.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1441.0" y="1372.5" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">A1.11 Authorized role claims</text>
+</g>
+<text x="40.0" y="2129.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#5a5f69">Gane &amp; Sarson Level 1 Decomposition of Process 1.0 (Orthogonal). Data Stores D01-D46 correspond 1-to-1 to physical SQLite/MySQL/D1 database tables.</text>
+</svg>

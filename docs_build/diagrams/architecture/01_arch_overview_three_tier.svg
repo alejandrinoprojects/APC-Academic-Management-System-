@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2520 1780" width="2520" height="1780">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="370.5" y="43.0" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="bold" fill="#183666">APC Academic Management System (AMS) &amp; Curriculum Management System (CMS) - Three-Tier Architecture</text>
+<rect x="20.0" y="100.0" width="205.0" height="920.0" rx="14" ry="14" fill="#f2f4f8" stroke="#5a5f69" stroke-width="3"/>
+<text x="61.5" y="137.0" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="bold" fill="#183666">Authorized</text>
+<text x="37.5" y="165.0" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="bold" fill="#183666">Users (5 Roles)</text>
+<g class="g-node" data-node="ADM" data-kind="arch" data-label="System Administrator">
+<rect x="38.0" y="205.0" width="170.0" height="125.0" rx="12" ry="12" fill="#ffffff" stroke="#5a5f69" stroke-width="3"/>
+<text x="86.5" y="260.5" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="normal" fill="#141414">System</text>
+<text x="58.0" y="286.5" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="normal" fill="#141414">Administrator</text>
+</g>
+<g class="g-node" data-node="EXD" data-kind="arch" data-label="Executive Director">
+<rect x="38.0" y="360.0" width="170.0" height="125.0" rx="12" ry="12" fill="#ffffff" stroke="#5a5f69" stroke-width="3"/>
+<text x="75.5" y="419.5" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="normal" fill="#141414">Executive</text>
+<text x="84.5" y="441.5" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="normal" fill="#141414">Director</text>
+</g>
+<g class="g-node" data-node="PD" data-kind="arch" data-label="Program Director">
+<rect x="38.0" y="515.0" width="170.0" height="125.0" rx="12" ry="12" fill="#ffffff" stroke="#5a5f69" stroke-width="3"/>
+<text x="81.5" y="570.5" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="normal" fill="#141414">Program</text>
+<text x="84.5" y="596.5" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="normal" fill="#141414">Director</text>
+</g>
+<g class="g-node" data-node="FAC" data-kind="arch" data-label="Faculty Member">
+<rect x="38.0" y="670.0" width="170.0" height="125.0" rx="12" ry="12" fill="#ffffff" stroke="#5a5f69" stroke-width="3"/>
+<text x="88.0" y="725.5" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="normal" fill="#141414">Faculty</text>
+<text x="83.0" y="751.5" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="normal" fill="#141414">Member</text>
+</g>
+<g class="g-node" data-node="STU" data-kind="arch" data-label="Student Viewer">
+<rect x="38.0" y="825.0" width="170.0" height="125.0" rx="12" ry="12" fill="#ffffff" stroke="#5a5f69" stroke-width="3"/>
+<text x="85.5" y="884.5" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="normal" fill="#141414">Student</text>
+<text x="89.0" y="906.5" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="normal" fill="#141414">Viewer</text>
+</g>
+<rect x="290.0" y="90.0" width="1820.0" height="355.0" rx="18" ry="18" fill="#eaf3fd" stroke="#183666" stroke-width="3"/>
+<text x="315.0" y="128.0" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" fill="#183666">TIER 1 - PRESENTATION TIER (Web Browser)</text>
+<g class="g-node" data-node="SPA" data-kind="arch" data-label="React + TypeScript Single-Page Application (Static Assets over HTTPS)">
+<rect x="320.0" y="155.0" width="1760.0" height="78.0" rx="12" ry="12" fill="#ffffff" stroke="#2e63a8" stroke-width="3"/>
+<text x="851.5" y="200.0" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="normal" fill="#141414">React + TypeScript Single-Page Application (Static Assets over HTTPS)</text>
+</g>
+<g class="g-node" data-node="T1_AMS" data-kind="arch" data-label="AMS Unified Shell">
+<rect x="320.0" y="255.0" width="425.0" height="160.0" rx="12" ry="12" fill="#ffffff" stroke="#2e63a8" stroke-width="3"/>
+<text x="439.0" y="298.0" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#183666">AMS Unified Shell</text>
+<text x="424.5" y="351.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">Role-Scoped Navigation,</text>
+<text x="423.0" y="375.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">Schools &amp; Programs Hub</text>
+</g>
+<g class="g-node" data-node="T1_HOST" data-kind="arch" data-label="Subsystem Host">
+<rect x="765.0" y="255.0" width="425.0" height="160.0" rx="12" ry="12" fill="#ffffff" stroke="#2e63a8" stroke-width="3"/>
+<text x="891.5" y="296.0" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#183666">Subsystem Host</text>
+<text x="889.5" y="351.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">Sandboxed Iframe +</text>
+<text x="865.5" y="375.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">postMessage SDK Bridge</text>
+</g>
+<g class="g-node" data-node="T1_CMS_AUTH" data-kind="arch" data-label="CMS Authoring Views">
+<rect x="1210.0" y="255.0" width="425.0" height="160.0" rx="12" ry="12" fill="#ffffff" stroke="#2e63a8" stroke-width="3"/>
+<text x="1309.0" y="296.0" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#183666">CMS Authoring Views</text>
+<text x="1313.0" y="351.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">Curriculum Editions, OBE</text>
+<text x="1302.5" y="375.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">Maps, Courses &amp; Flowchart</text>
+</g>
+<g class="g-node" data-node="T1_CMS_GOV" data-kind="arch" data-label="CMS Governance Views">
+<rect x="1655.0" y="255.0" width="425.0" height="160.0" rx="12" ry="12" fill="#ffffff" stroke="#2e63a8" stroke-width="3"/>
+<text x="1743.0" y="298.0" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#183666">CMS Governance Views</text>
+<text x="1764.5" y="351.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">Delegations, Approvals,</text>
+<text x="1758.0" y="375.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">CHED &amp; Registrar Export</text>
+</g>
+<rect x="290.0" y="535.0" width="1820.0" height="680.0" rx="18" ry="18" fill="#e9f6ec" stroke="#183666" stroke-width="3"/>
+<text x="315.0" y="573.0" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" fill="#183666">TIER 2 - APPLICATION TIER (REST API Server: PHP / Cloudflare Worker)</text>
+<g class="g-node" data-node="ROUTER" data-kind="arch" data-label="Central Request Router &amp; Cumulative RBAC (Validates Session Token, Permissions &amp; Delegation Windows)">
+<rect x="320.0" y="600.0" width="1760.0" height="74.0" rx="12" ry="12" fill="#ffffff" stroke="#328250" stroke-width="3"/>
+<text x="675.5" y="643.0" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="normal" fill="#141414">Central Request Router &amp; Cumulative RBAC (Validates Session Token, Permissions &amp; Delegation Windows)</text>
+</g>
+<rect x="320.0" y="692.0" width="1760.0" height="176.0" rx="12" ry="12" fill="#f4faf5" stroke="#328250" stroke-width="2"/>
+<text x="338.0" y="720.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#328250">AMS Coordinator Services (Schools, Programs &amp; Subsystems)</text>
+<g class="g-node" data-node="AMS_AUTH" data-kind="arch" data-label="Authentication &amp; Session Management">
+<rect x="340.0" y="738.0" width="412.0" height="112.0" rx="12" ry="12" fill="#ffffff" stroke="#328250" stroke-width="3"/>
+<text x="467.0" y="787.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#141414">Authentication &amp;</text>
+<text x="441.5" y="812.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#141414">Session Management</text>
+</g>
+<g class="g-node" data-node="AMS_ORG" data-kind="arch" data-label="Schools, Programs &amp; Faculty Coordinator">
+<rect x="772.0" y="738.0" width="412.0" height="112.0" rx="12" ry="12" fill="#ffffff" stroke="#328250" stroke-width="3"/>
+<text x="877.0" y="787.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#141414">Schools, Programs &amp;</text>
+<text x="883.5" y="812.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#141414">Faculty Coordinator</text>
+</g>
+<g class="g-node" data-node="AMS_SUBS" data-kind="arch" data-label="Subsystem Registry, API Keys &amp; SSO Handoff">
+<rect x="1204.0" y="738.0" width="412.0" height="112.0" rx="12" ry="12" fill="#ffffff" stroke="#328250" stroke-width="3"/>
+<text x="1311.0" y="787.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#141414">Subsystem Registry,</text>
+<text x="1289.5" y="812.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#141414">API Keys &amp; SSO Handoff</text>
+</g>
+<g class="g-node" data-node="AMS_AUDIT" data-kind="arch" data-label="Central Hash-Chained Audit Logging">
+<rect x="1636.0" y="738.0" width="412.0" height="112.0" rx="12" ry="12" fill="#ffffff" stroke="#328250" stroke-width="3"/>
+<text x="1736.0" y="787.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#141414">Central Hash-Chained</text>
+<text x="1775.5" y="812.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#141414">Audit Logging</text>
+</g>
+<rect x="320.0" y="886.0" width="1760.0" height="198.0" rx="12" ry="12" fill="#f4faf5" stroke="#328250" stroke-width="2"/>
+<text x="338.0" y="914.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#328250">CMS Core Services (Curriculum Management)</text>
+<g class="g-node" data-node="CMS_OBE" data-kind="arch" data-label="OBE Hierarchy &amp; Curriculum Maps">
+<rect x="336.0" y="932.0" width="331.0" height="134.0" rx="12" ry="12" fill="#ffffff" stroke="#328250" stroke-width="3"/>
+<text x="428.0" y="992.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">OBE Hierarchy &amp;</text>
+<text x="428.5" y="1016.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">Curriculum Maps</text>
+</g>
+<g class="g-node" data-node="CMS_ED" data-kind="arch" data-label="Curriculum Editions, Courses &amp; Locking">
+<rect x="683.0" y="932.0" width="331.0" height="134.0" rx="12" ry="12" fill="#ffffff" stroke="#328250" stroke-width="3"/>
+<text x="762.5" y="992.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">Curriculum Editions,</text>
+<text x="766.5" y="1016.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">Courses &amp; Locking</text>
+</g>
+<g class="g-node" data-node="CMS_DEL" data-kind="arch" data-label="Delegation &amp; Approval Workflow">
+<rect x="1030.0" y="932.0" width="331.0" height="134.0" rx="12" ry="12" fill="#ffffff" stroke="#328250" stroke-width="3"/>
+<text x="1140.0" y="992.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">Delegation &amp;</text>
+<text x="1114.5" y="1016.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">Approval Workflow</text>
+</g>
+<g class="g-node" data-node="CMS_CHED" data-kind="arch" data-label="CHED Web Scraper &amp; CMO PDF/OCR Parser">
+<rect x="1377.0" y="932.0" width="331.0" height="134.0" rx="12" ry="12" fill="#ffffff" stroke="#328250" stroke-width="3"/>
+<text x="1447.0" y="992.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">CHED Web Scraper &amp;</text>
+<text x="1442.5" y="1016.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">CMO PDF/OCR Parser</text>
+</g>
+<g class="g-node" data-node="CMS_REG" data-kind="arch" data-label="Registrar Sheets &amp; Reports Generator">
+<rect x="1724.0" y="932.0" width="331.0" height="134.0" rx="12" ry="12" fill="#ffffff" stroke="#328250" stroke-width="3"/>
+<text x="1808.5" y="992.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">Registrar Sheets &amp;</text>
+<text x="1809.0" y="1016.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#141414">Reports Generator</text>
+</g>
+<g class="g-node" data-node="DAL" data-kind="arch" data-label="Data Access Layer (Parameterized SQL via PHP PDO or Cloudflare D1 Bindings; Transactions &amp; Immutability Guards)">
+<rect x="320.0" y="1106.0" width="1760.0" height="84.0" rx="12" ry="12" fill="#ffffff" stroke="#328250" stroke-width="3"/>
+<text x="628.0" y="1154.0" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="normal" fill="#141414">Data Access Layer (Parameterized SQL via PHP PDO or Cloudflare D1 Bindings; Transactions &amp; Immutability Guards)</text>
+</g>
+<rect x="290.0" y="1305.0" width="1820.0" height="290.0" rx="18" ry="18" fill="#fdf2e0" stroke="#183666" stroke-width="3"/>
+<text x="315.0" y="1343.0" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" fill="#183666">TIER 3 - DATA TIER</text>
+<g class="g-node" data-node="DB" data-kind="arch" data-label="Relational Database (SQLite / MySQL / Cloudflare D1) Stores Identity &amp; RBAC, Schools &amp; Programs, Subsystem Registry, OBE &amp; Curriculum Editions, Delegations &amp; Approvals, CHED &amp; Audit Data">
+<rect x="320.0" y="1375.0" width="920.0" height="185.0" rx="12" ry="12" fill="#ffffff" stroke="#be781e" stroke-width="3"/>
+<text x="521.5" y="1448.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#141414">Relational Database (SQLite / MySQL / Cloudflare D1)</text>
+<text x="460.0" y="1473.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#141414">Stores Identity &amp; RBAC, Schools &amp; Programs, Subsystem Registry,</text>
+<text x="429.0" y="1498.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#141414">OBE &amp; Curriculum Editions, Delegations &amp; Approvals, CHED &amp; Audit Data</text>
+</g>
+<g class="g-node" data-node="DOCSTORE" data-kind="arch" data-label="Document Storage &amp; Cache Stores Generated Registrar PDF Sheets (Managed Exclusively via Application Tier)">
+<rect x="1290.0" y="1375.0" width="790.0" height="185.0" rx="12" ry="12" fill="#ffffff" stroke="#be781e" stroke-width="3"/>
+<text x="1551.5" y="1448.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#141414">Document Storage &amp; Cache</text>
+<text x="1493.5" y="1473.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#141414">Stores Generated Registrar PDF Sheets</text>
+<text x="1481.5" y="1498.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#141414">(Managed Exclusively via Application Tier)</text>
+</g>
+<rect x="2190.0" y="535.0" width="305.0" height="680.0" rx="14" ry="14" fill="#f2f4f8" stroke="#5a5f69" stroke-width="3"/>
+<text x="2295.0" y="572.0" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#183666">External</text>
+<text x="2293.5" y="600.0" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#183666">Systems</text>
+<g class="g-node" data-node="CHED" data-kind="arch" data-label="CHED (CMO Portal) HTML Pages &amp; CMO PDF Files">
+<rect x="2210.0" y="645.0" width="265.0" height="220.0" rx="12" ry="12" fill="#ffffff" stroke="#5a5f69" stroke-width="3"/>
+<text x="2313.0" y="723.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#141414">CHED</text>
+<text x="2280.0" y="748.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#141414">(CMO Portal)</text>
+<text x="2270.0" y="773.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#141414">HTML Pages &amp;</text>
+<text x="2268.0" y="798.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#141414">CMO PDF Files</text>
+</g>
+<g class="g-node" data-node="SUBS" data-kind="arch" data-label="External Subsystem Applications (e.g., SMS, Course; Scoped API Keys)">
+<rect x="2210.0" y="935.0" width="265.0" height="250.0" rx="12" ry="12" fill="#ffffff" stroke="#5a5f69" stroke-width="3"/>
+<text x="2303.0" y="1015.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#141414">External</text>
+<text x="2289.0" y="1040.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#141414">Subsystem</text>
+<text x="2283.5" y="1065.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#141414">Applications</text>
+<text x="2248.5" y="1090.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#141414">(e.g., SMS, Course;</text>
+<text x="2255.5" y="1115.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#141414">Scoped API Keys)</text>
+</g>
+<g class="g-edge" data-src="ADM" data-dst="SPA">
+<line x1="225.0" y1="250.0" x2="290.0" y2="250.0" stroke="#2e63a8" stroke-width="4" stroke-linecap="square"/>
+<polygon points="290.0,250.0 276.1,255.6 276.1,244.4" fill="#2e63a8" stroke="none"/>
+<line x1="290.0" y1="295.0" x2="225.0" y2="295.0" stroke="#2e63a8" stroke-width="4" stroke-linecap="square"/>
+<polygon points="225.0,295.0 238.9,289.4 238.9,300.6" fill="#2e63a8" stroke="none"/>
+<text x="227.5" y="224.5" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#183666">HTTPS</text>
+</g>
+<g class="g-edge" data-src="SPA" data-dst="ROUTER">
+<line x1="1180.0" y1="445.0" x2="1180.0" y2="535.0" stroke="#2e63a8" stroke-width="4" stroke-linecap="square"/>
+<polygon points="1180.0,535.0 1174.4,521.1 1185.6,521.1" fill="#2e63a8" stroke="none"/>
+<line x1="1240.0" y1="535.0" x2="1240.0" y2="445.0" stroke="#2e63a8" stroke-width="4" stroke-linecap="square"/>
+<polygon points="1240.0,445.0 1245.6,458.9 1234.4,458.9" fill="#2e63a8" stroke="none"/>
+<text x="1260.0" y="498.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#183666">HTTPS / JSON (REST API)</text>
+</g>
+<g class="g-edge" data-src="DAL" data-dst="DB">
+<line x1="750.0" y1="1215.0" x2="750.0" y2="1305.0" stroke="#2e63a8" stroke-width="4" stroke-linecap="square"/>
+<polygon points="750.0,1305.0 744.4,1291.1 755.6,1291.1" fill="#2e63a8" stroke="none"/>
+<line x1="810.0" y1="1305.0" x2="810.0" y2="1215.0" stroke="#2e63a8" stroke-width="4" stroke-linecap="square"/>
+<polygon points="810.0,1215.0 815.6,1228.9 804.4,1228.9" fill="#2e63a8" stroke="none"/>
+<text x="830.0" y="1264.0" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#183666">Parameterized SQL (PDO / D1)</text>
+</g>
+<g class="g-edge" data-src="DAL" data-dst="DOCSTORE">
+<line x1="1650.0" y1="1215.0" x2="1650.0" y2="1305.0" stroke="#2e63a8" stroke-width="4" stroke-linecap="square"/>
+<polygon points="1650.0,1305.0 1644.4,1291.1 1655.6,1291.1" fill="#2e63a8" stroke="none"/>
+<line x1="1710.0" y1="1305.0" x2="1710.0" y2="1215.0" stroke="#2e63a8" stroke-width="4" stroke-linecap="square"/>
+<polygon points="1710.0,1215.0 1715.6,1228.9 1704.4,1228.9" fill="#2e63a8" stroke="none"/>
+<text x="1730.0" y="1264.0" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#183666">File Read / Write</text>
+</g>
+<g class="g-edge" data-src="CMS_CHED" data-dst="CHED">
+<line x1="2110.0" y1="730.0" x2="2210.0" y2="730.0" stroke="#af4814" stroke-width="4" stroke-linecap="square"/>
+<polygon points="2210.0,730.0 2196.1,735.6 2196.1,724.4" fill="#af4814" stroke="none"/>
+<line x1="2210.0" y1="780.0" x2="2110.0" y2="780.0" stroke="#183666" stroke-width="4" stroke-linecap="square"/>
+<polygon points="2110.0,780.0 2123.9,774.4 2123.9,785.6" fill="#183666" stroke="none"/>
+</g>
+<text x="2117.5" y="696.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#af4814">Scrape Req</text>
+<text x="2116.0" y="819.5" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#183666">HTML/PDFs</text>
+<line x1="2110.0" y1="1025.0" x2="2210.0" y2="1025.0" stroke="#2e63a8" stroke-width="4" stroke-linecap="square"/>
+<polygon points="2210.0,1025.0 2196.1,1030.6 2196.1,1019.4" fill="#2e63a8" stroke="none"/>
+<line x1="2210.0" y1="1075.0" x2="2110.0" y2="1075.0" stroke="#2e63a8" stroke-width="4" stroke-linecap="square"/>
+<polygon points="2110.0,1075.0 2123.9,1069.4 2123.9,1080.6" fill="#2e63a8" stroke="none"/>
+<text x="2126.5" y="981.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666">HTTPS /</text>
+<text x="2136.0" y="999.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#183666">JSON</text>
+<text x="290.0" y="1660.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#5a5f69">Legend: All browser and subsystem traffic passes through the Application Tier; CHED Portal feeds the Web Scraper &amp; CMO PDF/OCR Parser in Tier 2.</text>
+</svg>

@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APC AMS &amp; CMS Interactive System Diagrams</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-muted: #f8fafc;
+    --border: #d8e0ea;
+    --navy: #14366e;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --text: #17202e;
+    --muted: #5b6779;
+    --orange: #b45309;
+    --orange-soft: #fff7ed;
+    --green: #15803d;
+    --green-soft: #f0fdf4;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; font-family: Arial, Helvetica, sans-serif; color: var(--text); background: var(--bg); }
+  body { display: flex; flex-direction: column; overflow: hidden; }
+
+  .topbar {
+    height: 52px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand { font-size: 15px; font-weight: 700; color: var(--navy); white-space: nowrap; }
+  .active-title {
+    font-size: 13px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-left: 1px solid var(--border);
+    padding-left: 10px;
+  }
+  .toolbar { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; flex-shrink: 0; }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--surface-muted); border-color: #b7c4d6; }
+  .btn.primary { background: var(--navy); color: #ffffff; border-color: var(--navy); }
+  .btn.primary:hover { background: #1d4991; }
+  .btn.active { background: var(--blue-soft); color: var(--blue); border-color: var(--blue); }
+  .zoom-readout { font-size: 12px; color: var(--muted); min-width: 44px; text-align: center; font-weight: 600; }
+
+  .workspace { display: flex; flex: 1; min-height: 0; overflow: hidden; }
+
+  .sidebar {
+    width: 310px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    flex-shrink: 0;
+  }
+  .sidebar-head { padding: 10px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+  .search-input {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 13px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--blue); }
+  .mode-row { display: flex; gap: 6px; }
+  .mode-row .btn { flex: 1; text-align: center; }
+
+  .sidebar-scroll { flex: 1; overflow-y: auto; padding: 8px; }
+  .search-results {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    display: none;
+  }
+  .search-results.open { display: block; }
+  .sr-heading { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); padding: 4px 6px; }
+  .sr-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: transparent;
+    padding: 6px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--text);
+  }
+  .sr-item:hover { background: var(--blue-soft); color: var(--navy); }
+  .sr-meta { font-size: 11px; color: var(--muted); flex-shrink: 0; }
+
+  .grp { margin-bottom: 6px; }
+  .grp-btn {
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: var(--surface-muted);
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .grp-btn:hover { background: #edf2f7; }
+  .grp-list { padding: 4px 0 4px 4px; display: flex; flex-direction: column; gap: 2px; }
+  .grp.collapsed .grp-list { display: none; }
+  .nav-item {
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 12px;
+    padding: 6px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+    line-height: 1.35;
+  }
+  .nav-item:hover { background: var(--surface-muted); }
+  .nav-item.active { background: var(--blue-soft); color: var(--blue); font-weight: 700; }
+
+  .stage-wrap {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background: #eef2f7;
+    min-width: 0;
+  }
+  .canvas-viewport {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    cursor: grab;
+    position: relative;
+    user-select: none;
+  }
+  .canvas-viewport.dragging { cursor: grabbing; }
+  .canvas-transform {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 0 0;
+  }
+  .canvas-transform svg {
+    display: block;
+    background: #ffffff;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.10);
+  }
+
+  /* Semantic SVG hover and focus spotlighting */
+  .canvas-transform svg .g-node,
+  .canvas-transform svg .g-edge { cursor: pointer; transition: opacity 0.14s ease; }
+  .canvas-transform svg .g-node:hover { opacity: 0.92; }
+  .canvas-transform svg.has-focus .g-node,
+  .canvas-transform svg.has-focus .g-edge { opacity: 0.18; }
+  .canvas-transform svg.has-focus .g-node.is-active,
+  .canvas-transform svg.has-focus .g-node.is-neighbor,
+  .canvas-transform svg.has-focus .g-edge.is-active { opacity: 1; }
+  .canvas-transform svg.has-focus .g-node.is-active rect:first-of-type {
+    stroke: #2563eb;
+    stroke-width: 5px;
+  }
+  .canvas-transform svg.has-focus .g-node.is-neighbor rect:first-of-type {
+    stroke: #0f766e;
+    stroke-width: 4px;
+  }
+
+  .all-grid {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    padding: 16px;
+    display: none;
+  }
+  .all-grid.open { display: block; }
+  .all-section { margin-bottom: 24px; }
+  .all-section h2 { font-size: 15px; color: var(--navy); margin: 0 0 10px 0; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .card-thumb {
+    height: 220px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    padding: 8px;
+  }
+  .card-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .card-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+  .card-title { font-size: 13px; font-weight: 700; color: var(--text); }
+  .card-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  .inspector {
+    width: 360px;
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    flex-shrink: 0;
+  }
+  .inspector.closed { display: none; }
+  .insp-head {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .insp-head h3 { margin: 0; font-size: 14px; color: var(--navy); }
+  .insp-body { flex: 1; overflow-y: auto; padding: 12px 14px; font-size: 12px; line-height: 1.45; }
+  .insp-section { margin-bottom: 14px; }
+  .insp-section h4 {
+    margin: 0 0 6px 0;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .insp-desc { margin: 0 0 8px 0; color: var(--text); }
+  .jump-list { display: flex; flex-direction: column; gap: 5px; }
+  .jump-btn {
+    text-align: left;
+    border: 1px solid var(--border);
+    background: var(--surface-muted);
+    color: var(--navy);
+    padding: 6px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .jump-btn:hover { background: var(--blue-soft); border-color: var(--blue); }
+  .dd-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+  .dd-table th, .dd-table td { border: 1px solid var(--border); padding: 4px 6px; text-align: left; vertical-align: top; }
+  .dd-table th { background: var(--surface-muted); color: var(--navy); font-weight: 700; }
+  .flow-card {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 7px 9px;
+    background: var(--surface-muted);
+    margin-bottom: 6px;
+  }
+  .flow-card-head { font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+  .flow-elems { color: var(--muted); font-family: Consolas, monospace; font-size: 11px; word-break: break-word; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <span class="brand">APC AMS + CMS Diagrams</span>
+    <span class="active-title" id="activeTitle">Loading...</span>
+  </div>
+  <div class="toolbar">
+    <button class="btn" id="btnZoomOut" type="button">Zoom Out</button>
+    <span class="zoom-readout" id="zoomReadout">100%</span>
+    <button class="btn" id="btnZoomIn" type="button">Zoom In</button>
+    <button class="btn" id="btnFit" type="button">Fit</button>
+    <button class="btn" id="btnResetZoom" type="button">100%</button>
+    <button class="btn" id="btnClearFocus" type="button">Reset Highlight</button>
+    <button class="btn active" id="btnToggleInsp" type="button">Inspector</button>
+    <button class="btn primary" id="btnDownloadSvg" type="button">Download SVG</button>
+    <button class="btn" id="btnDownloadPng" type="button">Download PNG</button>
+  </div>
+</div>
+
+<div class="workspace">
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <input class="search-input" id="searchInput" type="search" placeholder="Search tables, columns, flows, processes...">
+      <div class="mode-row">
+        <button class="btn active" id="btnModeSingle" type="button">Single View</button>
+        <button class="btn" id="btnModeAll" type="button">All Graphs (37)</button>
+      </div>
+    </div>
+    <div class="sidebar-scroll" id="sidebarScroll">
+      <div class="search-results" id="searchResults"></div>
+      <div id="navGroups"></div>
+    </div>
+  </aside>
+
+  <main class="stage-wrap">
+    <div class="canvas-viewport" id="canvasViewport">
+      <div class="canvas-transform" id="canvasTransform"></div>
+    </div>
+    <div class="all-grid" id="allGrid"></div>
+  </main>
+
+  <aside class="inspector" id="inspector">
+    <div class="insp-head">
+      <h3 id="inspTitle">Inspector</h3>
+      <button class="btn" id="btnCloseInsp" type="button">Close</button>
+    </div>
+    <div class="insp-body" id="inspBody">
+      <p class="insp-desc">Click any table, process, external entity, data store, or flow arrow in the diagram to inspect its details, foreign keys, and cross-diagram links.</p>
+    </div>
+  </aside>
+</div>
+
+<script src="viewer_data.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var DATA = window.VIEWER_DATA;
+  if (!DATA) {
+    document.getElementById("activeTitle").textContent = "Error: viewer_data.js not loaded.";
+    return;
+  }
+
+  var itemsById = {};
+  DATA.groups.forEach(function (g) {
+    g.items.forEach(function (it) {
+      itemsById[it.id] = it;
+    });
+  });
+
+  var state = {
+    mode: "single",
+    activeId: DATA.groups[0].items[0].id,
+    scale: 1,
+    tx: 20,
+    ty: 20,
+    dragging: false,
+    dragMoved: false,
+    dragStartX: 0,
+    dragStartY: 0,
+    dragOrigX: 0,
+    dragOrigY: 0,
+    selectedNode: null,
+    selectedEdge: null
+  };
+
+  var elTitle = document.getElementById("activeTitle");
+  var elZoom = document.getElementById("zoomReadout");
+  var elViewport = document.getElementById("canvasViewport");
+  var elTransform = document.getElementById("canvasTransform");
+  var elAllGrid = document.getElementById("allGrid");
+  var elNavGroups = document.getElementById("navGroups");
+  var elSearchInput = document.getElementById("searchInput");
+  var elSearchResults = document.getElementById("searchResults");
+  var elInspector = document.getElementById("inspector");
+  var elInspTitle = document.getElementById("inspTitle");
+  var elInspBody = document.getElementById("inspBody");
+  var elBtnSingle = document.getElementById("btnModeSingle");
+  var elBtnAll = document.getElementById("btnModeAll");
+  var elBtnInsp = document.getElementById("btnToggleInsp");
+
+  function escHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function applyTransform() {
+    elTransform.style.transform = "translate(" + state.tx + "px," + state.ty + "px) scale(" + state.scale + ")";
+    elZoom.textContent = Math.round(state.scale * 100) + "%";
+  }
+
+  function getActiveSvg() {
+    return elTransform.querySelector("svg");
+  }
+
+  function getSvgDims(svg) {
+    if (!svg) return { w: 1200, h: 900 };
+    var vb = svg.getAttribute("viewBox");
+    if (vb) {
+      var parts = vb.trim().split(/\s+/);
+      if (parts.length === 4) {
+        return { w: parseFloat(parts[2]) || 1200, h: parseFloat(parts[3]) || 900 };
+      }
+    }
+    return {
+      w: parseFloat(svg.getAttribute("width")) || 1200,
+      h: parseFloat(svg.getAttribute("height")) || 900
+    };
+  }
+
+  function fitToViewport() {
+    var svg = getActiveSvg();
+    if (!svg) return;
+    var dims = getSvgDims(svg);
+    var vw = elViewport.clientWidth || 800;
+    var vh = elViewport.clientHeight || 600;
+    var pad = 28;
+    var scale = Math.min((vw - pad * 2) / dims.w, (vh - pad * 2) / dims.h);
+    if (scale <= 0 || !isFinite(scale)) scale = 0.5;
+    state.scale = Math.max(0.05, Math.min(scale, 2.5));
+    state.tx = Math.max(12, (vw - dims.w * state.scale) / 2);
+    state.ty = Math.max(12, (vh - dims.h * state.scale) / 2);
+    applyTransform();
+  }
+
+  function zoomAt(factor, clientX, clientY) {
+    var rect = elViewport.getBoundingClientRect();
+    var px = (clientX != null ? clientX - rect.left : rect.width / 2);
+    var py = (clientY != null ? clientY - rect.top : rect.height / 2);
+    var newScale = Math.max(0.05, Math.min(state.scale * factor, 6));
+    var ratio = newScale / state.scale;
+    state.tx = px - (px - state.tx) * ratio;
+    state.ty = py - (py - state.ty) * ratio;
+    state.scale = newScale;
+    applyTransform();
+  }
+
+  function centerOnElement(el) {
+    var svg = getActiveSvg();
+    if (!svg || !el) return;
+    var bbox = el.getBBox();
+    var vw = elViewport.clientWidth || 800;
+    var vh = elViewport.clientHeight || 600;
+    var targetScale = Math.min(Math.max(state.scale, 0.55), 1.4);
+    state.scale = targetScale;
+    var cx = bbox.x + bbox.width / 2;
+    var cy = bbox.y + bbox.height / 2;
+    state.tx = vw / 2 - cx * state.scale;
+    state.ty = vh / 2 - cy * state.scale;
+    applyTransform();
+  }
+
+  function clearFocus() {
+    state.selectedNode = null;
+    state.selectedEdge = null;
+    var svg = getActiveSvg();
+    if (svg) {
+      svg.classList.remove("has-focus");
+      svg.querySelectorAll(".is-active, .is-neighbor").forEach(function (el) {
+        el.classList.remove("is-active", "is-neighbor");
+      });
+    }
+    elInspTitle.textContent = "Inspector";
+    elInspBody.innerHTML = "<p class=\"insp-desc\">Click any table, process, external entity, data store, or flow arrow in the diagram to inspect its details, foreign keys, and cross-diagram links.</p>";
+  }
+
+  function isErdDiagram(id) {
+    return id.indexOf("erd/") === 0 || id.indexOf("_erd_") !== -1;
+  }
+
+  function resolveTableName(nodeId, nodeLabel) {
+    if (DATA.dd[nodeId]) return nodeId;
+    if (nodeLabel) {
+      var parts = nodeLabel.trim().split(/\s+/);
+      if (parts.length >= 2 && DATA.dd[parts[1]]) return parts[1];
+      if (DATA.dd[parts[0]]) return parts[0];
+    }
+    return null;
+  }
+
+  function getDiagramSuiteTag(id) {
+    if (id.indexOf("dfd_ams") !== -1 || id.indexOf("ams_only") !== -1) return "AMS";
+    if (id.indexOf("dfd_cms") !== -1 || id.indexOf("cms_only") !== -1) return "CMS";
+    return "COMBINED";
+  }
+
+  function highlightNode(nodeId) {
+    var svg = getActiveSvg();
+    if (!svg) return;
+    svg.classList.add("has-focus");
+    svg.querySelectorAll(".is-active, .is-neighbor").forEach(function (el) {
+      el.classList.remove("is-active", "is-neighbor");
+    });
+
+    var neighbors = {};
+    var firstMatch = null;
+    svg.querySelectorAll(".g-node").forEach(function (g) {
+      if (g.getAttribute("data-node") === nodeId) {
+        g.classList.add("is-active");
+        if (!firstMatch) firstMatch = g;
+      }
+    });
+
+    svg.querySelectorAll(".g-edge").forEach(function (g) {
+      var s = g.getAttribute("data-src");
+      var t = g.getAttribute("data-dst");
+      if (s === nodeId || t === nodeId) {
+        g.classList.add("is-active");
+        if (s && s !== nodeId) neighbors[s] = true;
+        if (t && t !== nodeId) neighbors[t] = true;
+      }
+    });
+
+    if (isErdDiagram(state.activeId) && DATA.dd[nodeId]) {
+      DATA.fks.forEach(function (fk) {
+        if (fk.from_table === nodeId) neighbors[fk.to_table] = true;
+        if (fk.to_table === nodeId) neighbors[fk.from_table] = true;
+      });
+    }
+
+    svg.querySelectorAll(".g-node").forEach(function (g) {
+      var nid = g.getAttribute("data-node");
+      if (neighbors[nid] && !g.classList.contains("is-active")) {
+        g.classList.add("is-neighbor");
+      }
+    });
+
+    return firstMatch;
+  }
+
+  function highlightEdge(edgeEl) {
+    var svg = getActiveSvg();
+    if (!svg || !edgeEl) return;
+    svg.classList.add("has-focus");
+    svg.querySelectorAll(".is-active, .is-neighbor").forEach(function (el) {
+      el.classList.remove("is-active", "is-neighbor");
+    });
+    edgeEl.classList.add("is-active");
+    var s = edgeEl.getAttribute("data-src");
+    var t = edgeEl.getAttribute("data-dst");
+    svg.querySelectorAll(".g-node").forEach(function (g) {
+      var nid = g.getAttribute("data-node");
+      if (nid === s || nid === t) g.classList.add("is-neighbor");
+    });
+  }
+
+  function renderTableInspector(tblName, nodeId) {
+    var info = DATA.dd[tblName];
+    if (!info) return;
+    elInspTitle.textContent = tblName + " (" + info.storeId + ")";
+    var outFks = DATA.fks.filter(function (f) { return f.from_table === tblName; });
+    var inFks = DATA.fks.filter(function (f) { return f.to_table === tblName; });
+
+    var html = "";
+    html += "<div class=\"insp-section\"><h4>Description</h4><p class=\"insp-desc\">" + escHtml(info.description) + "</p></div>";
+
+    html += "<div class=\"insp-section\"><h4>Cross-Diagram Navigation</h4><div class=\"jump-list\">";
+    html += "<button class=\"jump-btn\" data-jump-diagram=\"master/07_master_erd_combined_ams_cms\" data-jump-node=\"" + escHtml(tblName) + "\"><span>Open in Combined Master ERD</span><span>ERD</span></button>";
+    html += "<button class=\"jump-btn\" data-jump-diagram=\"master/09_master_dfd_combined_ams_cms\" data-jump-node=\"" + escHtml(info.storeId) + "\"><span>Open in Combined Master DFD</span><span>" + escHtml(info.storeId) + "</span></button>";
+    if (DATA.tableToL1Dfd[tblName]) {
+      html += "<button class=\"jump-btn\" data-jump-diagram=\"" + escHtml(DATA.tableToL1Dfd[tblName]) + "\" data-jump-node=\"" + escHtml(info.storeId) + "\"><span>Open Level 1 DFD</span><span>" + escHtml(info.storeId) + "</span></button>";
+    }
+    html += "</div></div>";
+
+    if (outFks.length > 0 || inFks.length > 0) {
+      html += "<div class=\"insp-section\"><h4>Foreign Keys (" + (outFks.length + inFks.length) + ")</h4><div class=\"jump-list\">";
+      outFks.forEach(function (f) {
+        var targetDiag = isErdDiagram(state.activeId) ? state.activeId : "master/07_master_erd_combined_ams_cms";
+        html += "<button class=\"jump-btn\" data-jump-diagram=\"" + escHtml(targetDiag) + "\" data-jump-node=\"" + escHtml(f.to_table) + "\"><span>" + escHtml(f.from_col) + " -&gt; " + escHtml(f.to_table) + "." + escHtml(f.to_col) + "</span><span>FK Out</span></button>";
+      });
+      inFks.forEach(function (f) {
+        var targetDiag = isErdDiagram(state.activeId) ? state.activeId : "master/07_master_erd_combined_ams_cms";
+        html += "<button class=\"jump-btn\" data-jump-diagram=\"" + escHtml(targetDiag) + "\" data-jump-node=\"" + escHtml(f.from_table) + "\"><span>" + escHtml(f.from_table) + "." + escHtml(f.from_col) + " -&gt; " + escHtml(f.to_col) + "</span><span>FK In</span></button>";
+      });
+      html += "</div></div>";
+    }
+
+    html += "<div class=\"insp-section\"><h4>Columns (" + info.columns.length + ")</h4>";
+    html += "<table class=\"dd-table\"><thead><tr><th>Key</th><th>Column</th><th>Type</th><th>Constraints</th></tr></thead><tbody>";
+    info.columns.forEach(function (c) {
+      var tstr = c.size && c.size !== "-" ? c.type + "(" + c.size + ")" : c.type;
+      html += "<tr><td>" + escHtml(c.key || "-") + "</td><td><strong>" + escHtml(c.name) + "</strong><br><span style=\"color:#5b6779\">" + escHtml(c.description) + "</span></td><td>" + escHtml(tstr) + "</td><td>" + escHtml(c.constraints) + "</td></tr>";
+    });
+    html += "</tbody></table></div>";
+
+    elInspBody.innerHTML = html;
+    if (elInspector.classList.contains("closed")) toggleInspector(true);
+  }
+
+  function renderNodeInspector(nodeId, kind, label) {
+    var tblName = resolveTableName(nodeId, label);
+    if (tblName) {
+      renderTableInspector(tblName, nodeId);
+      return;
+    }
+
+    elInspTitle.textContent = label || nodeId;
+    var html = "<div class=\"insp-section\"><h4>Element</h4><p class=\"insp-desc\">ID: <strong>" + escHtml(nodeId) + "</strong> | Type: " + escHtml(kind || "node") + "</p></div>";
+
+    if (kind === "store") {
+      var tag = getDiagramSuiteTag(state.activeId);
+      var tbls = DATA.l0StoreTables[tag + ":" + nodeId] || DATA.l0StoreTables["COMBINED:" + nodeId] || [];
+      if (tbls.length > 0) {
+        html += "<div class=\"insp-section\"><h4>Physical Tables in " + escHtml(nodeId) + " (" + tbls.length + ")</h4><div class=\"jump-list\">";
+        tbls.forEach(function (t) {
+          var clean = t.replace(/^ga\/peo\/so_definitions$/, "ga_definitions");
+          if (DATA.dd[clean]) {
+            html += "<button class=\"jump-btn\" data-jump-diagram=\"master/07_master_erd_combined_ams_cms\" data-jump-node=\"" + escHtml(clean) + "\"><span>" + escHtml(clean) + "</span><span>" + escHtml(DATA.dd[clean].storeId) + "</span></button>";
+          } else {
+            html += "<div class=\"flow-card\">" + escHtml(t) + "</div>";
+          }
+        });
+        html += "</div></div>";
+      }
+    }
+
+    var svg = getActiveSvg();
+    if (svg) {
+      var edges = [];
+      svg.querySelectorAll(".g-edge").forEach(function (g) {
+        var s = g.getAttribute("data-src");
+        var t = g.getAttribute("data-dst");
+        if (s === nodeId || t === nodeId) {
+          edges.push({ fid: g.getAttribute("data-flow"), src: s, dst: t });
+        }
+      });
+      if (edges.length > 0) {
+        html += "<div class=\"insp-section\"><h4>Connected Flows (" + edges.length + ")</h4>";
+        edges.forEach(function (e) {
+          var f = e.fid ? DATA.flowsById[e.fid] : null;
+          var other = e.src === nodeId ? e.dst : e.src;
+          var dir = e.src === nodeId ? "Outbound to " : "Inbound from ";
+          html += "<div class=\"flow-card\">";
+          html += "<div class=\"flow-card-head\">" + (f ? escHtml(f.id + ": " + f.label) : escHtml(e.src + " -> " + e.dst)) + "</div>";
+          html += "<div>" + escHtml(dir + other) + "</div>";
+          if (f && f.elements) {
+            html += "<div class=\"flow-elems\">" + escHtml(f.elements) + "</div>";
+          }
+          html += "</div>";
+        });
+        html += "</div>";
+      }
+    }
+
+    elInspBody.innerHTML = html;
+    if (elInspector.classList.contains("closed")) toggleInspector(true);
+  }
+
+  function renderEdgeInspector(edgeEl) {
+    var fid = edgeEl.getAttribute("data-flow");
+    var src = edgeEl.getAttribute("data-src");
+    var dst = edgeEl.getAttribute("data-dst");
+    var f = fid ? DATA.flowsById[fid] : null;
+    elInspTitle.textContent = f ? ("Flow " + f.id) : (src + " -> " + dst);
+    var html = "";
+    if (f) {
+      html += "<div class=\"insp-section\"><h4>Data Flow</h4><p class=\"insp-desc\"><strong>" + escHtml(f.label) + "</strong></p></div>";
+      html += "<div class=\"insp-section\"><h4>Data Elements</h4><div class=\"flow-elems\">" + escHtml(f.elements) + "</div></div>";
+    } else {
+      html += "<div class=\"insp-section\"><h4>Relationship</h4><p class=\"insp-desc\">" + escHtml(src) + " -&gt; " + escHtml(dst) + "</p></div>";
+    }
+    html += "<div class=\"insp-section\"><h4>Endpoints</h4><div class=\"jump-list\">";
+    if (src) {
+      html += "<button class=\"jump-btn\" data-jump-diagram=\"" + escHtml(state.activeId) + "\" data-jump-node=\"" + escHtml(src) + "\"><span>Source: " + escHtml(src) + "</span><span>Focus</span></button>";
+    }
+    if (dst) {
+      html += "<button class=\"jump-btn\" data-jump-diagram=\"" + escHtml(state.activeId) + "\" data-jump-node=\"" + escHtml(dst) + "\"><span>Destination: " + escHtml(dst) + "</span><span>Focus</span></button>";
+    }
+    html += "</div></div>";
+    elInspBody.innerHTML = html;
+    if (elInspector.classList.contains("closed")) toggleInspector(true);
+  }
+
+  function loadDiagram(id, focusNodeId, shouldFit) {
+    if (!itemsById[id] || !DATA.svgs[id]) return;
+    state.activeId = id;
+    state.mode = "single";
+    elBtnSingle.classList.add("active");
+    elBtnAll.classList.remove("active");
+    elAllGrid.classList.remove("open");
+    elViewport.style.display = "block";
+
+    elTitle.textContent = itemsById[id].label;
+    elTransform.innerHTML = DATA.svgs[id];
+
+    document.querySelectorAll(".nav-item").forEach(function (btn) {
+      btn.classList.toggle("active", btn.getAttribute("data-id") === id);
+    });
+
+    if (shouldFit !== false) {
+      fitToViewport();
+    }
+
+    if (focusNodeId) {
+      var matched = highlightNode(focusNodeId);
+      if (matched) {
+        centerOnElement(matched);
+        var kind = matched.getAttribute("data-kind");
+        var lbl = matched.getAttribute("data-label");
+        renderNodeInspector(focusNodeId, kind, lbl);
+      } else if (DATA.dd[focusNodeId]) {
+        renderTableInspector(focusNodeId, focusNodeId);
+      }
+    } else {
+      clearFocus();
+    }
+  }
+
+  function renderNav() {
+    var html = "";
+    DATA.groups.forEach(function (grp, idx) {
+      html += "<div class=\"grp" + (idx > 1 ? "" : "") + "\">";
+      html += "<button class=\"grp-btn\" type=\"button\"><span>" + escHtml(grp.name) + "</span><span>" + grp.items.length + "</span></button>";
+      html += "<div class=\"grp-list\">";
+      grp.items.forEach(function (it) {
+        var cls = it.id === state.activeId ? "nav-item active" : "nav-item";
+        html += "<button class=\"" + cls + "\" type=\"button\" data-id=\"" + escHtml(it.id) + "\">" + escHtml(it.label) + "</button>";
+      });
+      html += "</div></div>";
+    });
+    elNavGroups.innerHTML = html;
+  }
+
+  function renderAllGrid() {
+    var html = "";
+    DATA.groups.forEach(function (grp) {
+      html += "<div class=\"all-section\"><h2>" + escHtml(grp.name) + "</h2><div class=\"cards\">";
+      grp.items.forEach(function (it) {
+        html += "<div class=\"card\">";
+        html += "<div class=\"card-thumb\" data-open-id=\"" + escHtml(it.id) + "\"><img src=\"" + escHtml(it.png) + "\" alt=\"" + escHtml(it.label) + "\" loading=\"lazy\"></div>";
+        html += "<div class=\"card-body\"><div class=\"card-title\">" + escHtml(it.label) + "</div>";
+        html += "<div class=\"card-actions\">";
+        html += "<button class=\"btn primary\" type=\"button\" data-open-id=\"" + escHtml(it.id) + "\">Open Interactive</button>";
+        html += "<button class=\"btn\" type=\"button\" data-dl-svg=\"" + escHtml(it.id) + "\">Download SVG</button>";
+        html += "<button class=\"btn\" type=\"button\" data-dl-png=\"" + escHtml(it.id) + "\">Download PNG</button>";
+        html += "</div></div></div>";
+      });
+      html += "</div></div>";
+    });
+    elAllGrid.innerHTML = html;
+  }
+
+  function downloadSvgById(id) {
+    var raw = DATA.svgs[id];
+    if (!raw) return;
+    var content = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" + raw;
+    var blob = new Blob([content], { type: "image/svg+xml;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = id.split("/").pop() + ".svg";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function downloadPngById(id) {
+    var it = itemsById[id];
+    if (!it) return;
+    var a = document.createElement("a");
+    a.href = it.png;
+    a.download = id.split("/").pop() + ".png";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+
+  function toggleInspector(forceOpen) {
+    var open = forceOpen != null ? forceOpen : elInspector.classList.contains("closed");
+    elInspector.classList.toggle("closed", !open);
+    elBtnInsp.classList.toggle("active", open);
+  }
+
+  function runSearch(q) {
+    var term = q.trim().toLowerCase();
+    if (!term) {
+      elSearchResults.classList.remove("open");
+      elSearchResults.innerHTML = "";
+      return;
+    }
+    var matches = [];
+    DATA.groups.forEach(function (g) {
+      g.items.forEach(function (it) {
+        if (it.label.toLowerCase().indexOf(term) !== -1 || it.id.toLowerCase().indexOf(term) !== -1) {
+          matches.push({ title: it.label, meta: "Diagram", diagram: it.id, node: "" });
+        }
+      });
+    });
+    Object.keys(DATA.dd).forEach(function (tbl) {
+      var info = DATA.dd[tbl];
+      var colMatch = info.columns.some(function (c) { return c.name.toLowerCase().indexOf(term) !== -1; });
+      if (tbl.toLowerCase().indexOf(term) !== -1 || info.storeId.toLowerCase() === term || colMatch) {
+        matches.push({ title: tbl + " (" + info.storeId + ")", meta: "Table", diagram: "master/07_master_erd_combined_ams_cms", node: tbl });
+      }
+    });
+    Object.keys(DATA.flowsById).forEach(function (fid) {
+      var f = DATA.flowsById[fid];
+      if (fid.toLowerCase().indexOf(term) !== -1 || f.label.toLowerCase().indexOf(term) !== -1 || f.elements.toLowerCase().indexOf(term) !== -1) {
+        matches.push({ title: f.id + " " + f.label, meta: "Flow", diagram: "master/09_master_dfd_combined_ams_cms", node: f.src });
+      }
+    });
+
+    matches = matches.slice(0, 24);
+    if (matches.length === 0) {
+      elSearchResults.innerHTML = "<div class=\"sr-heading\">No matches</div>";
+    } else {
+      var html = "<div class=\"sr-heading\">Matches (" + matches.length + ")</div>";
+      matches.forEach(function (m) {
+        html += "<button class=\"sr-item\" type=\"button\" data-jump-diagram=\"" + escHtml(m.diagram) + "\" data-jump-node=\"" + escHtml(m.node) + "\"><span>" + escHtml(m.title) + "</span><span class=\"sr-meta\">" + escHtml(m.meta) + "</span></button>";
+      });
+      elSearchResults.innerHTML = html;
+    }
+    elSearchResults.classList.add("open");
+  }
+
+  // Event bindings
+  elNavGroups.addEventListener("click", function (ev) {
+    var grpBtn = ev.target.closest(".grp-btn");
+    if (grpBtn) {
+      grpBtn.parentElement.classList.toggle("collapsed");
+      return;
+    }
+    var navBtn = ev.target.closest(".nav-item");
+    if (navBtn) {
+      loadDiagram(navBtn.getAttribute("data-id"), null, true);
+    }
+  });
+
+  document.body.addEventListener("click", function (ev) {
+    var jumpBtn = ev.target.closest("[data-jump-diagram]");
+    if (jumpBtn) {
+      var did = jumpBtn.getAttribute("data-jump-diagram");
+      var nid = jumpBtn.getAttribute("data-jump-node");
+      loadDiagram(did, nid || null, !nid);
+      return;
+    }
+    var openBtn = ev.target.closest("[data-open-id]");
+    if (openBtn) {
+      loadDiagram(openBtn.getAttribute("data-open-id"), null, true);
+      return;
+    }
+    var dlSvg = ev.target.closest("[data-dl-svg]");
+    if (dlSvg) {
+      downloadSvgById(dlSvg.getAttribute("data-dl-svg"));
+      return;
+    }
+    var dlPng = ev.target.closest("[data-dl-png]");
+    if (dlPng) {
+      downloadPngById(dlPng.getAttribute("data-dl-png"));
+    }
+  });
+
+  elViewport.addEventListener("mousedown", function (ev) {
+    if (ev.button !== 0) return;
+    state.dragging = true;
+    state.dragMoved = false;
+    state.dragStartX = ev.clientX;
+    state.dragStartY = ev.clientY;
+    state.dragOrigX = state.tx;
+    state.dragOrigY = state.ty;
+    elViewport.classList.add("dragging");
+  });
+
+  window.addEventListener("mousemove", function (ev) {
+    if (!state.dragging) return;
+    var dx = ev.clientX - state.dragStartX;
+    var dy = ev.clientY - state.dragStartY;
+    if (Math.abs(dx) > 4 || Math.abs(dy) > 4) state.dragMoved = true;
+    state.tx = state.dragOrigX + dx;
+    state.ty = state.dragOrigY + dy;
+    applyTransform();
+  });
+
+  window.addEventListener("mouseup", function () {
+    if (!state.dragging) return;
+    state.dragging = false;
+    elViewport.classList.remove("dragging");
+  });
+
+  elViewport.addEventListener("wheel", function (ev) {
+    ev.preventDefault();
+    var factor = ev.deltaY < 0 ? 1.12 : 0.89;
+    zoomAt(factor, ev.clientX, ev.clientY);
+  }, { passive: false });
+
+  elTransform.addEventListener("click", function (ev) {
+    if (state.dragMoved) return;
+    var nodeEl = ev.target.closest(".g-node");
+    if (nodeEl) {
+      var nid = nodeEl.getAttribute("data-node");
+      var kind = nodeEl.getAttribute("data-kind");
+      var lbl = nodeEl.getAttribute("data-label");
+      highlightNode(nid);
+      renderNodeInspector(nid, kind, lbl);
+      return;
+    }
+    var edgeEl = ev.target.closest(".g-edge");
+    if (edgeEl) {
+      highlightEdge(edgeEl);
+      renderEdgeInspector(edgeEl);
+      return;
+    }
+    clearFocus();
+  });
+
+  document.getElementById("btnZoomIn").addEventListener("click", function () { zoomAt(1.2); });
+  document.getElementById("btnZoomOut").addEventListener("click", function () { zoomAt(0.83); });
+  document.getElementById("btnFit").addEventListener("click", fitToViewport);
+  document.getElementById("btnResetZoom").addEventListener("click", function () {
+    state.scale = 1;
+    state.tx = 20;
+    state.ty = 20;
+    applyTransform();
+  });
+  document.getElementById("btnClearFocus").addEventListener("click", clearFocus);
+  elBtnInsp.addEventListener("click", function () { toggleInspector(); });
+  document.getElementById("btnCloseInsp").addEventListener("click", function () { toggleInspector(false); });
+  document.getElementById("btnDownloadSvg").addEventListener("click", function () { downloadSvgById(state.activeId); });
+  document.getElementById("btnDownloadPng").addEventListener("click", function () { downloadPngById(state.activeId); });
+
+  elBtnSingle.addEventListener("click", function () {
+    loadDiagram(state.activeId, null, true);
+  });
+  elBtnAll.addEventListener("click", function () {
+    state.mode = "all";
+    elBtnAll.classList.add("active");
+    elBtnSingle.classList.remove("active");
+    elViewport.style.display = "none";
+    elAllGrid.classList.add("open");
+    elTitle.textContent = "All Graphs Overview (37 Diagrams)";
+  });
+
+  elSearchInput.addEventListener("input", function () {
+    runSearch(elSearchInput.value);
+  });
+
+  window.addEventListener("resize", function () {
+    if (state.mode === "single") fitToViewport();
+  });
+
+  renderNav();
+  renderAllGrid();
+  loadDiagram(state.activeId, null, true);
+})();
+</script>
+</body>
+</html>
