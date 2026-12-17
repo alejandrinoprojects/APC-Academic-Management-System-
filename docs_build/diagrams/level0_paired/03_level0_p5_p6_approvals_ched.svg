@@ -176,82 +176,84 @@
 <line x1="2560.0" y1="622.0" x2="2568.0" y2="622.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="square"/>
 <line x1="2576.0" y1="622.0" x2="2584.0" y2="622.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="square"/>
 <g class="g-edge" data-flow="F43" data-src="EXD" data-dst="P5">
-<line x1="370.0" y1="307.2" x2="1043.0" y2="307.2" stroke="#4338ca" stroke-width="2" stroke-linecap="square"/>
+<line x1="370.0" y1="303.0" x2="528.0" y2="303.0" stroke="#4338ca" stroke-width="2" stroke-linecap="square"/>
+<line x1="528.0" y1="303.0" x2="528.0" y2="307.2" stroke="#4338ca" stroke-width="2" stroke-linecap="square"/>
+<line x1="528.0" y1="307.2" x2="1043.0" y2="307.2" stroke="#4338ca" stroke-width="2" stroke-linecap="square"/>
 <polygon points="1043.0,307.2 1031.9,311.7 1031.9,302.8" fill="#4338ca" stroke="none"/>
 <rect x="642.5" y="296.8" width="285.0" height="21.0" rx="4" ry="4" fill="#ffffff" stroke="none" stroke-width="0"/>
 <text x="649.5" y="311.8" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#4338ca">F43 Approval decision and lock action</text>
 </g>
 <g class="g-edge" data-flow="F44" data-src="P5" data-dst="EXD">
-<line x1="1043.0" y1="361.8" x2="511.7" y2="361.8" stroke="#4338ca" stroke-width="2" stroke-linecap="square"/>
-<line x1="511.7" y1="361.8" x2="511.7" y2="334.5" stroke="#4338ca" stroke-width="2" stroke-linecap="square"/>
-<line x1="511.7" y1="334.5" x2="370.0" y2="334.5" stroke="#4338ca" stroke-width="2" stroke-linecap="square"/>
-<polygon points="370.0,334.5 381.1,330.0 381.1,339.0" fill="#4338ca" stroke="none"/>
+<line x1="1043.0" y1="361.8" x2="500.0" y2="361.8" stroke="#4338ca" stroke-width="2" stroke-linecap="square"/>
+<line x1="500.0" y1="361.8" x2="500.0" y2="321.0" stroke="#4338ca" stroke-width="2" stroke-linecap="square"/>
+<line x1="500.0" y1="321.0" x2="370.0" y2="321.0" stroke="#4338ca" stroke-width="2" stroke-linecap="square"/>
+<polygon points="370.0,321.0 381.1,316.5 381.1,325.5" fill="#4338ca" stroke="none"/>
 <rect x="665.0" y="351.2" width="240.0" height="21.0" rx="4" ry="4" fill="#ffffff" stroke="none" stroke-width="0"/>
 <text x="672.0" y="366.2" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#4338ca">F44 Curriculum review package</text>
 </g>
 <g class="g-edge" data-flow="F42" data-src="PD" data-dst="P5">
-<line x1="370.0" y1="402.8" x2="527.2" y2="402.8" stroke="#1d4ed8" stroke-width="2" stroke-linecap="square"/>
-<line x1="527.2" y1="402.8" x2="527.2" y2="416.2" stroke="#1d4ed8" stroke-width="2" stroke-linecap="square"/>
-<line x1="527.2" y1="416.2" x2="1043.0" y2="416.2" stroke="#1d4ed8" stroke-width="2" stroke-linecap="square"/>
+<line x1="370.0" y1="401.4" x2="514.0" y2="401.4" stroke="#1d4ed8" stroke-width="2" stroke-linecap="square"/>
+<line x1="514.0" y1="401.4" x2="514.0" y2="416.2" stroke="#1d4ed8" stroke-width="2" stroke-linecap="square"/>
+<line x1="514.0" y1="416.2" x2="1043.0" y2="416.2" stroke="#1d4ed8" stroke-width="2" stroke-linecap="square"/>
 <polygon points="1043.0,416.2 1031.9,420.7 1031.9,411.8" fill="#1d4ed8" stroke="none"/>
 <rect x="635.0" y="405.8" width="300.0" height="21.0" rx="4" ry="4" fill="#ffffff" stroke="none" stroke-width="0"/>
 <text x="642.0" y="420.8" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#1d4ed8">F42 Edition or map approval submission</text>
 </g>
 <g class="g-edge" data-flow="F45" data-src="P5" data-dst="PD">
-<line x1="1043.0" y1="470.8" x2="465.0" y2="470.8" stroke="#1d4ed8" stroke-width="2" stroke-linecap="square"/>
-<line x1="465.0" y1="470.8" x2="465.0" y2="416.2" stroke="#1d4ed8" stroke-width="2" stroke-linecap="square"/>
-<line x1="465.0" y1="416.2" x2="370.0" y2="416.2" stroke="#1d4ed8" stroke-width="2" stroke-linecap="square"/>
-<polygon points="370.0,416.2 381.1,411.8 381.1,420.7" fill="#1d4ed8" stroke="none"/>
+<line x1="1043.0" y1="470.8" x2="486.0" y2="470.8" stroke="#1d4ed8" stroke-width="2" stroke-linecap="square"/>
+<line x1="486.0" y1="470.8" x2="486.0" y2="412.2" stroke="#1d4ed8" stroke-width="2" stroke-linecap="square"/>
+<line x1="486.0" y1="412.2" x2="370.0" y2="412.2" stroke="#1d4ed8" stroke-width="2" stroke-linecap="square"/>
+<polygon points="370.0,412.2 381.1,407.7 381.1,416.7" fill="#1d4ed8" stroke="none"/>
 <rect x="657.0" y="460.2" width="256.0" height="21.0" rx="4" ry="4" fill="#ffffff" stroke="none" stroke-width="0"/>
 <text x="664.0" y="475.2" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#1d4ed8">F45 Approval outcome notification</text>
 </g>
+<g class="g-edge" data-flow="F52b" data-src="EXD" data-dst="P6">
+<line x1="370.0" y1="339.0" x2="416.0" y2="339.0" stroke="#4338ca" stroke-width="2" stroke-linecap="square"/>
+<line x1="416.0" y1="339.0" x2="416.0" y2="728.2" stroke="#4338ca" stroke-width="2" stroke-linecap="square"/>
+<line x1="416.0" y1="728.2" x2="1043.0" y2="728.2" stroke="#4338ca" stroke-width="2" stroke-linecap="square"/>
+<polygon points="1043.0,728.2 1031.9,732.6 1031.9,723.7" fill="#4338ca" stroke="none"/>
+<rect x="645.5" y="717.7" width="279.0" height="21.0" rx="4" ry="4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="652.5" y="732.7" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#4338ca">F52b Uploaded CHED CMO PDF file</text>
+</g>
+<g class="g-edge" data-flow="F52" data-src="PD" data-dst="P6">
+<line x1="370.0" y1="423.0" x2="444.0" y2="423.0" stroke="#1d4ed8" stroke-width="2" stroke-linecap="square"/>
+<line x1="444.0" y1="423.0" x2="444.0" y2="764.5" stroke="#1d4ed8" stroke-width="2" stroke-linecap="square"/>
+<line x1="444.0" y1="764.5" x2="1043.0" y2="764.5" stroke="#1d4ed8" stroke-width="2" stroke-linecap="square"/>
+<polygon points="1043.0,764.5 1031.9,769.0 1031.9,760.0" fill="#1d4ed8" stroke="none"/>
+<rect x="650.0" y="754.0" width="270.0" height="21.0" rx="4" ry="4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="657.0" y="769.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#1d4ed8">F52 Uploaded CHED CMO PDF file</text>
+</g>
 <g class="g-edge" data-flow="F54" data-src="PD" data-dst="P6">
-<line x1="370.0" y1="429.8" x2="418.3" y2="429.8" stroke="#1d4ed8" stroke-width="2" stroke-linecap="square"/>
-<line x1="418.3" y1="429.8" x2="418.3" y2="728.2" stroke="#1d4ed8" stroke-width="2" stroke-linecap="square"/>
-<line x1="418.3" y1="728.2" x2="1043.0" y2="728.2" stroke="#1d4ed8" stroke-width="2" stroke-linecap="square"/>
-<polygon points="1043.0,728.2 1031.9,732.6 1031.9,723.7" fill="#1d4ed8" stroke="none"/>
-<rect x="643.5" y="717.7" width="283.0" height="21.0" rx="4" ry="4" fill="#ffffff" stroke="none" stroke-width="0"/>
-<text x="650.5" y="732.7" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#1d4ed8">F54 CHED compliance check request</text>
+<line x1="370.0" y1="433.8" x2="430.0" y2="433.8" stroke="#1d4ed8" stroke-width="2" stroke-linecap="square"/>
+<line x1="430.0" y1="433.8" x2="430.0" y2="800.8" stroke="#1d4ed8" stroke-width="2" stroke-linecap="square"/>
+<line x1="430.0" y1="800.8" x2="1043.0" y2="800.8" stroke="#1d4ed8" stroke-width="2" stroke-linecap="square"/>
+<polygon points="1043.0,800.8 1031.9,805.3 1031.9,796.4" fill="#1d4ed8" stroke="none"/>
+<rect x="643.5" y="790.3" width="283.0" height="21.0" rx="4" ry="4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="650.5" y="805.3" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#1d4ed8">F54 CHED compliance check request</text>
 </g>
 <g class="g-edge" data-flow="F56" data-src="P6" data-dst="PD">
-<line x1="1043.0" y1="764.5" x2="402.8" y2="764.5" stroke="#1d4ed8" stroke-width="2" stroke-linecap="square"/>
-<line x1="402.8" y1="764.5" x2="402.8" y2="443.2" stroke="#1d4ed8" stroke-width="2" stroke-linecap="square"/>
-<line x1="402.8" y1="443.2" x2="370.0" y2="443.2" stroke="#1d4ed8" stroke-width="2" stroke-linecap="square"/>
-<polygon points="370.0,443.2 381.1,438.8 381.1,447.7" fill="#1d4ed8" stroke="none"/>
-<rect x="672.5" y="754.0" width="225.0" height="21.0" rx="4" ry="4" fill="#ffffff" stroke="none" stroke-width="0"/>
-<text x="679.5" y="769.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#1d4ed8">F56 CHED compliance report</text>
+<line x1="1043.0" y1="837.2" x2="402.0" y2="837.2" stroke="#1d4ed8" stroke-width="2" stroke-linecap="square"/>
+<line x1="402.0" y1="837.2" x2="402.0" y2="444.6" stroke="#1d4ed8" stroke-width="2" stroke-linecap="square"/>
+<line x1="402.0" y1="444.6" x2="370.0" y2="444.6" stroke="#1d4ed8" stroke-width="2" stroke-linecap="square"/>
+<polygon points="370.0,444.6 381.1,440.1 381.1,449.1" fill="#1d4ed8" stroke="none"/>
+<rect x="672.5" y="826.7" width="225.0" height="21.0" rx="4" ry="4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="679.5" y="841.7" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#1d4ed8">F56 CHED compliance report</text>
 </g>
 <g class="g-edge" data-flow="F53" data-src="ADM" data-dst="P6">
-<line x1="370.0" y1="737.5" x2="449.4" y2="737.5" stroke="#183666" stroke-width="2" stroke-linecap="square"/>
-<line x1="449.4" y1="737.5" x2="449.4" y2="800.8" stroke="#183666" stroke-width="2" stroke-linecap="square"/>
-<line x1="449.4" y1="800.8" x2="1043.0" y2="800.8" stroke="#183666" stroke-width="2" stroke-linecap="square"/>
-<polygon points="1043.0,800.8 1031.9,805.3 1031.9,796.4" fill="#183666" stroke="none"/>
-<rect x="625.0" y="790.3" width="320.0" height="21.0" rx="4" ry="4" fill="#ffffff" stroke="none" stroke-width="0"/>
-<text x="632.0" y="805.3" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#183666">F53 CMO staging publish or reject decision</text>
+<line x1="370.0" y1="788.5" x2="472.0" y2="788.5" stroke="#183666" stroke-width="2" stroke-linecap="square"/>
+<line x1="472.0" y1="788.5" x2="472.0" y2="873.5" stroke="#183666" stroke-width="2" stroke-linecap="square"/>
+<line x1="472.0" y1="873.5" x2="1043.0" y2="873.5" stroke="#183666" stroke-width="2" stroke-linecap="square"/>
+<polygon points="1043.0,873.5 1031.9,878.0 1031.9,869.0" fill="#183666" stroke="none"/>
+<rect x="625.0" y="863.0" width="320.0" height="21.0" rx="4" ry="4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="632.0" y="878.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#183666">F53 CMO staging publish or reject decision</text>
 </g>
 <g class="g-edge" data-flow="F55" data-src="P6" data-dst="ADM">
-<line x1="1043.0" y1="837.2" x2="433.9" y2="837.2" stroke="#183666" stroke-width="2" stroke-linecap="square"/>
-<line x1="433.9" y1="837.2" x2="433.9" y2="764.5" stroke="#183666" stroke-width="2" stroke-linecap="square"/>
-<line x1="433.9" y1="764.5" x2="370.0" y2="764.5" stroke="#183666" stroke-width="2" stroke-linecap="square"/>
-<polygon points="370.0,764.5 381.1,760.0 381.1,769.0" fill="#183666" stroke="none"/>
-<rect x="669.0" y="826.7" width="232.0" height="21.0" rx="4" ry="4" fill="#ffffff" stroke="none" stroke-width="0"/>
-<text x="676.0" y="841.7" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#183666">F55 Staged CMO diff summary</text>
-</g>
-<g class="g-edge" data-flow="F52b" data-src="CHED" data-dst="P6">
-<line x1="370.0" y1="839.5" x2="496.1" y2="839.5" stroke="#c2410c" stroke-width="2" stroke-linecap="square"/>
-<line x1="496.1" y1="839.5" x2="496.1" y2="873.5" stroke="#c2410c" stroke-width="2" stroke-linecap="square"/>
-<line x1="496.1" y1="873.5" x2="1043.0" y2="873.5" stroke="#c2410c" stroke-width="2" stroke-linecap="square"/>
-<polygon points="1043.0,873.5 1031.9,878.0 1031.9,869.0" fill="#c2410c" stroke="none"/>
-<rect x="608.5" y="863.0" width="353.0" height="21.0" rx="4" ry="4" fill="#ffffff" stroke="none" stroke-width="0"/>
-<text x="615.5" y="878.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#c2410c">F52b Scraped CMO HTML pages and PDF files</text>
-</g>
-<g class="g-edge" data-flow="F52" data-src="P6" data-dst="CHED">
-<line x1="1043.0" y1="909.8" x2="480.6" y2="909.8" stroke="#c2410c" stroke-width="2" stroke-linecap="square"/>
-<line x1="480.6" y1="909.8" x2="480.6" y2="866.5" stroke="#c2410c" stroke-width="2" stroke-linecap="square"/>
-<line x1="480.6" y1="866.5" x2="370.0" y2="866.5" stroke="#c2410c" stroke-width="2" stroke-linecap="square"/>
-<polygon points="370.0,866.5 381.1,862.0 381.1,871.0" fill="#c2410c" stroke="none"/>
-<rect x="666.5" y="899.3" width="237.0" height="21.0" rx="4" ry="4" fill="#ffffff" stroke="none" stroke-width="0"/>
-<text x="673.5" y="914.3" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#c2410c">F52 CMO portal scrape request</text>
+<line x1="1043.0" y1="909.8" x2="458.0" y2="909.8" stroke="#183666" stroke-width="2" stroke-linecap="square"/>
+<line x1="458.0" y1="909.8" x2="458.0" y2="815.5" stroke="#183666" stroke-width="2" stroke-linecap="square"/>
+<line x1="458.0" y1="815.5" x2="370.0" y2="815.5" stroke="#183666" stroke-width="2" stroke-linecap="square"/>
+<polygon points="370.0,815.5 381.1,811.0 381.1,820.0" fill="#183666" stroke="none"/>
+<rect x="669.0" y="899.3" width="232.0" height="21.0" rx="4" ry="4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="676.0" y="914.3" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#183666">F55 Staged CMO diff summary</text>
 </g>
 <g class="g-edge" data-flow="F50" data-src="P5" data-dst="D4">
 <line x1="1507.0" y1="298.2" x2="2068.9" y2="298.2" stroke="#1e4082" stroke-width="2" stroke-linecap="square"/>
@@ -391,14 +393,14 @@
 <text x="1148.0" y="384.5" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#0f2448">Review, Approve and Lock</text>
 <text x="1221.5" y="408.5" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#0f2448">Curriculum</text>
 </g>
-<g class="g-node" data-node="P6" data-kind="process" data-label="6.0 Scrape, Parse and Manage CHED Compliance">
+<g class="g-node" data-node="P6" data-kind="process" data-label="6.0 Upload, Parse and Manage CHED Compliance">
 <rect x="1050.0" y="671.0" width="460.0" height="272.0" rx="14" ry="14" fill="#e2e8f0" stroke="#e2e8f0" stroke-width="1"/>
 <rect x="1045.0" y="666.0" width="460.0" height="272.0" rx="14" ry="14" fill="#f1f5fd" stroke="#183666" stroke-width="3"/>
 <rect x="1045.0" y="666.0" width="460.0" height="38.0" rx="14" ry="14" fill="#183666" stroke="#183666" stroke-width="1"/>
 <rect x="1045.0" y="692.0" width="460.0" height="12.0" fill="#183666" stroke="none" stroke-width="0"/>
 <line x1="1045.0" y1="704.0" x2="1505.0" y2="704.0" stroke="#183666" stroke-width="2" stroke-linecap="square"/>
 <text x="1261.0" y="692.5" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#ffffff">6.0</text>
-<text x="1148.5" y="814.5" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#0f2448">Scrape, Parse and Manage</text>
+<text x="1148.0" y="814.5" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#0f2448">Upload, Parse and Manage</text>
 <text x="1188.0" y="838.5" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#0f2448">CHED Compliance</text>
 </g>
 <g class="g-node" data-node="PD" data-kind="entity" data-label="Program Director">
@@ -415,20 +417,13 @@
 <rect x="48.0" y="280.0" width="320.0" height="7.0" fill="#4338ca" stroke="none" stroke-width="0"/>
 <text x="127.5" y="331.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1e293b">Executive Director</text>
 </g>
-<g class="g-node" data-node="CHED" data-kind="entity" data-label="CHED (CMO Portal)">
-<rect x="52.0" y="816.0" width="320.0" height="82.0" rx="8" ry="8" fill="#e2e8f0" stroke="#e2e8f0" stroke-width="1"/>
-<rect x="48.0" y="812.0" width="320.0" height="82.0" fill="#f8fafc" stroke="#c2410c" stroke-width="2"/>
-<rect x="48.0" y="812.0" width="9.0" height="82.0" fill="#c2410c" stroke="none" stroke-width="0"/>
-<rect x="48.0" y="812.0" width="320.0" height="7.0" fill="#c2410c" stroke="none" stroke-width="0"/>
-<text x="124.5" y="861.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1e293b">CHED (CMO Portal)</text>
-</g>
 <g class="g-node" data-node="ADM" data-kind="entity" data-label="System Administrator">
-<rect x="52.0" y="714.0" width="320.0" height="82.0" rx="8" ry="8" fill="#e2e8f0" stroke="#e2e8f0" stroke-width="1"/>
-<rect x="48.0" y="710.0" width="320.0" height="82.0" fill="#f8fafc" stroke="#183666" stroke-width="2"/>
-<rect x="48.0" y="710.0" width="9.0" height="82.0" fill="#183666" stroke="none" stroke-width="0"/>
-<rect x="48.0" y="710.0" width="320.0" height="7.0" fill="#183666" stroke="none" stroke-width="0"/>
-<text x="178.0" y="748.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1e293b">System</text>
-<text x="149.5" y="770.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1e293b">Administrator</text>
+<rect x="52.0" y="765.0" width="320.0" height="82.0" rx="8" ry="8" fill="#e2e8f0" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="48.0" y="761.0" width="320.0" height="82.0" fill="#f8fafc" stroke="#183666" stroke-width="2"/>
+<rect x="48.0" y="761.0" width="9.0" height="82.0" fill="#183666" stroke="none" stroke-width="0"/>
+<rect x="48.0" y="761.0" width="320.0" height="7.0" fill="#183666" stroke="none" stroke-width="0"/>
+<text x="178.0" y="799.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1e293b">System</text>
+<text x="149.5" y="821.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1e293b">Administrator</text>
 </g>
 <g class="g-node" data-node="D5" data-kind="store" data-label="D5 Editions, Courses and Cohorts">
 <rect x="2132.0" y="382.0" width="460.0" height="88.0" fill="#ffffff" stroke="none" stroke-width="0"/>
@@ -489,5 +484,5 @@
 <text x="2280.0" y="818.4" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#64748b">ched_cmo_registry, ched_import_staging,</text>
 <text x="2343.5" y="831.4" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#64748b">ched_benchmarks</text>
 </g>
-<text x="48.0" y="1036.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#64748b">Gane &amp; Sarson Level 0 Orthogonal DFD (No Subprocesses)  ·  2 Processes  ·  4 External Entities  ·  5 Logical Data Stores</text>
+<text x="48.0" y="1036.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#64748b">Gane &amp; Sarson Level 0 Orthogonal DFD (No Subprocesses)  ·  2 Processes  ·  3 External Entities  ·  5 Logical Data Stores</text>
 </svg>

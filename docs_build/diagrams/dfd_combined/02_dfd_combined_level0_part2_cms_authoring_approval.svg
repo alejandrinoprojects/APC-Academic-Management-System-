@@ -161,10 +161,9 @@
 <line x1="2287.0" y1="272.4" x2="2287.0" y2="396.4" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
 <text x="2238.5" y="341.9" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D5</text>
 <text x="2379.5" y="313.9" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">Editions, Courses and Cohorts</text>
-<text x="2337.5" y="338.4" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">curriculum_categories, curriculum_editions, past_editions,</text>
-<text x="2342.5" y="354.4" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">past_edition_years, cohorts, courses, course_requisites,</text>
-<text x="2358.5" y="370.4" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">course_so_mappings, clo_versions, clo_definitions,</text>
-<text x="2375.5" y="386.4" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">course_learning_outcomes, clo_so_mappings</text>
+<text x="2337.5" y="346.4" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">curriculum_categories, curriculum_editions, past_editions,</text>
+<text x="2342.5" y="362.4" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">past_edition_years, cohorts, courses, course_requisites,</text>
+<text x="2453.0" y="377.4" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">course_so_mappings</text>
 </g>
 <g class="g-node" data-node="D6" data-kind="store" data-label="D6 Delegations and Approval Requests">
 <rect x="2207.0" y="430.0" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
@@ -328,10 +327,9 @@
 <line x1="2287.0" y1="921.2" x2="2287.0" y2="1045.2" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
 <text x="2238.5" y="990.8" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D5</text>
 <text x="2379.5" y="962.8" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">Editions, Courses and Cohorts</text>
-<text x="2337.5" y="987.2" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">curriculum_categories, curriculum_editions, past_editions,</text>
-<text x="2342.5" y="1003.2" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">past_edition_years, cohorts, courses, course_requisites,</text>
-<text x="2358.5" y="1019.2" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">course_so_mappings, clo_versions, clo_definitions,</text>
-<text x="2375.5" y="1035.2" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">course_learning_outcomes, clo_so_mappings</text>
+<text x="2337.5" y="995.2" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">curriculum_categories, curriculum_editions, past_editions,</text>
+<text x="2342.5" y="1011.2" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">past_edition_years, cohorts, courses, course_requisites,</text>
+<text x="2453.0" y="1026.2" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">course_so_mappings</text>
 </g>
 <g class="g-node" data-node="D6" data-kind="store" data-label="D6 Delegations and Approval Requests">
 <rect x="2207.0" y="1079.8" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>

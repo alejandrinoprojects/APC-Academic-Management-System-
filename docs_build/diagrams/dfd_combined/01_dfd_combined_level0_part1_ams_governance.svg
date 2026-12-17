@@ -463,10 +463,9 @@
 <line x1="2287.0" y1="1500.0" x2="2287.0" y2="1624.0" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
 <text x="2232.5" y="1569.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D5</text>
 <text x="2379.5" y="1541.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">Editions, Courses and Cohorts</text>
-<text x="2337.5" y="1566.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">curriculum_categories, curriculum_editions, past_editions,</text>
-<text x="2342.5" y="1582.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">past_edition_years, cohorts, courses, course_requisites,</text>
-<text x="2358.5" y="1598.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">course_so_mappings, clo_versions, clo_definitions,</text>
-<text x="2375.5" y="1614.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">course_learning_outcomes, clo_so_mappings</text>
+<text x="2337.5" y="1574.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">curriculum_categories, curriculum_editions, past_editions,</text>
+<text x="2342.5" y="1590.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">past_edition_years, cohorts, courses, course_requisites,</text>
+<text x="2453.0" y="1605.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">course_so_mappings</text>
 </g>
 <g class="g-node" data-node="D9" data-kind="store" data-label="D9 Central Audit Log">
 <rect x="2207.0" y="1660.0" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>

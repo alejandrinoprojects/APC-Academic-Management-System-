@@ -556,12 +556,11 @@
 <text x="2173.0" y="354.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">5.0 Ref</text>
 <text x="2268.5" y="353.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#0f766e">Manage OBE Hierarchy and Curriculum Maps</text>
 </g>
-<g class="g-node" data-node="6.0" data-kind="process_ref" data-label="6.0 Author Editions, Courses, Requisites, CLOs and Cohorts">
+<g class="g-node" data-node="6.0" data-kind="process_ref" data-label="6.0 Author Editions, Courses, Requisites and Cohorts">
 <rect x="2152.0" y="871.0" width="460.0" height="52.0" rx="10" ry="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
 <rect x="2158.0" y="877.0" width="78.0" height="40.0" rx="6" ry="6" fill="#0d9488" stroke="none" stroke-width="0"/>
 <text x="2173.0" y="902.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">6.0 Ref</text>
-<text x="2299.0" y="892.5" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#0f766e">Author Editions, Courses, Requisites,</text>
-<text x="2364.5" y="908.5" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#0f766e">CLOs and Cohorts</text>
+<text x="2252.5" y="901.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#0f766e">Author Editions, Courses, Requisites and Cohorts</text>
 </g>
 <g class="g-node" data-node="7.0" data-kind="process_ref" data-label="7.0 Manage Course Assignments and Delegations">
 <rect x="2152.0" y="941.0" width="460.0" height="52.0" rx="10" ry="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>

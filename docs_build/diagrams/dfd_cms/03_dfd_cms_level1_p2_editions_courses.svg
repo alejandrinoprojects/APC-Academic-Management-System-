@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2850 2470" width="2850" height="2470">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2850 1862" width="2850" height="1862">
 <rect width="100%" height="100%" fill="#ffffff"/>
 <text x="839.5" y="42.0" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="bold" fill="#183666">CMS Level 1 DFD - Process 2.0: Author Editions, Courses, Requisites and Cohorts</text>
 <rect x="30.0" y="95.0" width="2790.0" height="786.0" rx="14" ry="14" fill="#f9fafd" stroke="#d7deeb" stroke-width="2"/>
@@ -205,139 +205,78 @@
 <text x="2226.5" y="1307.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D34</text>
 <text x="2438.0" y="1305.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">course_requisites</text>
 </g>
-<rect x="30.0" y="1399.0" width="2790.0" height="938.0" rx="14" ry="14" fill="#f9fafd" stroke="#d7deeb" stroke-width="2"/>
+<rect x="30.0" y="1399.0" width="2790.0" height="330.0" rx="14" ry="14" fill="#f9fafd" stroke="#d7deeb" stroke-width="2"/>
 <g class="g-edge" data-flow="C2.17" data-src="FAC" data-dst="P2_3">
-<line x1="387.0" y1="1621.5" x2="1174.0" y2="1621.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<line x1="1174.0" y1="1621.5" x2="1174.0" y2="1811.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<line x1="1174.0" y1="1811.5" x2="1218.0" y2="1811.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<polygon points="1218.0,1811.5 1204.1,1817.1 1204.1,1805.9" fill="#183666" stroke="none"/>
-<rect x="609.0" y="1609.0" width="343.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
-<text x="615.0" y="1626.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C2.17 Course SO mastery and CLO edits</text>
+<line x1="387.0" y1="1469.5" x2="1174.0" y2="1469.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1174.0" y1="1469.5" x2="1174.0" y2="1537.9" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1174.0" y1="1537.9" x2="1218.0" y2="1537.9" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1218.0,1537.9 1204.1,1543.5 1204.1,1532.3" fill="#183666" stroke="none"/>
+<rect x="647.5" y="1457.0" width="266.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="653.5" y="1474.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C2.17 Course SO mastery edits</text>
 </g>
 <g class="g-edge" data-flow="C2.21" data-src="P2_3" data-dst="FAC">
-<line x1="1218.0" y1="1832.3" x2="1156.0" y2="1832.3" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<line x1="1156.0" y1="1832.3" x2="1156.0" y2="1653.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<line x1="1156.0" y1="1653.5" x2="387.0" y2="1653.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<polygon points="387.0,1653.5 400.9,1647.9 400.9,1659.1" fill="#183666" stroke="none"/>
-<rect x="569.0" y="1641.0" width="405.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
-<text x="575.0" y="1658.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C2.21 Course matrix, CLO and SO mapping view</text>
+<line x1="1218.0" y1="1558.7" x2="1156.0" y2="1558.7" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1156.0" y1="1558.7" x2="1156.0" y2="1501.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1156.0" y1="1501.5" x2="387.0" y2="1501.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="387.0,1501.5 400.9,1495.9 400.9,1507.1" fill="#183666" stroke="none"/>
+<rect x="592.5" y="1489.0" width="358.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="598.5" y="1506.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C2.21 Course matrix and SO mapping view</text>
 </g>
 <g class="g-edge" data-flow="C2.18" data-src="PD" data-dst="P2_3">
-<line x1="387.0" y1="2102.5" x2="1138.0" y2="2102.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<line x1="1138.0" y1="2102.5" x2="1138.0" y2="1914.9" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<line x1="1138.0" y1="1914.9" x2="1218.0" y2="1914.9" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<polygon points="1218.0,1914.9 1204.1,1920.5 1204.1,1909.3" fill="#183666" stroke="none"/>
-<rect x="594.5" y="2090.0" width="336.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
-<text x="600.5" y="2107.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C2.18 PD SO mastery and CLO updates</text>
+<line x1="387.0" y1="1646.5" x2="1138.0" y2="1646.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1138.0" y1="1646.5" x2="1138.0" y2="1580.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1138.0" y1="1580.5" x2="1218.0" y2="1580.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1218.0,1580.5 1204.1,1586.1 1204.1,1574.9" fill="#183666" stroke="none"/>
+<rect x="633.0" y="1634.0" width="259.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="639.0" y="1651.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C2.18 PD SO mastery updates</text>
 </g>
 <g class="g-edge" data-flow="C2.19" data-src="D24" data-dst="P2_3">
-<line x1="2203.0" y1="1482.5" x2="1676.0" y2="1482.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<line x1="1676.0" y1="1482.5" x2="1676.0" y2="1790.9" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<line x1="1676.0" y1="1790.9" x2="1632.0" y2="1790.9" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<polygon points="1632.0,1790.9 1645.9,1785.3 1645.9,1796.5" fill="#183666" stroke="none"/>
-<rect x="1807.5" y="1470.0" width="264.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
-<text x="1813.5" y="1487.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C2.19 Target student outcomes</text>
+<line x1="2203.0" y1="1485.5" x2="1676.0" y2="1485.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1676.0" y1="1485.5" x2="1676.0" y2="1548.3" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1676.0" y1="1548.3" x2="1632.0" y2="1548.3" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1632.0,1548.3 1645.9,1542.7 1645.9,1553.9" fill="#183666" stroke="none"/>
+<rect x="1807.5" y="1473.0" width="264.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1813.5" y="1490.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C2.19 Target student outcomes</text>
 </g>
 <g class="g-edge" data-flow="C2.20" data-src="P2_3" data-dst="D35">
-<line x1="1632.0" y1="1821.9" x2="1694.0" y2="1821.9" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<line x1="1694.0" y1="1821.9" x2="1694.0" y2="1637.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<line x1="1694.0" y1="1637.5" x2="2203.0" y2="1637.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<polygon points="2203.0,1637.5 2189.1,1643.1 2189.1,1631.9" fill="#183666" stroke="none"/>
-<rect x="1784.5" y="1625.0" width="328.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
-<text x="1790.5" y="1642.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C2.20 Course-to-SO mastery mappings</text>
+<line x1="1632.0" y1="1580.5" x2="1694.0" y2="1580.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1694.0" y1="1580.5" x2="1694.0" y2="1646.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1694.0" y1="1646.5" x2="2203.0" y2="1646.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="2203.0,1646.5 2189.1,1652.1 2189.1,1640.9" fill="#183666" stroke="none"/>
+<rect x="1784.5" y="1634.0" width="328.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1790.5" y="1651.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C2.20 Course-to-SO mastery mappings</text>
 </g>
-<g class="g-edge" data-flow="C2.22" data-src="P2_3" data-dst="D43">
-<line x1="1632.0" y1="1852.9" x2="1712.0" y2="1852.9" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<line x1="1712.0" y1="1852.9" x2="1712.0" y2="1792.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<line x1="1712.0" y1="1792.5" x2="2203.0" y2="1792.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<polygon points="2203.0,1792.5 2189.1,1798.1 2189.1,1786.9" fill="#183666" stroke="none"/>
-<rect x="1842.5" y="1782.0" width="230.0" height="21.0" fill="#ffffff" stroke="none" stroke-width="0"/>
-<text x="1848.5" y="1799.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C2.22 CLO version records</text>
-</g>
-<g class="g-edge" data-flow="C2.23" data-src="P2_3" data-dst="D44">
-<line x1="1632.0" y1="1883.9" x2="1730.0" y2="1883.9" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<line x1="1730.0" y1="1883.9" x2="1730.0" y2="1947.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<line x1="1730.0" y1="1947.5" x2="2203.0" y2="1947.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<polygon points="2203.0,1947.5 2189.1,1953.1 2189.1,1941.9" fill="#183666" stroke="none"/>
-<rect x="1830.0" y="1937.0" width="273.0" height="21.0" fill="#ffffff" stroke="none" stroke-width="0"/>
-<text x="1836.0" y="1954.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C2.23 Canonical CLO definitions</text>
-</g>
-<g class="g-edge" data-flow="C2.24" data-src="P2_3" data-dst="D45">
-<line x1="1632.0" y1="1914.9" x2="1748.0" y2="1914.9" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<line x1="1748.0" y1="1914.9" x2="1748.0" y2="2102.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<line x1="1748.0" y1="2102.5" x2="2203.0" y2="2102.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<polygon points="2203.0,2102.5 2189.1,2108.1 2189.1,2096.9" fill="#183666" stroke="none"/>
-<rect x="1796.0" y="2090.0" width="359.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
-<text x="1802.0" y="2107.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C2.24 Course learning outcome statements</text>
-</g>
-<g class="g-edge" data-flow="C2.25" data-src="P2_3" data-dst="D46">
-<line x1="1632.0" y1="1945.9" x2="1766.0" y2="1945.9" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<line x1="1766.0" y1="1945.9" x2="1766.0" y2="2257.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<line x1="1766.0" y1="2257.5" x2="2203.0" y2="2257.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<polygon points="2203.0,2257.5 2189.1,2263.1 2189.1,2251.9" fill="#183666" stroke="none"/>
-<rect x="1844.0" y="2245.0" width="281.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
-<text x="1850.0" y="2262.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C2.25 CLO-to-SO alignment rows</text>
-</g>
-<g class="g-node" data-node="P2_3" data-kind="process" data-label="2.3 Map Course-to-SO Mastery and CLOs">
-<rect x="1220.0" y="1780.5" width="410.0" height="175.0" rx="20" ry="20" fill="#cfd4ec" stroke="#1e2438" stroke-width="3"/>
-<line x1="1220.0" y1="1822.5" x2="1630.0" y2="1822.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
-<text x="1410.0" y="1809.5" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#141414">2.3</text>
-<text x="1296.0" y="1882.0" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#141414">Map Course-to-SO Mastery</text>
-<text x="1378.0" y="1907.0" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#141414">and CLOs</text>
+<g class="g-node" data-node="P2_3" data-kind="process" data-label="2.3 Map Course-to-SO Mastery">
+<rect x="1220.0" y="1476.5" width="410.0" height="175.0" rx="20" ry="20" fill="#cfd4ec" stroke="#1e2438" stroke-width="3"/>
+<line x1="1220.0" y1="1518.5" x2="1630.0" y2="1518.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="1410.0" y="1505.5" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#141414">2.3</text>
+<text x="1296.0" y="1590.5" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#141414">Map Course-to-SO Mastery</text>
 </g>
 <g class="g-node" data-node="FAC" data-kind="entity" data-label="Faculty Member">
-<rect x="83.0" y="1571.5" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
-<rect x="95.0" y="1583.5" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
-<line x1="371.0" y1="1583.5" x2="371.0" y2="1691.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
-<text x="151.0" y="1643.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Faculty Member</text>
+<rect x="83.0" y="1419.5" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
+<rect x="95.0" y="1431.5" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
+<line x1="371.0" y1="1431.5" x2="371.0" y2="1539.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="151.0" y="1491.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Faculty Member</text>
 </g>
 <g class="g-node" data-node="PD" data-kind="entity" data-label="Program Director">
-<rect x="83.0" y="2036.5" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
-<rect x="95.0" y="2048.5" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
-<line x1="371.0" y1="2048.5" x2="371.0" y2="2156.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
-<text x="145.5" y="2108.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Program Director</text>
+<rect x="83.0" y="1580.5" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
+<rect x="95.0" y="1592.5" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
+<line x1="371.0" y1="1592.5" x2="371.0" y2="1700.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="145.5" y="1652.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Program Director</text>
 </g>
 <g class="g-node" data-node="D24" data-kind="store" data-label="D24 obe_student_outcomes">
-<rect x="2207.0" y="1422.5" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
-<polyline points="2755.0,1420.5 2205.0,1420.5 2205.0,1544.5 2755.0,1544.5" fill="none" stroke="#1e2438" stroke-width="3"/>
-<line x1="2287.0" y1="1420.5" x2="2287.0" y2="1544.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
-<text x="2226.5" y="1490.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D24</text>
-<text x="2411.5" y="1487.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">obe_student_outcomes</text>
+<rect x="2207.0" y="1425.5" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,1423.5 2205.0,1423.5 2205.0,1547.5 2755.0,1547.5" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2287.0" y1="1423.5" x2="2287.0" y2="1547.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2226.5" y="1493.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D24</text>
+<text x="2411.5" y="1490.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">obe_student_outcomes</text>
 </g>
 <g class="g-node" data-node="D35" data-kind="store" data-label="D35 course_so_mappings">
-<rect x="2207.0" y="1577.5" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
-<polyline points="2755.0,1575.5 2205.0,1575.5 2205.0,1699.5 2755.0,1699.5" fill="none" stroke="#1e2438" stroke-width="3"/>
-<line x1="2287.0" y1="1575.5" x2="2287.0" y2="1699.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
-<text x="2226.5" y="1645.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D35</text>
-<text x="2420.5" y="1642.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">course_so_mappings</text>
-</g>
-<g class="g-node" data-node="D43" data-kind="store" data-label="D43 clo_versions">
-<rect x="2207.0" y="1732.5" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
-<polyline points="2755.0,1730.5 2205.0,1730.5 2205.0,1854.5 2755.0,1854.5" fill="none" stroke="#1e2438" stroke-width="3"/>
-<line x1="2287.0" y1="1730.5" x2="2287.0" y2="1854.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
-<text x="2226.5" y="1800.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D43</text>
-<text x="2461.5" y="1797.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">clo_versions</text>
-</g>
-<g class="g-node" data-node="D44" data-kind="store" data-label="D44 clo_definitions">
-<rect x="2207.0" y="1887.5" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
-<polyline points="2755.0,1885.5 2205.0,1885.5 2205.0,2009.5 2755.0,2009.5" fill="none" stroke="#1e2438" stroke-width="3"/>
-<line x1="2287.0" y1="1885.5" x2="2287.0" y2="2009.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
-<text x="2226.5" y="1955.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D44</text>
-<text x="2453.0" y="1952.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">clo_definitions</text>
-</g>
-<g class="g-node" data-node="D45" data-kind="store" data-label="D45 course_learning_outcomes">
-<rect x="2207.0" y="2042.5" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
-<polyline points="2755.0,2040.5 2205.0,2040.5 2205.0,2164.5 2755.0,2164.5" fill="none" stroke="#1e2438" stroke-width="3"/>
-<line x1="2287.0" y1="2040.5" x2="2287.0" y2="2164.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
-<text x="2226.5" y="2110.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D45</text>
-<text x="2394.5" y="2107.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">course_learning_outcomes</text>
-</g>
-<g class="g-node" data-node="D46" data-kind="store" data-label="D46 clo_so_mappings">
-<rect x="2207.0" y="2197.5" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
-<polyline points="2755.0,2195.5 2205.0,2195.5 2205.0,2319.5 2755.0,2319.5" fill="none" stroke="#1e2438" stroke-width="3"/>
-<line x1="2287.0" y1="2195.5" x2="2287.0" y2="2319.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
-<text x="2226.5" y="2265.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D46</text>
-<text x="2438.5" y="2262.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">clo_so_mappings</text>
+<rect x="2207.0" y="1586.5" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
+<polyline points="2755.0,1584.5 2205.0,1584.5 2205.0,1708.5 2755.0,1708.5" fill="none" stroke="#1e2438" stroke-width="3"/>
+<line x1="2287.0" y1="1584.5" x2="2287.0" y2="1708.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
+<text x="2226.5" y="1654.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D35</text>
+<text x="2420.5" y="1651.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">course_so_mappings</text>
 </g>
 <g class="g-edge" data-flow="C2.7" data-src="P2_1" data-dst="P2_2">
 <line x1="1425.0" y1="575.5" x2="1425.0" y2="1052.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
@@ -346,10 +285,10 @@
 <text x="1441.0" y="818.5" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C2.7 Unlocked edition scope</text>
 </g>
 <g class="g-edge" data-flow="C2.16" data-src="P2_2" data-dst="P2_3">
-<line x1="1425.0" y1="1227.5" x2="1425.0" y2="1780.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<polygon points="1425.0,1780.5 1419.4,1766.6 1430.6,1766.6" fill="#183666" stroke="none"/>
-<rect x="1435.0" y="1491.5" width="342.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
-<text x="1441.0" y="1508.5" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C2.16 Edition course IDs for SO mapping</text>
+<line x1="1425.0" y1="1227.5" x2="1425.0" y2="1476.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1425.0,1476.5 1419.4,1462.6 1430.6,1462.6" fill="#183666" stroke="none"/>
+<rect x="1435.0" y="1339.5" width="342.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1441.0" y="1356.5" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C2.16 Edition course IDs for SO mapping</text>
 </g>
-<text x="40.0" y="2441.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#5a5f69">Gane &amp; Sarson Level 1 Decomposition of Process 2.0 (Orthogonal). Data Stores D01-D46 correspond 1-to-1 to physical SQLite/MySQL/D1 database tables.</text>
+<text x="40.0" y="1833.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#5a5f69">Gane &amp; Sarson Level 1 Decomposition of Process 2.0 (Orthogonal). Data Stores D01-D46 correspond 1-to-1 to physical SQLite/MySQL/D1 database tables.</text>
 </svg>

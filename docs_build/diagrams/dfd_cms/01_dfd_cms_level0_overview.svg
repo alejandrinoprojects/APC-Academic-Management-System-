@@ -205,10 +205,9 @@
 <text x="2238.5" y="667.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D2</text>
 <text x="2385.0" y="628.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">Editions, Courses, Requisites</text>
 <text x="2464.0" y="649.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">and Cohorts</text>
-<text x="2337.5" y="663.5" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">curriculum_categories, curriculum_editions, past_editions,</text>
-<text x="2342.5" y="679.5" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">past_edition_years, cohorts, courses, course_requisites,</text>
-<text x="2358.5" y="695.5" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">course_so_mappings, clo_versions, clo_definitions,</text>
-<text x="2375.5" y="711.5" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">course_learning_outcomes, clo_so_mappings</text>
+<text x="2337.5" y="671.5" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">curriculum_categories, curriculum_editions, past_editions,</text>
+<text x="2342.5" y="687.5" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">past_edition_years, cohorts, courses, course_requisites,</text>
+<text x="2453.0" y="702.5" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">course_so_mappings</text>
 </g>
 <g class="g-node" data-node="D1" data-kind="store" data-label="D1 OBE Versions and Curriculum Maps">
 <rect x="2207.0" y="812.5" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
@@ -387,10 +386,9 @@
 <text x="2238.5" y="1407.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D2</text>
 <text x="2385.0" y="1368.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">Editions, Courses, Requisites</text>
 <text x="2464.0" y="1389.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">and Cohorts</text>
-<text x="2337.5" y="1404.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">curriculum_categories, curriculum_editions, past_editions,</text>
-<text x="2342.5" y="1420.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">past_edition_years, cohorts, courses, course_requisites,</text>
-<text x="2358.5" y="1436.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">course_so_mappings, clo_versions, clo_definitions,</text>
-<text x="2375.5" y="1452.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">course_learning_outcomes, clo_so_mappings</text>
+<text x="2337.5" y="1412.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">curriculum_categories, curriculum_editions, past_editions,</text>
+<text x="2342.5" y="1428.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">past_edition_years, cohorts, courses, course_requisites,</text>
+<text x="2453.0" y="1443.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">course_so_mappings</text>
 </g>
 <g class="g-node" data-node="D3" data-kind="store" data-label="D3 Course Assignments, Delegations and Approvals">
 <rect x="2207.0" y="1498.0" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>
@@ -416,53 +414,53 @@
 <text x="2341.0" y="1759.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">curriculum_maps, peo_ga_mappings, so_peo_mappings</text>
 </g>
 <rect x="30.0" y="1815.0" width="2790.0" height="570.0" rx="14" ry="14" fill="#f9fafd" stroke="#d7deeb" stroke-width="2"/>
-<g class="g-edge" data-flow="C30" data-src="P5" data-dst="CHED">
-<line x1="1218.0" y1="2047.8" x2="1174.0" y2="2047.8" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<line x1="1174.0" y1="2047.8" x2="1174.0" y2="1875.2" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<line x1="1174.0" y1="1875.2" x2="387.0" y2="1875.2" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<polygon points="387.0,1875.2 400.9,1869.7 400.9,1880.8" fill="#183666" stroke="none"/>
-<rect x="647.5" y="1862.8" width="266.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
-<text x="653.5" y="1879.8" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C30 CMO portal scrape request</text>
-</g>
-<g class="g-edge" data-flow="C30b" data-src="CHED" data-dst="P5">
-<line x1="387.0" y1="1907.2" x2="1156.0" y2="1907.2" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<line x1="1156.0" y1="1907.2" x2="1156.0" y2="2068.7" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<line x1="1156.0" y1="2068.7" x2="1218.0" y2="2068.7" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<polygon points="1218.0,2068.7 1204.1,2074.2 1204.1,2063.1" fill="#183666" stroke="none"/>
-<rect x="574.0" y="1894.8" width="395.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
-<text x="580.0" y="1911.8" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C30b Scraped CMO HTML pages and PDF files</text>
-</g>
-<g class="g-edge" data-flow="C31" data-src="ADM" data-dst="P5">
-<line x1="387.0" y1="2015.8" x2="1138.0" y2="2015.8" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<line x1="1138.0" y1="2015.8" x2="1138.0" y2="2075.9" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<line x1="1138.0" y1="2075.9" x2="1218.0" y2="2075.9" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<polygon points="1218.0,2075.9 1204.1,2081.5 1204.1,2070.4" fill="#183666" stroke="none"/>
-<rect x="583.5" y="2003.2" width="358.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
-<text x="589.5" y="2020.2" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C31 CMO staging publish or reject decision</text>
-</g>
-<g class="g-edge" data-flow="C39" data-src="P5" data-dst="ADM">
-<line x1="1218.0" y1="2096.8" x2="1120.0" y2="2096.8" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<line x1="1120.0" y1="2096.8" x2="1120.0" y2="2047.8" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<line x1="1120.0" y1="2047.8" x2="387.0" y2="2047.8" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
-<polygon points="387.0,2047.8 400.9,2042.2 400.9,2053.3" fill="#183666" stroke="none"/>
-<rect x="622.5" y="2035.2" width="262.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
-<text x="628.5" y="2052.2" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C39 Staged CMO diff summary</text>
+<g class="g-edge" data-flow="C30" data-src="PD" data-dst="P5">
+<line x1="387.0" y1="1859.2" x2="1174.0" y2="1859.2" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1174.0" y1="1859.2" x2="1174.0" y2="2037.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1174.0" y1="2037.5" x2="1218.0" y2="2037.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1218.0,2037.5 1204.1,2043.0 1204.1,2031.9" fill="#183666" stroke="none"/>
+<rect x="631.0" y="1846.8" width="299.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="637.0" y="1863.8" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C30 Uploaded CHED CMO PDF file</text>
 </g>
 <g class="g-edge" data-flow="C32" data-src="PD" data-dst="P5">
+<line x1="387.0" y1="1891.2" x2="1156.0" y2="1891.2" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1156.0" y1="1891.2" x2="1156.0" y2="2058.2" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1156.0" y1="2058.2" x2="1218.0" y2="2058.2" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1218.0,2058.2 1204.1,2063.8 1204.1,2052.7" fill="#183666" stroke="none"/>
+<rect x="560.0" y="1878.8" width="423.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="566.0" y="1895.8" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C32 Compliance check and registrar export request</text>
+</g>
+<g class="g-edge" data-flow="C38" data-src="P5" data-dst="PD">
+<line x1="1218.0" y1="2079.1" x2="1138.0" y2="2079.1" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1138.0" y1="2079.1" x2="1138.0" y2="1923.2" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1138.0" y1="1923.2" x2="387.0" y2="1923.2" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="387.0,1923.2 400.9,1917.7 400.9,1928.8" fill="#183666" stroke="none"/>
+<rect x="556.0" y="1910.8" width="413.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="562.0" y="1927.8" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C38 CHED compliance report and registrar sheets</text>
+</g>
+<g class="g-edge" data-flow="C30b" data-src="EXD" data-dst="P5">
+<line x1="387.0" y1="2031.8" x2="1120.0" y2="2031.8" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1120.0" y1="2031.8" x2="1120.0" y2="2086.3" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<line x1="1120.0" y1="2086.3" x2="1218.0" y2="2086.3" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
+<polygon points="1218.0,2086.3 1204.1,2091.9 1204.1,2080.8" fill="#183666" stroke="none"/>
+<rect x="599.0" y="2019.2" width="309.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="605.0" y="2036.2" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C30b Uploaded CHED CMO PDF file</text>
+</g>
+<g class="g-edge" data-flow="C31" data-src="ADM" data-dst="P5">
 <line x1="387.0" y1="2156.2" x2="1102.0" y2="2156.2" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
 <line x1="1102.0" y1="2156.2" x2="1102.0" y2="2104.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
 <line x1="1102.0" y1="2104.0" x2="1218.0" y2="2104.0" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
 <polygon points="1218.0,2104.0 1204.1,2109.6 1204.1,2098.5" fill="#183666" stroke="none"/>
-<rect x="533.0" y="2143.8" width="423.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
-<text x="539.0" y="2160.8" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C32 Compliance check and registrar export request</text>
+<rect x="565.5" y="2143.8" width="358.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="571.5" y="2160.8" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C31 CMO staging publish or reject decision</text>
 </g>
-<g class="g-edge" data-flow="C38" data-src="P5" data-dst="PD">
+<g class="g-edge" data-flow="C39" data-src="P5" data-dst="ADM">
 <line x1="1218.0" y1="2124.8" x2="1084.0" y2="2124.8" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
 <line x1="1084.0" y1="2124.8" x2="1084.0" y2="2188.2" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
 <line x1="1084.0" y1="2188.2" x2="387.0" y2="2188.2" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
 <polygon points="387.0,2188.2 400.9,2182.7 400.9,2193.8" fill="#183666" stroke="none"/>
-<rect x="529.0" y="2175.8" width="413.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
-<text x="535.0" y="2192.8" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C38 CHED compliance report and registrar sheets</text>
+<rect x="604.5" y="2175.8" width="262.0" height="25.0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="610.5" y="2192.8" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C39 Staged CMO diff summary</text>
 </g>
 <g class="g-edge" data-flow="C33" data-src="P5" data-dst="D4">
 <line x1="1632.0" y1="2052.5" x2="1676.0" y2="2052.5" stroke="#183666" stroke-width="3" stroke-linecap="square"/>
@@ -512,32 +510,32 @@
 <rect x="630.5" y="2302.2" width="192.0" height="21.0" fill="#ffffff" stroke="none" stroke-width="0"/>
 <text x="636.5" y="2319.2" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#183666">C40 CMS audit events</text>
 </g>
-<g class="g-node" data-node="P5" data-kind="process" data-label="5.0 Scrape, Parse CHED CMOs and Generate Outputs">
+<g class="g-node" data-node="P5" data-kind="process" data-label="5.0 Upload, Parse CHED CMOs and Generate Outputs">
 <rect x="1220.0" y="2012.5" width="410.0" height="175.0" rx="20" ry="20" fill="#cfd4ec" stroke="#1e2438" stroke-width="3"/>
 <line x1="1220.0" y1="2054.5" x2="1630.0" y2="2054.5" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
 <text x="1410.0" y="2041.5" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#141414">5.0</text>
-<text x="1296.5" y="2114.0" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#141414">Scrape, Parse CHED CMOs</text>
+<text x="1296.0" y="2114.0" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#141414">Upload, Parse CHED CMOs</text>
 <text x="1319.5" y="2139.0" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#141414">and Generate Outputs</text>
 </g>
-<g class="g-node" data-node="CHED" data-kind="entity" data-label="CHED (CMO Portal)">
+<g class="g-node" data-node="PD" data-kind="entity" data-label="Program Director">
 <rect x="83.0" y="1825.2" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
 <rect x="95.0" y="1837.2" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
 <line x1="371.0" y1="1837.2" x2="371.0" y2="1945.2" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
-<text x="172.5" y="1884.2" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">CHED (CMO</text>
-<text x="199.5" y="1909.2" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Portal)</text>
+<text x="145.5" y="1896.8" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Program Director</text>
 </g>
-<g class="g-node" data-node="ADM" data-kind="entity" data-label="System Administrator">
+<g class="g-node" data-node="EXD" data-kind="entity" data-label="Executive Director">
 <rect x="83.0" y="1965.8" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
 <rect x="95.0" y="1977.8" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
 <line x1="371.0" y1="1977.8" x2="371.0" y2="2085.8" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
-<text x="195.0" y="2024.8" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">System</text>
-<text x="163.0" y="2049.8" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Administrator</text>
+<text x="183.0" y="2028.8" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Executive</text>
+<text x="192.0" y="2049.8" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Director</text>
 </g>
-<g class="g-node" data-node="PD" data-kind="entity" data-label="Program Director">
+<g class="g-node" data-node="ADM" data-kind="entity" data-label="System Administrator">
 <rect x="83.0" y="2106.2" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
 <rect x="95.0" y="2118.2" width="290.0" height="108.0" fill="#cfd4ec" stroke="#1e2438" stroke-width="2"/>
 <line x1="371.0" y1="2118.2" x2="371.0" y2="2226.2" stroke="#1e2438" stroke-width="3" stroke-linecap="square"/>
-<text x="145.5" y="2177.8" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Program Director</text>
+<text x="195.0" y="2165.2" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">System</text>
+<text x="163.0" y="2190.2" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">Administrator</text>
 </g>
 <g class="g-node" data-node="AMS" data-kind="entity" data-label="AMS Coordinator Platform">
 <rect x="83.0" y="2246.8" width="302.0" height="120.0" fill="#000000" stroke="none" stroke-width="0"/>
@@ -564,10 +562,9 @@
 <text x="2238.5" y="2109.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#141414">D2</text>
 <text x="2385.0" y="2070.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">Editions, Courses, Requisites</text>
 <text x="2464.0" y="2091.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#141414">and Cohorts</text>
-<text x="2337.5" y="2106.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">curriculum_categories, curriculum_editions, past_editions,</text>
-<text x="2342.5" y="2122.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">past_edition_years, cohorts, courses, course_requisites,</text>
-<text x="2358.5" y="2138.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">course_so_mappings, clo_versions, clo_definitions,</text>
-<text x="2375.5" y="2154.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">course_learning_outcomes, clo_so_mappings</text>
+<text x="2337.5" y="2114.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">curriculum_categories, curriculum_editions, past_editions,</text>
+<text x="2342.5" y="2130.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">past_edition_years, cohorts, courses, course_requisites,</text>
+<text x="2453.0" y="2145.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#5a5f69">course_so_mappings</text>
 </g>
 <g class="g-node" data-node="D5" data-kind="store" data-label="D5 Registrar Documents">
 <rect x="2207.0" y="2229.3" width="548.0" height="120.0" fill="#cfd4ec" stroke="none" stroke-width="0"/>

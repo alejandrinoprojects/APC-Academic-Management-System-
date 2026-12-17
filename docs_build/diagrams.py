@@ -1633,15 +1633,15 @@ def main():
     )
     render_unified_master_dfd(
         os.path.join(master_dir, "06_master_dfd_cms_only.png"),
-        "Master DFD (Unified): CMS Core Only (Processes 1.0 - 5.0, 15 Subprocesses, 7 Entities, Tables D17-D46)",
+        "Master DFD (Unified): CMS Core Only (Processes 1.0 - 5.0, 15 Subprocesses, 6 Entities, Tables D17-D42)",
         CMS_MASTER_DFD,
-        "Gane & Sarson Unified Orthogonal Master DFD (CMS Only): zero duplicate nodes, 5 parent processes, 15 subprocesses, 7 external entities, 30 DB tables (D17-D46).",
+        "Gane & Sarson Unified Orthogonal Master DFD (CMS Only): zero duplicate nodes, 5 parent processes, 15 subprocesses, 6 external entities, 26 DB tables (D17-D42).",
     )
     render_unified_master_dfd(
         os.path.join(master_dir, "09_master_dfd_combined_ams_cms.png"),
-        "Master DFD (Unified): Combined AMS Coordinator + CMS Platform (Processes 1.0 - 9.0, 27 Subprocesses, 7 Entities, All 46 Tables D01-D46)",
+        "Master DFD (Unified): Combined AMS Coordinator + CMS Platform (Processes 1.0 - 9.0, 27 Subprocesses, 6 Entities, Tables D01-D42)",
         COMBINED_MASTER_DFD,
-        "Gane & Sarson Unified Orthogonal Master DFD (Combined): zero duplicate nodes, 9 parent processes, 27 subprocesses, 7 external entities, all 46 DB tables (D01-D46).",
+        "Gane & Sarson Unified Orthogonal Master DFD (Combined): zero duplicate nodes, 9 parent processes, 27 subprocesses, 6 external entities, 42 DB tables (D01-D42).",
     )
 
     render_swimlane_dfd("dfd_ams", "01_dfd_ams_level0_overview.png", "Level 0 Data Flow Diagram: AMS Coordinator Only (Processes 1.0 - 4.0)", AMS_NODES, AMS_FLOWS, ["P1", "P2", "P3", "P4"], "AMS")
@@ -1654,7 +1654,7 @@ def main():
 
     render_swimlane_dfd("dfd_combined", "01_dfd_combined_level0_part1_ams_governance.png", "Combined Level 0 DFD - Part 1: AMS Governance (Processes 1.0 - 3.0)", COMBINED_NODES, COMBINED_FLOWS, ["P1", "P2", "P3"], "COMBINED")
     render_swimlane_dfd("dfd_combined", "02_dfd_combined_level0_part2_cms_authoring_approval.png", "Combined Level 0 DFD - Part 2: CMS Authoring & Approval (Processes 4.0 - 5.0)", COMBINED_NODES, COMBINED_FLOWS, ["P4", "P5"], "COMBINED")
-    render_swimlane_dfd("dfd_combined", "03_dfd_combined_level0_part3_ched_registrar_audit.png", "Combined Level 0 DFD - Part 3: CHED Scraping/Compliance, Registrar & Audit (Processes 6.0 - 7.0)", COMBINED_NODES, COMBINED_FLOWS, ["P6", "P7"], "COMBINED")
+    render_swimlane_dfd("dfd_combined", "03_dfd_combined_level0_part3_ched_registrar_audit.png", "Combined Level 0 DFD - Part 3: CHED Upload/Compliance, Registrar & Audit (Processes 6.0 - 7.0)", COMBINED_NODES, COMBINED_FLOWS, ["P6", "P7"], "COMBINED")
 
     total_png = sum(len([f for f in os.listdir(os.path.join(BASE_OUT, s)) if f.endswith(".png")]) for s in os.listdir(BASE_OUT))
     total_svg = sum(len([f for f in os.listdir(os.path.join(BASE_OUT, s)) if f.endswith(".svg")]) for s in os.listdir(BASE_OUT))

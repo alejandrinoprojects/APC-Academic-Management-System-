@@ -244,16 +244,16 @@
 <line x1="447.7" y1="581.0" x2="447.7" y2="660.0" stroke="#6d28d9" stroke-width="2" stroke-linecap="square"/>
 <line x1="447.7" y1="660.0" x2="1053.0" y2="660.0" stroke="#6d28d9" stroke-width="2" stroke-linecap="square"/>
 <polygon points="1053.0,660.0 1041.9,664.5 1041.9,655.5" fill="#6d28d9" stroke="none"/>
-<rect x="642.0" y="649.5" width="306.0" height="21.0" rx="4" ry="4" fill="#ffffff" stroke="none" stroke-width="0"/>
-<text x="649.0" y="664.5" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#6d28d9">C2.17 Course SO mastery and CLO edits</text>
+<rect x="676.0" y="649.5" width="238.0" height="21.0" rx="4" ry="4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="683.0" y="664.5" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#6d28d9">C2.17 Course SO mastery edits</text>
 </g>
 <g class="g-edge" data-flow="C2.21" data-src="6.0" data-dst="FAC">
 <line x1="1053.0" y1="696.0" x2="434.1" y2="696.0" stroke="#6d28d9" stroke-width="2" stroke-linecap="square"/>
 <line x1="434.1" y1="696.0" x2="434.1" y2="609.0" stroke="#6d28d9" stroke-width="2" stroke-linecap="square"/>
 <line x1="434.1" y1="609.0" x2="380.0" y2="609.0" stroke="#6d28d9" stroke-width="2" stroke-linecap="square"/>
 <polygon points="380.0,609.0 391.1,604.5 391.1,613.5" fill="#6d28d9" stroke="none"/>
-<rect x="614.0" y="685.5" width="362.0" height="21.0" rx="4" ry="4" fill="#ffffff" stroke="none" stroke-width="0"/>
-<text x="621.0" y="700.5" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#6d28d9">C2.21 Course matrix, CLO and SO mapping view</text>
+<rect x="634.5" y="685.5" width="321.0" height="21.0" rx="4" ry="4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="641.5" y="700.5" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#6d28d9">C2.21 Course matrix and SO mapping view</text>
 </g>
 <g class="g-edge" data-flow="C2.9" data-src="STU" data-dst="6.0">
 <line x1="380.0" y1="679.0" x2="475.0" y2="679.0" stroke="#0d9488" stroke-width="2" stroke-linecap="square"/>
@@ -368,13 +368,13 @@
 <rect x="1607.0" y="615.0" width="286.0" height="18.0" rx="4" ry="4" fill="#ffffff" stroke="none" stroke-width="0"/>
 <text x="1614.0" y="630.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#64748b">M05 Curriculum edition &amp; course audit</text>
 </g>
-<g class="g-edge" data-flow="C2.3–C2.25" data-src="6.0" data-dst="D5">
+<g class="g-edge" data-flow="C2.3–C2.20" data-src="6.0" data-dst="D5">
 <line x1="1517.0" y1="660.0" x2="2060.9" y2="660.0" stroke="#1e4082" stroke-width="2" stroke-linecap="square"/>
 <line x1="2060.9" y1="660.0" x2="2060.9" y2="558.0" stroke="#1e4082" stroke-width="2" stroke-linecap="square"/>
 <line x1="2060.9" y1="558.0" x2="2150.0" y2="558.0" stroke="#1e4082" stroke-width="2" stroke-linecap="square"/>
 <polygon points="2150.0,558.0 2138.9,562.5 2138.9,553.5" fill="#1e4082" stroke="none"/>
-<rect x="1569.5" y="649.5" width="361.0" height="21.0" rx="4" ry="4" fill="#ffffff" stroke="none" stroke-width="0"/>
-<text x="1576.5" y="664.5" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#1e4082">C2.3–C2.25 Saved curriculum edition (+10 more)</text>
+<rect x="1574.0" y="649.5" width="352.0" height="21.0" rx="4" ry="4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1581.0" y="664.5" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#1e4082">C2.3–C2.20 Saved curriculum edition (+6 more)</text>
 </g>
 <g class="g-edge" data-flow="C2.10–C2.11" data-src="D5" data-dst="6.0">
 <line x1="2150.0" y1="590.0" x2="2077.8" y2="590.0" stroke="#1e4082" stroke-width="2" stroke-linecap="square"/>
@@ -422,16 +422,15 @@
 <text x="1154.0" y="314.5" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#0f2448">Manage OBE Hierarchy and</text>
 <text x="1203.0" y="338.5" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#0f2448">Curriculum Maps</text>
 </g>
-<g class="g-node" data-node="6.0" data-kind="process" data-label="6.0 Author Editions, Courses, Requisites, CLOs and Cohorts">
+<g class="g-node" data-node="6.0" data-kind="process" data-label="6.0 Author Editions, Courses, Requisites and Cohorts">
 <rect x="1060.0" y="531.0" width="460.0" height="306.0" rx="14" ry="14" fill="#e2e8f0" stroke="#e2e8f0" stroke-width="1"/>
 <rect x="1055.0" y="526.0" width="460.0" height="306.0" rx="14" ry="14" fill="#f1f5fd" stroke="#183666" stroke-width="3"/>
 <rect x="1055.0" y="526.0" width="460.0" height="38.0" rx="14" ry="14" fill="#183666" stroke="#183666" stroke-width="1"/>
 <rect x="1055.0" y="552.0" width="460.0" height="12.0" fill="#183666" stroke="none" stroke-width="0"/>
 <line x1="1055.0" y1="564.0" x2="1515.0" y2="564.0" stroke="#183666" stroke-width="2" stroke-linecap="square"/>
 <text x="1271.0" y="552.5" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#ffffff">6.0</text>
-<text x="1161.5" y="679.5" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#0f2448">Author Editions, Courses,</text>
-<text x="1181.5" y="703.5" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#0f2448">Requisites, CLOs and</text>
-<text x="1247.0" y="727.5" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#0f2448">Cohorts</text>
+<text x="1161.5" y="691.5" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#0f2448">Author Editions, Courses,</text>
+<text x="1173.0" y="715.5" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#0f2448">Requisites and Cohorts</text>
 </g>
 <g class="g-node" data-node="ADM" data-kind="entity" data-label="System Administrator">
 <rect x="52.0" y="182.0" width="330.0" height="80.0" rx="8" ry="8" fill="#e2e8f0" stroke="#e2e8f0" stroke-width="1"/>
@@ -512,11 +511,11 @@
 <text x="2173.0" y="737.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">8.0 Ref</text>
 <text x="2293.0" y="736.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#0f766e">Review, Approve and Lock Curriculum</text>
 </g>
-<g class="g-node" data-node="9.0" data-kind="process_ref" data-label="9.0 Scrape, Parse CHED CMOs and Generate Outputs">
+<g class="g-node" data-node="9.0" data-kind="process_ref" data-label="9.0 Upload, Parse CHED CMOs and Generate Outputs">
 <rect x="2152.0" y="776.0" width="460.0" height="52.0" rx="10" ry="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
 <rect x="2158.0" y="782.0" width="78.0" height="40.0" rx="6" ry="6" fill="#0d9488" stroke="none" stroke-width="0"/>
 <text x="2173.0" y="807.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">9.0 Ref</text>
-<text x="2252.5" y="806.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#0f766e">Scrape, Parse CHED CMOs and Generate Outputs</text>
+<text x="2252.0" y="806.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#0f766e">Upload, Parse CHED CMOs and Generate Outputs</text>
 </g>
 <g class="g-node" data-node="4.0" data-kind="process_ref" data-label="4.0 Record and Verify Central Audit Trail">
 <rect x="2152.0" y="329.0" width="460.0" height="52.0" rx="10" ry="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>

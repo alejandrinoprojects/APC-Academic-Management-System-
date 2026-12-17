@@ -285,13 +285,12 @@ CMS_NODES = {
     "PD": "Program Director",
     "FAC": "Faculty Member",
     "STU": "Student Viewer",
-    "CHED": "CHED (CMO Portal)",
     "AMS": "AMS Coordinator Platform",
     "P1": "1.0 Manage OBE Hierarchy and Curriculum Maps",
     "P2": "2.0 Author Editions, Courses, Requisites and Cohorts",
     "P3": "3.0 Manage Course Assignments and Delegations",
     "P4": "4.0 Review, Approve and Lock Curriculum",
-    "P5": "5.0 Scrape, Parse CHED CMOs and Generate Outputs",
+    "P5": "5.0 Upload, Parse CHED CMOs and Generate Outputs",
     "D1": "D1 OBE Versions and Curriculum Maps",
     "D2": "D2 Editions, Courses, Requisites and Cohorts",
     "D3": "D3 Course Assignments, Delegations and Approvals",
@@ -329,8 +328,8 @@ CMS_FLOWS = [
     ("C27", "P4", "D2", "Edition status and immutability lock", "edition_code, status, is_locked, locked_at"),
     ("C28", "P4", "D1", "Curriculum map lock update", "curriculum_map_id, status, is_locked, locked_at, approved_by_user_id"),
     ("C29", "P4", "PD", "Approval outcome notification", "request_id, target_type, status, review_remarks, is_locked"),
-    ("C30", "P5", "CHED", "CMO portal scrape request", "program_code, source_url"),
-    ("C30b", "CHED", "P5", "Scraped CMO HTML pages and PDF files", "cmo_reference, program_code, title, effective_year, source_url, raw_payload_json"),
+    ("C30", "PD", "P5", "Uploaded CHED CMO PDF file", "program_code, cmo_reference, pdf_file, effective_year"),
+    ("C30b", "EXD", "P5", "Uploaded CHED CMO PDF file", "program_code, cmo_reference, pdf_file, effective_year"),
     ("C31", "ADM", "P5", "CMO staging publish or reject decision", "staging_id, parse_status, target_cmo_id, supersedes_cmo_id"),
     ("C32", "PD", "P5", "Compliance check and registrar export request", "edition_code, program_code, sheet_index, doc_type"),
     ("C33", "P5", "D4", "Staged and published CMO benchmarks", "ched_cmo_registry.id, ched_import_staging.id, parsed_benchmarks_json, diff_summary_json, ched_benchmarks.id, min_credit_units"),
@@ -346,13 +345,12 @@ CMS_FLOWS = [
 CMS_CONTEXT = [
     ("ADM", "Institutional MVV and GA versions; CMO staging publish or reject decision",
             "Institutional OBE version confirmation; Staged CMO diff summary"),
-    ("EXD", "Approval decision and lock action", "Curriculum review package"),
-    ("PD", "Program PEO, SO and curriculum map data; Curriculum edition, course and requisite data; Faculty course assignment and delegation window; Edition or map approval submission; Compliance check and registrar export request",
+    ("EXD", "Approval decision and lock action; Uploaded CHED CMO PDF file", "Curriculum review package"),
+    ("PD", "Program PEO, SO and curriculum map data; Curriculum edition, course and requisite data; Faculty course assignment and delegation window; Edition or map approval submission; Uploaded CHED CMO PDF file; Compliance check and registrar export request",
            "OBE alignment hierarchy and map status; Edition validation and curriculum matrix; Approval outcome notification; CHED compliance report and registrar sheets"),
     ("FAC", "Course SO mastery and delegated edits",
             "Course matrix and SO mapping view; Assigned courses and delegation notice"),
     ("STU", "Approved curriculum view request", "Published curriculum flowchart and catalog"),
-    ("CHED", "Scraped CMO HTML pages and PDF files", "CMO portal scrape request"),
     ("AMS", "Verified user, school and program context", "CMS audit events"),
 ]
 
@@ -365,14 +363,13 @@ COMBINED_NODES = {
     "PD": "Program Director",
     "FAC": "Faculty Member",
     "STU": "Student Viewer",
-    "CHED": "CHED (CMO Portal)",
     "SUBS": "External Subsystem Applications",
     "P1": "1.0 Authenticate and Manage Sessions",
     "P2": "2.0 Manage RBAC, Schools, Programs and Faculty",
     "P3": "3.0 Coordinate Subsystems and SSO Handoff",
     "P4": "4.0 Manage OBE, Editions and Delegations",
     "P5": "5.0 Review, Approve and Lock Curriculum",
-    "P6": "6.0 Scrape, Parse and Manage CHED Compliance",
+    "P6": "6.0 Upload, Parse and Manage CHED Compliance",
     "P7": "7.0 Generate Registrar Docs, Reports and Audit",
     "D1": "D1 Users, Roles and Sessions",
     "D2": "D2 Schools, Programs and Faculty",
@@ -443,8 +440,8 @@ COMBINED_FLOWS = [
     ("F50", "P5", "D4", "Curriculum map lock update", "curriculum_map_id, status, is_locked, locked_at, approved_by_user_id"),
     ("F51", "P5", "D9", "Approval audit event", "user_id, user_role_snapshot, school_id, action, entity, record_id, summary, ts"),
     # 6.0 CHED Compliance
-    ("F52", "P6", "CHED", "CMO portal scrape request", "program_code, source_url, auto_sync_enabled"),
-    ("F52b", "CHED", "P6", "Scraped CMO HTML pages and PDF files", "cmo_reference, program_code, title, effective_year, source_url, raw_payload_json"),
+    ("F52", "PD", "P6", "Uploaded CHED CMO PDF file", "program_code, cmo_reference, pdf_file, effective_year"),
+    ("F52b", "EXD", "P6", "Uploaded CHED CMO PDF file", "program_code, cmo_reference, pdf_file, effective_year"),
     ("F53", "ADM", "P6", "CMO staging publish or reject decision", "staging_id, parse_status, target_cmo_id, supersedes_cmo_id"),
     ("F54", "PD", "P6", "CHED compliance check request", "edition_code, program_code"),
     ("F55", "P6", "ADM", "Staged CMO diff summary", "staging_id, cmo_reference, diff_summary_json, parse_status"),
@@ -472,15 +469,14 @@ COMBINED_FLOWS = [
 COMBINED_CONTEXT = [
     ("ADM", "Admin login credentials; User, RBAC, school and program updates; Subsystem registration and key request; CMO staging publish or reject decision; Central audit verification request",
             "Admin session token; Organization and RBAC confirmation; Subsystem and API key confirmation; Staged CMO diff summary; Central audit report and chain status"),
-    ("EXD", "ExD login credentials; Program director and faculty assignments; Approval decision and lock action; School compliance and audit report request",
+    ("EXD", "ExD login credentials; Program director and faculty assignments; Approval decision and lock action; Uploaded CHED CMO PDF file; School compliance and audit report request",
             "ExD session token; School directory and faculty roster; Curriculum review package; School status and audit report"),
-    ("PD", "PD login credentials; Program subsystem toggle and launch; OBE map, edition, course and delegation data; Edition or map approval submission; CHED compliance check request; Registrar document and report request",
+    ("PD", "PD login credentials; Program subsystem toggle and launch; OBE map, edition, course and delegation data; Edition or map approval submission; Uploaded CHED CMO PDF file; CHED compliance check request; Registrar document and report request",
            "PD session token; Signed SSO handoff and launch context; Curriculum matrix and delegation status; Approval outcome notification; CHED compliance report; Registrar sheets and unit load report"),
     ("FAC", "Faculty login credentials; Course SO mastery and delegated edits",
             "Faculty session token; Assigned courses and delegation notice"),
     ("STU", "Student login credentials; Approved curriculum view request",
             "Student session token; Published curriculum flowchart and catalog"),
-    ("CHED", "Scraped CMO HTML pages and PDF files", "CMO portal scrape request"),
     ("SUBS", "Scoped API request and subsystem audit", "Curriculum, OBE and handoff payload"),
 ]
 
@@ -501,28 +497,26 @@ AMS_CONTEXT_SHORT = [
 CMS_CONTEXT_SHORT = [
     ("ADM", "Institutional MVV & GA\nCMO publish/reject decision",
             "OBE version confirmation\nStaged CMO diff summary"),
-    ("EXD", "Approval decision & lock", "Curriculum review package"),
-    ("PD", "PEO, SO & map data\nEditions, courses & requisites\nAssignments & delegations\nApprovals & CHED/export reqs",
+    ("EXD", "Approval decision & lock\nCHED CMO PDF upload", "Curriculum review package"),
+    ("PD", "PEO, SO & map data\nEditions, courses & requisites\nAssignments & delegations\nCHED PDF upload & export reqs",
            "OBE hierarchy & map status\nEdition validation & matrix\nApproval outcome\nCHED report & registrar sheets"),
     ("FAC", "Course SO mastery\nDelegated edits",
             "Course SO matrix\nAssigned tasks & delegation"),
     ("STU", "Approved curriculum request", "Published flowchart & catalog"),
-    ("CHED", "Scraped CMO HTML\npages & PDFs", "CMO portal\nscrape request"),
     ("AMS", "Verified user & scope context", "CMS audit events"),
 ]
 
 COMBINED_CONTEXT_SHORT = [
     ("ADM", "Login credentials\nUser, RBAC & org updates\nSubsystem & CMO decisions\nCentral audit queries",
             "Session token\nOrg & subsystem confirmation\nStaged CMO diff summary\nCentral audit report"),
-    ("EXD", "Login credentials\nPD & faculty assignments\nApproval decision & lock\nSchool report requests",
+    ("EXD", "Login credentials\nPD & faculty assignments\nApproval decision & lock\nCHED PDF upload & reports",
             "Session token\nSchool & faculty roster\nCurriculum review package\nSchool status & audit report"),
-    ("PD", "Login credentials\nSubsystem toggle & launch\nOBE, editions & delegations\nApprovals, CHED & export reqs",
+    ("PD", "Login credentials\nSubsystem toggle & launch\nOBE, editions & delegations\nCHED PDF upload & exports",
            "Session token\nSigned SSO handoff context\nCurriculum matrix & status\nCHED & registrar outputs"),
     ("FAC", "Login credentials\nCourse SO & delegated edits",
             "Session token\nAssigned courses & delegation"),
     ("STU", "Login credentials\nCurriculum view request",
             "Session token\nPublished flowchart & catalog"),
-    ("CHED", "Scraped CMO HTML\npages & PDFs", "CMO portal\nscrape request"),
     ("SUBS", "Scoped API requests\nSubsystem audit events", "Curriculum, OBE &\nhandoff payload"),
 ]
 
@@ -548,7 +542,7 @@ STORE_TABLE_SUBTITLES = {
     ("AMS", "D3"): "system_types, program_system_types, subsystem_api_keys, subsystem_migrations",
     ("AMS", "D4"): "audit_logs, audit_log_diffs",
     ("CMS", "D1"): "obe_versions, obe_mvv_statements, ga/peo/so_definitions, obe_graduate_attributes, obe_peos, obe_student_outcomes, curriculum_maps, peo_ga_mappings, so_peo_mappings",
-    ("CMS", "D2"): "curriculum_categories, curriculum_editions, past_editions, past_edition_years, cohorts, courses, course_requisites, course_so_mappings, clo_versions, clo_definitions, course_learning_outcomes, clo_so_mappings",
+    ("CMS", "D2"): "curriculum_categories, curriculum_editions, past_editions, past_edition_years, cohorts, courses, course_requisites, course_so_mappings",
     ("CMS", "D3"): "faculty_course_assignments, curriculum_delegations, approval_requests",
     ("CMS", "D4"): "ched_cmo_registry, ched_import_staging, ched_benchmarks",
     ("CMS", "D5"): "registrar_documents",
@@ -556,7 +550,7 @@ STORE_TABLE_SUBTITLES = {
     ("COMBINED", "D2"): "schools, programs, faculty_members, faculty_program_assignments, app_settings",
     ("COMBINED", "D3"): "system_types, program_system_types, subsystem_api_keys, subsystem_migrations",
     ("COMBINED", "D4"): "obe_versions, obe_mvv_statements, ga/peo/so_definitions, obe_graduate_attributes, obe_peos, obe_student_outcomes, curriculum_maps, peo_ga_mappings, so_peo_mappings",
-    ("COMBINED", "D5"): "curriculum_categories, curriculum_editions, past_editions, past_edition_years, cohorts, courses, course_requisites, course_so_mappings, clo_versions, clo_definitions, course_learning_outcomes, clo_so_mappings",
+    ("COMBINED", "D5"): "curriculum_categories, curriculum_editions, past_editions, past_edition_years, cohorts, courses, course_requisites, course_so_mappings",
     ("COMBINED", "D6"): "faculty_course_assignments, curriculum_delegations, approval_requests",
     ("COMBINED", "D7"): "ched_cmo_registry, ched_import_staging, ched_benchmarks",
     ("COMBINED", "D8"): "registrar_documents",
@@ -780,7 +774,7 @@ CMS_L1_SUITES = [
             "STU": "Student Viewer",
             "P2_1": "2.1 Create or Clone Editions and Cohorts",
             "P2_2": "2.2 Author Courses and Prerequisites",
-            "P2_3": "2.3 Map Course-to-SO Mastery and CLOs",
+            "P2_3": "2.3 Map Course-to-SO Mastery",
             "D24": "D24 obe_student_outcomes",
             "D25": "D25 curriculum_maps",
             "D28": "D28 curriculum_categories",
@@ -791,10 +785,6 @@ CMS_L1_SUITES = [
             "D33": "D33 courses",
             "D34": "D34 course_requisites",
             "D35": "D35 course_so_mappings",
-            "D43": "D43 clo_versions",
-            "D44": "D44 clo_definitions",
-            "D45": "D45 course_learning_outcomes",
-            "D46": "D46 clo_so_mappings",
         },
         "flows": [
             ("C2.1", "PD", "P2_1", "Edition and cohort parameters", "edition_code, program_code, curriculum_map_id, cloned_from_code, title, academic_years, cohort_num"),
@@ -813,15 +803,11 @@ CMS_L1_SUITES = [
             ("C2.14", "P2_2", "PD", "Edition validation and curriculum matrix", "edition_code, status, is_locked, total_units"),
             ("C2.15", "P2_2", "STU", "Published curriculum flowchart and catalog", "edition_code, title, academic_years, code, title, units, year, term, target_course_id"),
             ("C2.16", "P2_2", "P2_3", "Edition course IDs for SO mapping", "edition_code, course_id, code"),
-            ("C2.17", "FAC", "P2_3", "Course SO mastery and CLO edits", "course_id, so_id, level, clo_id, statement_text"),
-            ("C2.18", "PD", "P2_3", "PD SO mastery and CLO updates", "course_id, so_id, level, clo_id, version_id"),
+            ("C2.17", "FAC", "P2_3", "Course SO mastery edits", "course_id, so_id, level"),
+            ("C2.18", "PD", "P2_3", "PD SO mastery updates", "course_id, so_id, level"),
             ("C2.19", "D24", "P2_3", "Target student outcomes", "id, code, title"),
             ("C2.20", "P2_3", "D35", "Course-to-SO mastery mappings", "course_id, so_id, level"),
-            ("C2.21", "P2_3", "FAC", "Course matrix, CLO and SO mapping view", "edition_code, course_id, code, so_id, level, clo_id"),
-            ("C2.22", "P2_3", "D43", "CLO version records", "id, program_code, version_year, status, is_locked"),
-            ("C2.23", "P2_3", "D44", "Canonical CLO definitions", "id, course_code, code, program_code"),
-            ("C2.24", "P2_3", "D45", "Course learning outcome statements", "id, clo_definition_id, version_id, course_id, statement_text"),
-            ("C2.25", "P2_3", "D46", "CLO-to-SO alignment rows", "clo_id, so_id, edition_code, alignment_notes"),
+            ("C2.21", "P2_3", "FAC", "Course matrix and SO mapping view", "edition_code, course_id, code, so_id, level"),
         ],
     },
     {
@@ -885,14 +871,14 @@ CMS_L1_SUITES = [
     },
     {
         "fname": "06_dfd_cms_level1_p5_ched_registrar.png",
-        "title": "CMS Level 1 DFD - Process 5.0: Scrape, Parse CHED CMOs and Generate Outputs",
+        "title": "CMS Level 1 DFD - Process 5.0: Upload, Parse CHED CMOs and Generate Outputs",
         "parent_pid": "5.0",
         "nodes": {
-            "CHED": "CHED (CMO Portal)",
+            "EXD": "Executive Director",
             "ADM": "System Administrator",
             "PD": "Program Director",
             "AMS": "AMS Coordinator Platform",
-            "P5_1": "5.1 Scrape CHED Portal and Parse CMO PDF/OCR",
+            "P5_1": "5.1 Upload and Parse CHED CMO PDF/OCR",
             "P5_2": "5.2 Publish Benchmarks and Compute Variance",
             "P5_3": "5.3 Generate and Store Registrar Sheets",
             "D33": "D33 courses",
@@ -902,8 +888,8 @@ CMS_L1_SUITES = [
             "D42": "D42 registrar_documents",
         },
         "flows": [
-            ("C5.1", "P5_1", "CHED", "CMO portal scrape request", "program_code, source_url, auto_sync_enabled"),
-            ("C5.1b", "CHED", "P5_1", "Scraped CMO HTML pages and PDF files", "cmo_reference, program_code, title, effective_year, source_url, raw_payload_json"),
+            ("C5.1", "PD", "P5_1", "Uploaded CHED CMO PDF file", "program_code, cmo_reference, pdf_file, effective_year"),
+            ("C5.1b", "EXD", "P5_1", "Uploaded CHED CMO PDF file", "program_code, cmo_reference, pdf_file, effective_year"),
             ("C5.2", "P5_1", "D40", "Staged CMO diff record", "id, program_code, cmo_reference, parsed_benchmarks_json, diff_summary_json, parse_status"),
             ("C5.3", "P5_1", "ADM", "Staged CMO diff summary", "staging_id, cmo_reference, diff_summary_json, parse_status"),
             ("C5.4", "P5_1", "P5_2", "Validated staging payload", "staging_id, program_code, cmo_reference"),
@@ -946,7 +932,7 @@ def _build_combined_master_sections():
         "2.0": ("6.0", "6.0 Author Editions, Courses, Requisites and Cohorts"),
         "3.0": ("7.0", "7.0 Manage Course Assignments and Delegations"),
         "4.0": ("8.0", "8.0 Review, Approve and Lock Curriculum"),
-        "5.0": ("9.0", "9.0 Scrape, Parse CHED CMOs and Generate Outputs"),
+        "5.0": ("9.0", "9.0 Upload, Parse CHED CMOs and Generate Outputs"),
     }
     sections = []
     for s in AMS_L1_SUITES:
@@ -1008,17 +994,17 @@ def build_master_dfd_graph(scope: str):
     }
     cms_titles = {
         "1.0": "1.0 Manage OBE Hierarchy and Curriculum Maps",
-        "2.0": "2.0 Author Editions, Courses, Requisites, CLOs and Cohorts",
+        "2.0": "2.0 Author Editions, Courses, Requisites and Cohorts",
         "3.0": "3.0 Manage Course Assignments and Delegations",
         "4.0": "4.0 Review, Approve and Lock Curriculum",
-        "5.0": "5.0 Scrape, Parse CHED CMOs and Generate Outputs",
+        "5.0": "5.0 Upload, Parse CHED CMOs and Generate Outputs",
     }
     comb_cms_map = {
         "1.0": ("5.0", "5.0 Manage OBE Hierarchy and Curriculum Maps"),
-        "2.0": ("6.0", "6.0 Author Editions, Courses, Requisites, CLOs and Cohorts"),
+        "2.0": ("6.0", "6.0 Author Editions, Courses, Requisites and Cohorts"),
         "3.0": ("7.0", "7.0 Manage Course Assignments and Delegations"),
         "4.0": ("8.0", "8.0 Review, Approve and Lock Curriculum"),
-        "5.0": ("9.0", "9.0 Scrape, Parse CHED CMOs and Generate Outputs"),
+        "5.0": ("9.0", "9.0 Upload, Parse CHED CMOs and Generate Outputs"),
     }
 
     nodes = {}
@@ -1046,7 +1032,7 @@ def build_master_dfd_graph(scope: str):
             ("A1.20", "P1_3", "P3_1", "Authenticated PD/admin session", "user_id, role_id, program_code, clearance_level"),
         ])
     elif scope == "CMS":
-        entities = ["AMS", "ADM", "EXD", "PD", "FAC", "STU", "CHED"]
+        entities = ["AMS", "ADM", "EXD", "PD", "FAC", "STU"]
         for s in CMS_L1_SUITES:
             pid = s["parent_pid"]
             procs = sorted([k for k in s["nodes"] if k.startswith("P") and "_" in k], key=lambda k: int(k.split("_")[1]))
@@ -1063,7 +1049,7 @@ def build_master_dfd_graph(scope: str):
             ("C4.13", "P4_3", "P5_3", "Locked edition for registrar export", "edition_code, status, is_locked, locked_at"),
         ])
     elif scope == "COMBINED":
-        entities = ["ADM", "EXD", "PD", "FAC", "STU", "CHED", "SUBS"]
+        entities = ["ADM", "EXD", "PD", "FAC", "STU", "SUBS"]
         audit_redirect = {"A1.18", "A2.6", "A2.14", "A2.20", "A3.13"}
         for s in AMS_L1_SUITES:
             pid = s["parent_pid"]
@@ -1179,7 +1165,7 @@ def verify_all():
             assert s in nodes and t in nodes, f"{suite['fname']} {fid} bad endpoint {s}->{t}"
             assert elems.strip(), f"{suite['fname']} {fid} empty elements"
 
-    expected_stores = {f"D{i:02d}" for i in range(1, 47)}
+    expected_stores = {f"D{i:02d}" for i in range(1, 43)}
     assert covered_table_stores == expected_stores, f"Missing DB tables in L1 DFDs: {sorted(expected_stores - covered_table_stores)}"
 
     master_stores = {k for sec in COMBINED_MASTER_SECTIONS for k in sec["nodes"] if k.startswith("D") and len(k) == 3 and k[1:].isdigit()}
@@ -1187,7 +1173,7 @@ def verify_all():
 
     for g, exp_stores in [
         (AMS_MASTER_DFD, {f"D{i:02d}" for i in range(1, 17)}),
-        (CMS_MASTER_DFD, {f"D{i:02d}" for i in range(17, 47)}),
+        (CMS_MASTER_DFD, {f"D{i:02d}" for i in range(17, 43)}),
         (COMBINED_MASTER_DFD, expected_stores),
     ]:
         gnodes, gflows = g["nodes"], g["flows"]
