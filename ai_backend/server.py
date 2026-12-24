@@ -32,7 +32,14 @@ from ai_backend.config import (
     LLM_SERVER_URL,
     find_qwen35_lora_gguf,
 )
-from ai_backend.pipeline.cmo_fetcher import fetch_official_cmo_pdf
+from urllib.parse import parse_qs, urlparse
+
+from ai_backend.pipeline.cmo_fetcher import (
+    fetch_official_cmo_pdf,
+    render_pdf_page_png,
+    resolve_cached_pdf,
+    save_uploaded_pdf,
+)
 from ai_backend.pipeline.llm_client import LocalLLMClient
 from ai_backend.pipeline.orchestrator import parse_cmo
 
@@ -81,8 +88,39 @@ class AiBackendHandler(BaseHTTPRequestHandler):
         self._send_cors()
         self.end_headers()
 
+    def _send_bytes(self, data: bytes, content_type: str, extra: dict[str, str] | None = None) -> None:
+        self.send_response(200)
+        self._send_cors()
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "public, max-age=3600")
+        for k, v in (extra or {}).items():
+            self.send_header(k, v)
+        self.end_headers()
+        self.wfile.write(data)
+
     def do_GET(self) -> None:  # noqa: N802
-        path = self.path.split("?", 1)[0].rstrip("/") or "/"
+        parsed = urlparse(self.path)
+        query = parse_qs(parsed.query)
+        path = parsed.path.rstrip("/") or "/"
+
+        if path in ("/v1/cmo/pdf", "/v1/cmo/page"):
+            cached = resolve_cached_pdf((query.get("file") or [""])[0])
+            if not cached:
+                self._send_json({"ok": False, "error": "PDF not found in cache."}, status=404)
+                return
+            raw = cached.read_bytes()
+            if path == "/v1/cmo/pdf":
+                self._send_bytes(raw, "application/pdf", {"Content-Disposition": f'inline; filename="{cached.name}"'})
+                return
+            try:
+                page = int((query.get("page") or ["1"])[0])
+                dpi = int((query.get("dpi") or ["110"])[0])
+                png, total = render_pdf_page_png(raw, page, dpi)
+                self._send_bytes(png, "image/png", {"X-Page-Count": str(total), "Access-Control-Expose-Headers": "X-Page-Count"})
+            except Exception as exc:
+                self._send_json({"ok": False, "error": str(exc)}, status=500)
+            return
         if path in ("/", "/health"):
             llm_status = self.llm_client.health()
             lora = find_qwen35_lora_gguf()
@@ -175,6 +213,7 @@ class AiBackendHandler(BaseHTTPRequestHandler):
         if path == "/v1/cmo/parse":
             try:
                 pdf_bytes = _b64_decode(body.get("pdfBase64"))
+                uploaded_name = save_uploaded_pdf(pdf_bytes) if pdf_bytes else ""
                 cover_png = _b64_decode(body.get("coverImageBase64"))
                 summary_pngs: list[bytes] = []
                 if body.get("summaryImageBase64"):
@@ -200,7 +239,8 @@ class AiBackendHandler(BaseHTTPRequestHandler):
                     run_ocr_if_missing=bool(body.get("runOcr", True)),
                     include_preview=bool(body.get("includePreview", True)),
                 )
-                self._send_json({"ok": True, **result}, status=200)
+                source = {"filename": uploaded_name} if uploaded_name else {}
+                self._send_json({"ok": True, "source": source, **result}, status=200)
             except Exception as exc:
                 self._send_json({"ok": False, "error": str(exc)}, status=500)
             return

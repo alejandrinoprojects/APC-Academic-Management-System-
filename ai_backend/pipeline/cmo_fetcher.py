@@ -64,6 +64,45 @@ def _download_pdf(url: str, timeout: int = 35) -> bytes | None:
     return None
 
 
+def resolve_cached_pdf(filename: str) -> Path | None:
+    """Resolve a cached full CMO PDF by bare filename (path traversal safe)."""
+    name = Path(str(filename or "")).name
+    if not name.lower().endswith(".pdf"):
+        return None
+    for d in (CACHE_PDF_DIR, LEGACY_PDF_DIR):
+        cand = d / name
+        if cand.exists() and cand.stat().st_size >= 1024:
+            return cand
+    return None
+
+
+def save_uploaded_pdf(raw: bytes) -> str:
+    """Cache a manually uploaded full PDF and return its filename."""
+    import hashlib
+
+    CACHE_PDF_DIR.mkdir(parents=True, exist_ok=True)
+    name = f"upload-{hashlib.sha256(raw).hexdigest()[:16]}.pdf"
+    path = CACHE_PDF_DIR / name
+    if not path.exists():
+        path.write_bytes(raw)
+    return name
+
+
+def render_pdf_page_png(pdf_bytes: bytes, page: int, dpi: int = 110) -> tuple[bytes, int]:
+    """Render a single 1-indexed page lazily. Returns (png_bytes, total_pages)."""
+    import pymupdf as fitz  # type: ignore
+
+    doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+    try:
+        total = len(doc)
+        idx = max(0, min(total - 1, page - 1))
+        scale = max(60, min(220, dpi)) / 72.0
+        png = doc[idx].get_pixmap(matrix=fitz.Matrix(scale, scale), alpha=False).tobytes("png")
+        return png, total
+    finally:
+        doc.close()
+
+
 def fetch_official_cmo_pdf(
     program_code: str,
     *,

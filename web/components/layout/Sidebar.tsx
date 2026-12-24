@@ -239,12 +239,6 @@ export function Sidebar() {
                     Academic Schools
                   </span>
                 </span>
-                <span
-                  id="schoolsCountBadge"
-                  className="border border-amber-400/40 bg-amber-400/20 px-1.5 py-0.5 font-mono text-[10px] text-amber-300"
-                >
-                  {scopedSchools.length} {scopedSchools.length === 1 ? 'School' : 'Schools'}
-                </span>
               </button>
 
               {/* Schools Container */}

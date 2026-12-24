@@ -33,9 +33,23 @@ export function CmoManagerPage() {
   const { data: bootstrap } = useBootstrapQuery();
   const { isAdmin } = usePermissions();
   const activeProgramCode = useNavigationStore((s) => s.activeProgramCode);
+  const activeSchoolId = useNavigationStore((s) => s.activeSchoolId);
   const pushToast = useToastStore((s) => s.pushToast);
 
-  const programCode = searchParams.get('program') || activeProgramCode || 'BSCpE';
+  const bootstrapSchools = bootstrap?.schools ?? [];
+  const activeSchool = useMemo(
+    () =>
+      bootstrapSchools.find((s) => s.id.toLowerCase() === (activeSchoolId ?? '').toLowerCase()) ??
+      bootstrapSchools[0],
+    [bootstrapSchools, activeSchoolId],
+  );
+  const fallbackProgram = useMemo(() => {
+    const progs = (activeSchool?.programs ?? []) as Array<{ code?: string } | string>;
+    const first = progs[0];
+    return typeof first === 'string' ? first : first?.code ?? '';
+  }, [activeSchool]);
+
+  const programCode = searchParams.get('program') || activeProgramCode || fallbackProgram;
   const progSlug = PROGRAM_TO_SLUG[programCode] ?? programCode.toLowerCase();
 
   const [activeTab, setActiveTab] = useState<CmoTab>('registry');

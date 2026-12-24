@@ -90,10 +90,12 @@ export function ExdProgramsView({ schoolId }: { schoolId: string }) {
   const pendingApprovals = approvals.filter(
     (a) =>
       !['approved', 'returned', 'rejected'].includes(String(a.status ?? 'pending').toLowerCase()) &&
-      (!a.schoolId || a.schoolId.toLowerCase() === school.id.toLowerCase() || isAdmin),
+      (!a.schoolId || a.schoolId.toLowerCase() === school.id.toLowerCase()),
   );
-  const historyApprovals = approvals.filter((a) =>
-    ['approved', 'returned', 'rejected'].includes(String(a.status ?? '').toLowerCase()),
+  const historyApprovals = approvals.filter(
+    (a) =>
+      ['approved', 'returned', 'rejected'].includes(String(a.status ?? '').toLowerCase()) &&
+      (!a.schoolId || a.schoolId.toLowerCase() === school.id.toLowerCase()),
   );
 
   const editionsByCode = useMemo(() => {
@@ -193,13 +195,6 @@ export function ExdProgramsView({ schoolId }: { schoolId: string }) {
               </span>
             </div>
             <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={() => navigate('/cmo-manager')}
-                className="cursor-pointer text-xs font-semibold text-[#002855] hover:underline dark:text-amber-400"
-              >
-                CMO Manager &rarr;
-              </button>
               <button
                 type="button"
                 onClick={() => navigate(`/${defaultProgSlug}/versioning-history`)}
