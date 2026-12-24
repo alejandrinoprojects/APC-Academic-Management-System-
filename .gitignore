@@ -1,19 +1,34 @@
+# Dependencies & builds
 node_modules/
 dist/
 .wrangler/
+.vercel/
+
+# Local PHP & secrets
 .local_php/
 .group_auth.php
+
+# SQLite runtime journal/WAL files
 database/*.sqlite-journal
 database/*.sqlite-wal
 database/*.sqlite-shm
+
+# Python & logs
 __pycache__/
 *.pyc
 *.log
-ai_backend/training/lora_out/
+
+# AI backend runtime artifacts, training outputs & large base GGUF weights
+ai_backend/bin/
 ai_backend/cache/
+ai_backend/logs/
+ai_backend/training/lora_out/
+ai_backend/models/Qwen*.gguf
+ai_backend/models/mmproj*.gguf
+
+# OS & Office temp/lock files
 .DS_Store
 Thumbs.db
 desktop.ini
-ai_backend/training/lora_out/
-ai_backend/cache/
-ai_backend/logs/
+~$*
+*.tmp
