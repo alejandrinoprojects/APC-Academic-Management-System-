@@ -1,15 +1,16 @@
 # APC Academic Management System — React + Vite + TypeScript
 
-Centralized Curriculum Management & Academic Architecture Suite for Asia Pacific College (React + Vite + TypeScript frontend, PHP/SQLite & Cloudflare Workers/D1 API, and local Qwen3.5-2B CHED CMO AI extraction backend).
+Centralized Curriculum Management & Academic Architecture Suite for Asia Pacific College (React + Vite + TypeScript frontend, PHP + MySQL/SQLite & Cloudflare Workers/D1 API, and local Qwen3.5-2B CHED CMO AI extraction backend).
 
 ## Project Structure
 
 ```text
 apc-ams-react/
 ├── ai_backend/              # Unified Qwen3.5-2B + RapidOCR CHED CMO parsing backend (:8091)
-├── ams_api/                 # Standalone PHP API (/ams_api/v1/*)
-├── database/                # SQLite DB, D1/MySQL schemas & seeds, ERD generators, PDF cache
+├── ams_api/                 # Standalone PHP API (/ams_api/v1/*, MySQL + SQLite parity)
+├── database/                # SQLite DB, MySQL & D1 schemas/seeds, ERD generators, PDF cache
 ├── docs_build/              # System design documents, ERDs/CFDs/DFDs, interactive diagram viewer
+├── scripts/                 # Shared 3-host orchestrator, async gateway, MySQL sync script
 ├── src/worker.js            # Cloudflare Worker entrypoint (D1 + Static Assets)
 ├── public/                  # Static files copied verbatim to dist/
 │   ├── assets/              # APC seal, favicon, login background, registrar Excel baseline
@@ -32,45 +33,50 @@ apc-ams-react/
     │   ├── ui/              # Reusable UI primitives (ToastContainer)
     │   └── modals/          # Centralized ModalHost & modals/drawers
     └── features/            # Vertical domain slices (15 feature modules)
-        ├── auth/            # Login landing & auth modal
-        ├── home/            # Admin / ExD / PD / Faculty landing views
-        ├── schools/         # Schools, programs, faculty, pillars, banner themes
-        ├── curriculum/      # Home, create, map, catalog, syllabus, course detail
-        ├── spreadsheet/     # Tabular matrix, batch edits, SheetJS import/export
-        ├── flowchart/       # SVG pan/zoom prerequisite graph, table, past flowcharts
-        ├── obe/             # MVV/GA/PEO/SO/CO matrices & flow graph links
-        ├── versioning/      # Revisions, approvals, ExD review workflow
-        ├── ched/            # CMO registry, local PDF/OCR parser, compliance
-        ├── dashboard/       # Unit load & compliance analytics
-        ├── delegation/      # Faculty task delegations
-        ├── registrar/       # Registrar PDF sheets & exports
-        ├── audit/           # Audit trail & diff viewer
-        ├── ai-agent/        # Personal AI agent drawer
-        └── subsystem-host/  # Sandboxed iframe host + postMessage bridge
 ```
 
-## Development
+## Hosting Modes (All Backed by XAMPP MySQL / phpMyAdmin `apc_ams`)
 
-### Full Local Stack (Web + PHP API + Local LLM + AI Backend)
+Copy `.env.host.example` to `.env.host` if you need custom MySQL credentials, ports, or a named Cloudflare Tunnel token.
+
+### 1. Localhost Dev (Vite HMR + MySQL / phpMyAdmin)
 
 ```powershell
-.\start_server.bat
+.\start_localhost_dev.bat      # or: npm run host:dev
+# Pass -NoAi to skip local Qwen3.5-2B LLM / AI backend startup
 ```
 
-### Web + PHP API Only
+- **App (HMR)**: `http://127.0.0.1:5173`
+- **phpMyAdmin**: `http://127.0.0.1/phpmyadmin/` (also proxied at `http://127.0.0.1:5173/phpmyadmin/`)
+- **PHP API (MySQL)**: `http://127.0.0.1:8080/ams_api/v1/health`
+- **AI Backend**: proxied at `/ai_api/*` -> `http://127.0.0.1:8091`
+
+### 2. Tailscale Host (Site + phpMyAdmin over HTTPS)
 
 ```powershell
-# 1. Start local PHP + SQLite API on :8080 (or run `npm run cf:dev` for Wrangler)
-.\START_PHP_SERVER.bat
-
-# 2. Start Vite dev server on :5173 (proxies /ams_api and /api -> :8080)
-npm run dev
+.\start_tailscale.bat          # or: npm run host:tailscale
+# Pass -Rebuild to force a fresh Vite dist/ build, or -Funnel for Tailscale Funnel
 ```
 
-## Build & Deploy
+- Serves built `dist/` + `/ams_api/*` + `/ai_api/*` via async gateway (`:8088`) on `https://<machine>.ts.net/`
+- Serves phpMyAdmin via XAMPP Apache (`:80`) on `https://<machine>.ts.net/phpmyadmin/`
+
+### 3. Cloudflare Tunnel (Public HTTPS, App + AI API Only)
 
 ```powershell
-npm run typecheck
-npm run build        # Outputs to dist/
-npm run cf:deploy    # Builds and deploys Cloudflare Worker + Assets
+.\start_cloudflare_tunnel.bat  # or: npm run host:cloudflare
+```
+
+- Launches a zero-config Quick Tunnel (`https://<random>.trycloudflare.com`) pointing to the async gateway (`:8088`).
+- If `CLOUDFLARE_TUNNEL_TOKEN` or `CLOUDFLARE_TUNNEL_NAME` is set in `.env.host`, launches your named tunnel instead.
+- `/phpmyadmin` is intentionally **not** exposed on the Cloudflare Tunnel gateway.
+
+### Utility Commands
+
+```powershell
+.\stop_hosts.bat               # Stop all local servers & gracefully shut down XAMPP MySQL/Apache
+npm run db:sync-mysql          # Recreate & seed XAMPP MySQL `apc_ams` from database/schema_mysql.sql + mysql_seed.sql
+npm run typecheck              # Strict TypeScript check
+npm run build                  # Build production bundle to dist/
+npm run cf:deploy              # Build and deploy Cloudflare Worker + D1
 ```

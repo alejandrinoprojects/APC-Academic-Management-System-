@@ -9,6 +9,12 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
+    "gateway": "node scripts/gateway.mjs",
+    "db:sync-mysql": "powershell -ExecutionPolicy Bypass -File scripts/sync_mysql.ps1",
+    "host:dev": "powershell -ExecutionPolicy Bypass -File scripts/host_core.ps1 -Mode dev",
+    "host:tailscale": "powershell -ExecutionPolicy Bypass -File scripts/host_core.ps1 -Mode tailscale",
+    "host:cloudflare": "powershell -ExecutionPolicy Bypass -File scripts/host_core.ps1 -Mode cloudflare",
+    "host:stop": "powershell -ExecutionPolicy Bypass -File scripts/host_core.ps1 -Mode stop -StopXampp",
     "cf:dev": "wrangler dev",
     "cf:deploy": "npm run build && wrangler deploy"
   },

@@ -746,9 +746,7 @@ CREATE TABLE approval_requests (
 
 CREATE INDEX idx_approval_req_school_status ON approval_requests(school_id, status);
 CREATE INDEX idx_delegations_fac_ed_status ON curriculum_delegations(faculty_id, edition_code, status);
-CREATE INDEX idx_peo_ga_ga ON peo_ga_mappings(ga_id);
 CREATE INDEX idx_peo_ga_peo ON peo_ga_mappings(peo_id);
-CREATE INDEX idx_so_peo_peo ON so_peo_mappings(peo_id);
 
 CREATE TABLE audit_logs (
   id INT AUTO_INCREMENT PRIMARY KEY,

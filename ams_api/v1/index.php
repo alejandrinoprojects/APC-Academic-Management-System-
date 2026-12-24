@@ -157,6 +157,7 @@ try {
             'status' => 'ok',
             'service' => 'APC Academic Management System Integration Gateway',
             'apiVersion' => 'v1',
+            'driver' => is_mysql() ? 'mysql' : 'sqlite',
             'tables' => $tableCount,
             'views' => $viewCount,
             'authenticated' => $apiKey !== null,
